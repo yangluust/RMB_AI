@@ -1,0 +1,33 @@
+{
+ "grain": "institution x target x fixing day",
+ "key": [
+  "date",
+  "company",
+  "target_id"
+ ],
+ "outcomes": {
+  "Y": "10000*(log current - log audited prior), bp",
+  "D": "1 if Y != 0",
+  "Du": "1 if Y > 0",
+  "Dd": "1 if Y < 0"
+ },
+ "exposure": {
+  "Z21": "sum of daily_fd_bp over 21 fixing days ending t-1, /100 (100bp units)",
+  "Zplus/Zminus": "positive/negative part of Z21"
+ },
+ "controls": {
+  "G": "pre_revision_consensus_gap_log * 100 (100bp units)",
+  "Gplus/Gminus": "positive/negative part of G",
+  "R21/B21": "21-day rolling market/basket log change ending t-1, *100 (100bp units)",
+  "Rplus/Rminus/Bplus/Bminus": "positive/negative parts",
+  "prior_log": "log audited prior forecast",
+  "vol_z": "lagged 20-day volatility, standardized on unique sample dates"
+ },
+ "basket_missing_rule": "missing daily basket log change contributes zero before rolling",
+ "sample": {
+  "start": "2017-01-04",
+  "end": "2021-12-31",
+  "max_horizon_fixing_days": 252
+ },
+ "rolling_window_fixing_days": 21
+}

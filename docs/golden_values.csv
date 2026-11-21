@@ -1,0 +1,84 @@
+group,source,kind,key,expected,atol,requires_rebuild
+fe_panel,"Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",csv_rows,,314633,0,1
+cleaned_fact,cleaned/data/forecast_observation_fact_h252.csv.gz,csv_rows,,314633,0,1
+audited_panel,Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz,csv_rows,,314633,0,1
+cumulative_net,(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/net/cumulative_fd_panel.csv.gz,csv_rows,,314633,0,1
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,sample.rows,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,sample.revisions,4545,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Dd.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_minus_Dd_direct.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_minus_Dd_derived.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D_twoway.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_twoway.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Dd_twoway.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D_interactions.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_interactions.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Dd_interactions.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D_linearG.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_linearG.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Dd_linearG.n,243241,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D_complete_basket.n,202786,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Du_complete_basket.n,202786,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.Dd_complete_basket.n,202786,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.signed_size.n,4545,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.abs_size_all.n,4545,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.abs_size_up.n,1737,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.abs_size_down.n,2808,0,0
+Baseline Regression 21d rolling,Baseline Regression 21d rolling/output/results.json,json,models.D.params.prior_log,0.06724966219586603,1e-09,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_full_D.n,232178,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_full_Du.n,232178,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_full_Dd.n,232178,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_full_Dminus.n,232178,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_same_D.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_prior_D.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_same_Du.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_prior_Du.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_same_Dd.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_prior_Dd.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_same_Dminus.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_prior_Dminus.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_dir_D_clean.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_dir_Du_clean.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_dir_Dd_clean.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_clean_dir_Dminus_clean.n,231446,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_full_signed_all.n,4398,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_full_abs_all.n,4398,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_full_abs_up.n,1681,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_full_abs_down.n,2717,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_same_signed_all.n,4386,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_same_abs_all.n,4386,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_same_abs_up.n,1676,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_same_abs_down.n,2710,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_signed_all.n,4386,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_abs_all.n,4386,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_abs_clean_up.n,1746,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_abs_clean_down.n,2640,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_abs_clean_up.n,1746,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_raw_abs_clean_down.n,2640,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_abs_raw_up.n,1676,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.I_clean_abs_raw_down.n,2710,0,0
+Baseline Regression cleaned M2 (pooled c),Baseline Regression cleaned M2 (pooled c)/output/results.json,json,models.E_raw_full_D.params.prior_log,0.04059784615775325,1e-09,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_Du1.n,1681,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_Dd1.n,2717,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1_twoway.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1_winsor.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1_merged_late.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1_target_fe.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Absolute Revision Size/output/results.json,json,models.abs_D1.params.prior_log,-1172.6836460807426,1e-09,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,sample.rows,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.main.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.twoway.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.merged_late.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.winsor.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.interactions.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.target_fe.n,4398,0,0
+Baseline Regression intensive margin,Baseline Regression intensive margin/Signed Revision/output/results.json,json,models.main.params.prior_log,797.2776362975674,1e-09,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.full_main.n,645,0,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.neg_main.n,328,0,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.pos_main.n,317,0,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.full_alldays.n,995,0,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.neg_alldays.n,500,0,0
+A-T replication,A-T replication/output/at_extensive/results.json,json,models.pos_alldays.n,495,0,0

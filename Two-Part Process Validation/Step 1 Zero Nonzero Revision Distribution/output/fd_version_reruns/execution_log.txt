@@ -1,0 +1,24 @@
+{
+  "panel_audit": {
+    "input_rows": 314633,
+    "first_reports_excluded": 673,
+    "missing_prior_before": 912,
+    "warmup_priors_recovered": 239,
+    "revisions_recovered_at_entry": 11,
+    "valid_prior_rows": 313960
+  },
+  "event_audit": {
+    "canonical_calendar_events": 41746,
+    "events_mapped_into_fe_view": 12421,
+    "matched_event_kinds": {
+      "numerical": 5996,
+      "same": 5752,
+      "first": 673
+    },
+    "same_value_only_panel_rows": 5709,
+    "multiple_events_on_one_fixing_day_rows": 45,
+    "multiple_numerical_events_on_one_fixing_day_rows": 2,
+    "timing_ambiguous_panel_rows": 11451
+  },
+  "output": "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/fd_version_reruns"
+}

@@ -1,0 +1,52 @@
+{
+  "source_root": "Replica of Issac‘s 2.5——Prediction influenced by volatility",
+  "fe_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "consensus_panel": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz",
+  "corrected_revision_audit": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
+  "daily_selection": "(preset)Cumulative Fixing Deviation between two adjustments/config/daily_fd_version_selection.json",
+  "window_fixing_days": 20,
+  "lag_fixing_days": 1,
+  "bp_per_log_unit": 10000,
+  "state_quantiles": [
+    0.25,
+    0.75
+  ],
+  "state_rule": "low <= q25; high > q75; mid otherwise; signed values, not absolute magnitudes",
+  "state_cutoff_population": "module-specific unique dates following inherited source module eligibility; size uses full valid-prior risk set before conditioning on revision",
+  "sample_policy": "inherit module eligibility, then require complete 20-day state for both quarterly and horizon plots; no partial-window sums",
+  "max_horizon_fixing_days": 252,
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "states": [
+    "low",
+    "mid",
+    "high"
+  ],
+  "validation_tolerance": 1e-07,
+  "limitations": [
+    "FD includes retrospective warm-up, 28-observation short-segment and interpolation information; not a real-time policy shock.",
+    "Market PX_CLOSE_1D retains inherited quote-clock interpretation; no intraday timing claim.",
+    "Low/high are signed quantile categories, not volatility or sign-only groups.",
+    "Module populations, targets and FE normalizations are inherited, not forced into one common sample.",
+    "Missing-state dates are excluded; new quarterly curves can differ from original because coverage changes.",
+    "No resolved environment lock or root Git repository; exact runtime versions and SHA-256 source identities are recorded."
+  ],
+  "protection_manifest": "Replica of Issac‘s 2.5——Prediction influenced by net FD change /output/audit/protection_before.json",
+  "randomness": "none",
+  "indicator": "fd20",
+  "indicator_label": "FD20",
+  "module_root": "Replica of Issac‘s 2.5——Prediction influenced by net FD change ",
+  "formula": "sum(FD[t-j], j=1..20)"
+}

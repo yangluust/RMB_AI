@@ -1,0 +1,27 @@
+{
+  "daily_primary": {
+    "version": "interpolated_short_segment_filled",
+    "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "sha256": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980"
+  },
+  "cumulative": {
+    "net": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/net/cumulative_fd_panel.csv.gz",
+      "sha256": "44e19e64b5d8553122e3140c1d5e8367907786cc6926c7e31b9bf20b92a0faa3",
+      "value_column": "cumulative_fd_bp",
+      "unit": "log bp"
+    },
+    "daily_absolute": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute/cumulative_fd_panel.csv.gz",
+      "sha256": "7c47105381fc5534444cda73296854a525e084e5ff94f90de70e75ae4a1a09ef",
+      "value_column": "cumulative_fd_bp",
+      "unit": "log bp"
+    },
+    "daily_absolute_intensity": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute_intensity/cumulative_fd_panel.csv.gz",
+      "sha256": "4083acdfac28ed4f6c16fb69634ef3dcfd0ef54781ba140f85de5bfcb761104e",
+      "value_column": "cumulative_fd_intensity_bp_per_fixing_day",
+      "unit": "log bp per fixing day"
+    }
+  }
+}

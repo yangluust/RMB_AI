@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-08T12:09:04.417575+00:00",
+  "actual_command": [
+    "/usr/local/bin/python3.13",
+    "tests/run_contract_checks.py"
+  ],
+  "exit_code": 0,
+  "actual_stdout": "contract checks passed\n",
+  "validation_entry_sha256": "306315459e2ea0355e489a6b750af9dac3c9bae1ea66875f404e8c61ae87f99f",
+  "scope": "Existing project contracts after isolated quote-alignment audit and status-document registration. No model refits."
+}

@@ -1,0 +1,54 @@
+table,field,definition,unit,dtype,rows,missing,unique,min,max
+interval_audit,case_id,Unique interval identifier,identifier/text,object,9,0,9,,
+interval_audit,start_predictor_date,Last received predictor date before the omitted day,calendar date,object,9,0,9,,
+interval_audit,intervening_fixing_date,Chinese fixing day absent from the received pillar table,calendar date,object,9,0,9,,
+interval_audit,end_workbook_date,Received endpoint of the original night ratio,calendar date,object,9,0,9,,
+interval_audit,affected_daily_dates,Affected daily dates,fixing-day count,int64,9,0,1,2.0,2.0
+interval_audit,intervening_fixing_usdcny,Intervening fixing usdcny,RMB per USD,float64,9,0,9,6.2881,7.0354
+interval_audit,end_fixing_usdcny,End fixing usdcny,RMB per USD,float64,9,0,9,6.2764,7.03
+interval_audit,start_x_evening,Start x evening,received rescaled basket-index units,float64,9,0,9,10.45304273125627,11.75312897304768
+interval_audit,end_x_morning,End x morning,received rescaled basket-index units,float64,9,0,9,10.43920871595436,11.68656940837206
+interval_audit,received_night_change,Received night change,dimensionless,float64,9,0,9,0.9955568144067104,1.000195834080528
+interval_audit,received_row_exponent,Exponent inferred from the received day ratio; not an independently verified basket weight,dimensionless,float64,9,0,9,0.7759999999997736,0.8120501753999962
+interval_audit,reconstructed_night_change,Reconstructed night change,dimensionless,float64,9,0,9,0.9955568144067103,1.000195834080528
+interval_audit,night_identity_abs_error,Absolute difference between the received night ratio and reconstruction from its actual endpoints,dimensionless,float64,9,0,3,0.0,2.220446049250313e-16
+interval_audit,intervening_pillar_row_present,Intervening pillar row present,boolean,bool,9,0,1,,
+interval_audit,raw_close_candidate_present,Raw close candidate present,boolean,bool,9,0,1,,
+interval_audit,raw_close_candidate_usdcny,Raw close candidate usdcny,RMB per USD,float64,9,0,9,6.2898,7.0429
+interval_audit,candidate_close_contract_verified,Whether the original close has been verified as the memo Tokyo 17:30 quote; currently false,boolean,bool,9,0,1,,
+interval_audit,interval_ratio_split_identified,Whether sufficient quotes are present to identify both daily components; currently false,boolean,bool,9,0,1,,
+interval_audit,recovered_daily_dates,Recovered daily dates,fixing-day count,int64,9,0,1,0.0,0.0
+interval_audit,status,Status,identifier/text,object,9,0,1,,
+affected_fixing_dates,case_id,Unique interval identifier,identifier/text,object,18,0,9,,
+affected_fixing_dates,fixing_date,Actual Chinese fixing date,calendar date,object,18,0,18,,
+affected_fixing_dates,actual_fixing_usdcny,Actual fixing usdcny,RMB per USD,float64,18,0,18,6.2764,7.0354
+affected_fixing_dates,available_in_existing_filled_fd,Available in existing filled fd,boolean,bool,18,0,1,,
+affected_fixing_dates,missing_reason,Missing reason,identifier/text,object,18,0,2,,
+affected_fixing_dates,repair_status,Repair status,identifier/text,object,18,0,1,,
+received_endpoint_rows,case_id,Unique interval identifier,identifier/text,object,18,0,9,,
+received_endpoint_rows,endpoint_role,Endpoint role,identifier/text,object,18,0,2,,
+received_endpoint_rows,Date,Received endpoint date,calendar date,object,18,0,18,,
+received_endpoint_rows,Xt830,Received rescaled morning basket index,received rescaled basket-index units,float64,18,0,18,10.43920871595436,11.76522985074795
+received_endpoint_rows,Xt1730,Received rescaled evening basket index,received rescaled basket-index units,float64,18,0,18,10.41944604326152,11.75312897304768
+received_endpoint_rows,S_CP,Received official USD/CNY fixing,RMB per USD,float64,18,0,18,6.2764,7.0536
+received_endpoint_rows,close,Received Tokyo 17:30 spot close,RMB per USD,float64,18,0,18,6.2798,7.0589
+received_endpoint_rows,day_change,Received day basket ratio,dimensionless,float64,18,0,18,0.998284275173639,1.00155743835537
+received_endpoint_rows,night_change,Received interval night basket ratio,dimensionless,float64,18,0,18,0.9955568144067104,1.001406509675552
+received_endpoint_rows,StDT,Received day pillar equal to fixing times day ratio,RMB per USD,float64,18,0,18,6.267177629260895,7.047910855375401
+received_endpoint_rows,St+1NT,Received night pillar equal to fixing times interval night ratio,RMB per USD,float64,18,0,18,6.280243796447239,7.027392470762777
+received_endpoint_rows,Sbart+1,Received combined pillar equal to day pillar times night pillar divided by fixing,RMB per USD,float64,18,0,18,6.271015777738617,7.022883811042854
+missing_quote_requests,quote_request_id,Unique missing scalar quote request,identifier/text,object,27,0,27,,
+missing_quote_requests,case_id,Unique interval identifier,identifier/text,object,27,0,9,,
+missing_quote_requests,date,Date,calendar date,object,27,0,9,,
+missing_quote_requests,source_column,Required received-workbook field,identifier/text,object,27,0,3,,
+missing_quote_requests,local_clock,Required quote clock under the memo,identifier/text,object,27,0,2,,
+missing_quote_requests,timezone,IANA quote timezone,identifier/text,object,27,0,1,,
+missing_quote_requests,unit,Unit,identifier/text,object,27,0,2,,
+missing_quote_requests,purpose,Purpose,identifier/text,object,27,0,3,,
+missing_quote_requests,value,Required market quote or compatible basket index; intentionally missing,see unit in corresponding request row,float64,27,27,0,,
+missing_quote_requests,source_path,Source path,identifier/text,object,27,27,0,,
+missing_quote_requests,source_sha256,Source sha256,identifier/text,object,27,27,0,,
+missing_quote_requests,native_quote_timestamp,Native quote timestamp,identifier/text,object,27,27,0,,
+missing_quote_requests,basket_weights_vintage,Basket weights vintage,identifier/text,object,27,27,0,,
+missing_quote_requests,basket_rescaling_contract,Basket rescaling contract,identifier/text,object,27,27,0,,
+missing_quote_requests,verification_status,Verification status,identifier/text,object,27,0,1,,

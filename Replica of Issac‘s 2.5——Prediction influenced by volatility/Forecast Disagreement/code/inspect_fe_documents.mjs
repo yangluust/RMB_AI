@@ -1,0 +1,17 @@
+import { chromium } from '/Users/ianwang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { fileURLToPath,pathToFileURL } from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const root=path.resolve(base,'../..');const out=path.join(base,'output/fe_change_audit');
+const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1100,height:850}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(pathToFileURL(path.join(root,'output/meeting_review_20261008/教授要求_20261008.html')).href,{waitUntil:'networkidle'});
+await page.screenshot({path:path.join(out,'meeting_preview_top.png')});
+await page.locator('summary').filter({hasText:'4. 预测分歧'}).click();
+await page.locator('summary').filter({hasText:'4. 预测分歧'}).scrollIntoViewIfNeeded();
+await page.screenshot({path:path.join(out,'meeting_preview_disagreement.png')});
+await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+const checks=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,imageLoaded:[...document.images].every(i=>i.complete&&i.naturalWidth>0),hasCurrentFEUpdate:document.body.innerText.includes('季度time FE＋horizon FE')}));
+await browser.close();fs.writeFileSync(path.join(out,'meeting_html_inspection.json'),JSON.stringify({checkedAt:new Date().toISOString(),errors,checks},null,2));
+if(errors.length || checks.documentWidth>checks.width || !checks.imageLoaded || !checks.hasCurrentFEUpdate)throw new Error('Meeting reading view failed');
+console.log(JSON.stringify({meetingReadingView:'passed',...checks}));

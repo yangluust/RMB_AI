@@ -1,0 +1,18 @@
+pandoc 
+  to: html
+  output-file: step1_report.html
+  standalone: true
+  section-divs: true
+  html-math-method: mathjax
+  wrap: none
+  default-image-extension: png
+  
+metadata
+  document-css: false
+  link-citations: true
+  date-format: long
+  lang: en
+  title: Step 1：零值与非零预测修改的分布检查
+  
+Output created: step1_report.html
+

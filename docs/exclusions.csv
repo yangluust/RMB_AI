@@ -1,0 +1,165 @@
+path,bytes,sha256,reason
+(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute/cumulative_fd_panel.csv.gz,4575238,,intermediate: rebuildable panel
+(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute_intensity/cumulative_fd_panel.csv.gz,5877892,,intermediate: rebuildable panel
+(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/interval_ledger.csv.gz,873339,,intermediate: rebuildable panel
+(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/net/cumulative_fd_panel.csv.gz,4527916,,intermediate: rebuildable panel
+.DS_Store,16388,,junk: OS/bytecode cache
+Baseline Regression 21d rolling/output/parent_21d.csv.gz,4952671,,intermediate: rebuildable panel
+Baseline Regression cleaned M2 (pooled c)/input/daily_availability.csv.gz,2661705,,intermediate: rebuildable panel
+Baseline Regression cleaned M2 (pooled c)/input/report_availability.csv.gz,455078,,intermediate: rebuildable panel
+Baseline Regression cleaned M2 (pooled c)/output/cleaned_m2_parent.csv.gz,15521377,,intermediate: rebuildable panel
+Baseline Regression extensive margin/.DS_Store,8196,,junk: OS/bytecode cache
+Baseline Regression extensive margin/.Rhistory,0,,junk: editor history
+Baseline Regression extensive margin/M2 Cumulative Z plus L/.Rhistory,0,,junk: editor history
+Baseline Regression extensive margin/output/parent_diagnostics.csv.gz,6892162,,intermediate: rebuildable panel
+Baseline Regression intensive margin/.DS_Store,10244,,junk: OS/bytecode cache
+Baseline Regression intensive margin/output/signed_revision_sample.csv.gz,178636,,intermediate: rebuildable panel
+"Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",25242962,,intermediate: rebuildable panel
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/__pycache__/build_consensus_alignment.cpython-313.pyc,46035,,junk: OS/bytecode cache
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz,27723149,,intermediate: rebuildable panel
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/code/__pycache__/build_forecast_accuracy.cpython-313.pyc,26402,,junk: OS/bytecode cache
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/README.md,392,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.json,1792,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.py,3378,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_cells.csv,829004,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_current_quarters.csv,3738,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_lag_quarters.csv,3737,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_all_quarters.csv,3738,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_target_covered_quarters.csv,3737,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/initial_render_attempt/diagnostic_report.html,35824,,intermediate: retired exploratory probe
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/__pycache__/fe_standardization.cpython-313.pyc,7050,,junk: OS/bytecode cache
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Frequency/code/__pycache__/build_revision_frequency.cpython-313.pyc,30319,,junk: OS/bytecode cache
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/code/__pycache__/build_revision_size.cpython-313.pyc,29825,,junk: OS/bytecode cache
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/code/__pycache__/corrected_revision_definition.cpython-313.pyc,3415,,junk: OS/bytecode cache
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz,3453193,,intermediate: rebuildable panel
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/fd_version_reruns/audited_distribution_panel.csv.gz,3453193,,intermediate: rebuildable panel
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/fd_version_reruns/mapped_source_events.csv.gz,169580,,intermediate: rebuildable panel
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/mapped_source_events.csv.gz,169580,,intermediate: rebuildable panel
+code/lib/__pycache__/bridge.cpython-313.pyc,6745,,junk: OS/bytecode cache
+output/handwritten_notes/IMG_6780.png,21166193,,"personal: handwritten note photo (76 MB), PDF kept instead"
+output/handwritten_notes/IMG_6781.png,20509947,,"personal: handwritten note photo (76 MB), PDF kept instead"
+output/handwritten_notes/IMG_6782.png,19512438,,"personal: handwritten note photo (76 MB), PDF kept instead"
+output/handwritten_notes/IMG_6783.png,17464372,,"personal: handwritten note photo (76 MB), PDF kept instead"
+reference/20250513CPR_RA_Memo.pdf,7960439,,"copyright: paper/memo PDF, SOURCE_MANIFEST.csv keeps the URL"
+reference/Lumpy Forecasts - Baley and Turen (2025-12).pdf,100,,"copyright: paper/memo PDF, SOURCE_MANIFEST.csv keeps the URL"
+reference/Lumpy Forecasts - Baley and Turen (2026-08).pdf,2073575,,"copyright: paper/memo PDF, SOURCE_MANIFEST.csv keeps the URL"
+reference/RMB_slides.pdf,2028428,,"copyright: paper/memo PDF, SOURCE_MANIFEST.csv keeps the URL"
+"reference/State-Dependent Forecasting in Volatile Times - Baley, Turen and Bordini (2026-02).pdf",2402103,,"copyright: paper/memo PDF, SOURCE_MANIFEST.csv keeps the URL"
+reference/rawdata for RMB_slices/_download_manifest.json,37071,,moved to input/SOURCE_MANIFEST_download.json with local_path rewritten
+reference/rawdata for RMB_slices/close_rate_2010_2023.xlsx,74693,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/cpr_2016_2023.xlsx,413933,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ABNAmro.csv,86995,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/AFEX.csv,791,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/AccionesyValores.csv,1329,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/AdvancedCurrencyMarkets.csv,2085,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Ageas.csv,4694,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/AusbilInvestmentManagementLimited.csv,58864,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/AustraliaNewZealandBankingGroup.csv,288013,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BMOCapitalMarkets.csv,47920,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BMetzlerseelSohnCo.csv,3203,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BNPParibas.csv,177477,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BOCOMInternational.csv,870,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BancoBilbaoVizcayaArgentaria.csv,141149,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BancoSantander.csv,2836,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BankJuliusBaer.csv,3729,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BankofAmericaMerrillLynch.csv,205299,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BankofNewYorkMellon.csv,3785,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BankofNewZealand.csv,7742,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Barclays.csv,206642,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BayerischeLandesbank.csv,40671,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/BrownBrothersHarriman.csv,13562,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CIBBank.csv,786,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CICC.csv,339,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CIMB.csv,8543,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CambridgeGlobalPayments.csv,5887,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CanadianImperialBankofCommerce.csv,89738,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ChinaCITICBankInternational.csv,2936,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ChinaConstructionBankAsia.csv,10542,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ChinaMerchantsBank.csv,9777,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Cinkciarzpl.csv,27171,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Citigroup.csv,243230,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Commerzbank.csv,131164,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CommonwealthBankofAustralia.csv,111295,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CreditAgricoleCIB.csv,188171,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/CreditSuisseGroup.csv,179134,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DNB.csv,50157,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DZBank.csv,21771,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DaiwaCapitalMarketsHongKongLtd.csv,5376,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DanskeBank.csv,78713,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DeutscheBank.csv,64578,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/DomMaklerskiAFSSpzoo.csv,5243,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Ebury.csv,36304,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/EmiratesNBD.csv,14797,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ErsteGroupBank.csv,637,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/EurobankCyprus.csv,9471,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ExmoorPartners.csv,1796,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/GoldmanSachsGroup.csv,3960,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/HBOS.csv,710,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/HIFXPLC.csv,1003,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/HLBankSingapore.csv,1959,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/HSBCHoldings.csv,127780,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Handelsbanken.csv,41137,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/HongLeongBankBhd.csv,1144,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ICICIBank.csv,871,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/IDEAglobal.csv,1115,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/INGFinancialMarkets.csv,185203,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/IntesaSanpaolo.csv,10929,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Investec.csv,734,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/JPMorganChase.csv,105881,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/JyskeBank.csv,26095,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/KasikornBank.csv,5996,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/KlarityFX.csv,21121,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/KrungThaiBankPCL.csv,70189,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/LGTBankSingaporeLtd.csv,8175,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/LandesbankBadenWuerttemberg.csv,138487,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/LloydsBankCommercialBanking.csv,187005,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MPSCapitalServices.csv,1118,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MUFG.csv,64798,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MacquarieBank.csv,10980,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MaybankSingapore.csv,166541,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MizuhoBank.csv,48225,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MonexEuropeLtd.csv,34765,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MonexUSACorp.csv,1269,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MorganStanley.csv,239683,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/MouvementDesjardins.csv,95122,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NABBNZ.csv,153615,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NationalBankFinancial.csv,101173,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Natixis.csv,14280,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NatwestMarkets.csv,143624,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NomuraBankInternational.csv,108019,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NorddeutscheLandesbank.csv,138703,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/NordeaBank.csv,67890,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/OverseaChineseBankingCorp.csv,67356,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/PKOBankPolski.csv,29511,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/PNCFinancial.csv,42861,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ParadigmWealthManagement.csv,3942,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/PrestigeEconomicsLLC.csv,102766,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/RBCCapitalMarkets.csv,142107,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/RHBBank.csv,3041,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/RHBOSKSecurities.csv,9054,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Rabobank.csv,172317,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Raiffeisen.csv,6163,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/RandMerchantBank.csv,87836,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ReelKapitalSecurities.csv,19772,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SCBSecurities.csv,15948,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SJSMarkets.csv,54961,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Scotiabank.csv,173675,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SiliconValleyBank.csv,87256,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SkandinaviskaEnskildaBanken.csv,105170,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SocieteGenerale.csv,39569,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/StGeorgeBank.csv,20975,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/StandardBankGroup.csv,13064,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/StandardChartered.csv,268566,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/Swedbank.csv,10041,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/SwissquoteBank.csv,12480,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/TDSecurities.csv,66455,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/TMSBrokers.csv,309,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ThaiMilitaryBank.csv,46433,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/ThePrivateBank.csv,2488,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/UBS.csv,26490,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/UniCredit.csv,27625,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/UnitedOverseasBank.csv,55686,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/VTBCapital.csv,1563,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/WellsFargo.csv,126036,,duplicate: byte-identical to input/original/bloomberg
+reference/rawdata for RMB_slices/invidiual_comapnies/WestpacBanking.csv,247478,,duplicate: byte-identical to input/original/bloomberg
+report/code/__pycache__/state_replication.cpython-313.pyc,65466,,junk: OS/bytecode cache

@@ -1,0 +1,80 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const cfgPath=path.join(root,'report/config/signed_size_slides.json');
+const cfg=JSON.parse(await fs.readFile(cfgPath,'utf8'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const json=async rel=>JSON.parse(await fs.readFile(path.join(root,rel),'utf8'));
+const registry=await json(cfg.master_registry),family=cfg.family;
+const results=await json(family+'/output/results.json'),model=results.models.signed;
+const meta=await json(family+'/output/run_metadata.json'),validation=await json(family+'/output/independent_validation.json');
+const baseline=path.dirname(family);
+if(validation.status!=='passed'||results.spec_id!=='net_z_conditional_signed_revision_directional_controls')throw Error('Current validated directional-control model required');
+for(const field of ['input_sha256','code_sha256','numerical_output_sha256'])for(const [name,h]of Object.entries(meta[field]))if(hash(await fs.readFile(path.resolve(root,baseline,name)))!==h)throw Error('Selected-run identity changed: '+name);
+const terms=model.diagnostics.terms,coefs=Object.fromEntries(model.coefficients.map(c=>[c.term,c]));
+if(terms.length!==8||Object.keys(coefs).length!==8||!terms.includes('market_return_100bp')||terms.includes('market_return_abs_100bp')||!terms.includes('basket_return_100bp')||terms.includes('basket_return_abs_100bp'))throw Error('Signed control specification mismatch');
+for(const [term]of cfg.rows){if(!coefs[term])throw Error('Missing term');for(const k of ['estimate','clustered_standard_error','p_value'])if(!Number.isFinite(coefs[term][k]))throw Error('Invalid inference');}
+if(model.condition!=='D'||model.diagnostics.condition!=='D')throw Error('Expected full revision-only signed sample');
+const record=path.join(root,cfg.record_directory),build=path.join(root,cfg.build_directory);await fs.mkdir(path.join(record,'equations'),{recursive:true});await fs.mkdir(build,{recursive:true});
+const sourceFiles=[family+'/output/results.json',family+'/output/coefficients.csv',family+'/output/clustered_covariance.csv',family+'/output/diagnostics.json',family+'/output/run_metadata.json',family+'/output/independent_validation.json',family+'/REGRESSION_SPECIFICATION.md',family+'/config/models.json',baseline+'/config/common.json'];
+const sourceHashes={};for(const f of sourceFiles)sourceHashes[f]=hash(await fs.readFile(path.join(root,f)));
+const master=path.join(root,registry.current_path),bytes=await fs.readFile(master),before=hash(bytes);
+const snapshot=path.join(root,registry.history_directory,`before_signed_size_${before.slice(0,12)}.pptx`);
+try{await fs.writeFile(snapshot,bytes,{flag:'wx'});}catch(e){if(e.code!=='EEXIST'||hash(await fs.readFile(snapshot))!==before)throw e;}
+for(const [name,f]of [['registry_before.json',cfg.master_registry],['AGENTS_before.md','AGENTS.md'],['handoff_before.md','docs/presentation_master_handoff.md']])await fs.writeFile(path.join(record,name),await fs.readFile(path.join(root,f)));
+const runtime='/Users/ianwang/.cache/codex-runtimes/codex-primary-runtime/dependencies';
+const skill='/Users/ianwang/.codex/plugins/cache/openai-primary-runtime/presentations/26.1013.11914/skills/presentations';
+process.env.RUNTIME_NODE_MODULES=path.join(runtime,'node/node_modules');
+const require=createRequire(path.join(runtime,'node/package.json'));
+const {PresentationFile,FileBlob}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const sharp=require('sharp'),mathRequire=createRequire(path.join(root,'tmp/daily_fd_english_build/package.json'));
+const {mathjax}=mathRequire('mathjax-full/js/mathjax.js');const {TeX}=mathRequire('mathjax-full/js/input/tex.js');const {SVG}=mathRequire('mathjax-full/js/output/svg.js');const {liteAdaptor}=mathRequire('mathjax-full/js/adaptors/liteAdaptor.js');const {RegisterHTMLHandler}=mathRequire('mathjax-full/js/handlers/html.js');const {AllPackages}=mathRequire('mathjax-full/js/input/tex/AllPackages.js');
+const adaptor=liteAdaptor();RegisterHTMLHandler(adaptor);const mathDoc=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:new SVG({fontCache:'none'})});
+const p=await PresentationFile.importPptx(await FileBlob.load(master)),priorCount=p.slides.items.length;
+if(p.slides.items.some(s=>s.shapes.items.some(sh=>String(sh.text??'')===cfg.titles[0])))throw Error('Signed-size section already present; edit current deck instead of duplicating');
+function rect(s,name,x,y,w,h,fill){return s.shapes.add({geometry:'rect',name,position:{left:x,top:y,width:w,height:h},fill,line:{fill:'none',width:0}});}
+function txt(s,name,value,x,y,w,h,size=28,color='#111111',bold=false,align='left'){const sh=s.shapes.add({geometry:'textbox',name,position:{left:x,top:y,width:w,height:h},fill:'none',line:{fill:'none',width:0}});sh.text=value;sh.text.insets=0;sh.text.style={typeface:cfg.font_family,fontSize:size,color,bold,alignment:align};return sh;}
+function frame(title){const s=p.slides.add();s.background.fill='#FFFFFF';rect(s,'header-gray',0,0,1200,36,'#D9D9D9');rect(s,'header-red',0,0,600,36,'#B00000');txt(s,'section','Regression',451,6,146,26,24,'#FFFFFF');rect(s,'title-band',0,36,1200,91,'#F2F2F2');txt(s,'title',title,27,64,1150,55,40,'#CC0000');rect(s,'footer-gray',0,871,1200,29,'#D9D9D9');rect(s,'footer-red',0,871,388,29,'#B00000');txt(s,'footer-subject','Forecast revision size',26,875,355,24,20,'#FFFFFF');txt(s,'footer-section','Net cumulative fixing deviation',425,875,550,24,20,'#B00000');txt(s,'page','',1105,875,85,24,20,'#B00000');return s;}
+const equations=[];
+async function eq(s,name,tex,cx,y,maxW,height,color='#111111'){
+ const outer=adaptor.outerHTML(mathDoc.convert(tex,{display:true}));if(outer.includes('data-mjx-error'))throw Error('LaTeX error: '+name);let svg=outer.slice(outer.indexOf('<svg'),outer.lastIndexOf('</svg>')+6);const vb=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);const w=Math.min(maxW,height*vb[2]/vb[3]),h=w*vb[3]/vb[2];svg=svg.replace(/width="[^"]*"/,'width="'+Math.ceil(w*3)+'"').replace(/height="[^"]*"/,'height="'+Math.ceil(h*3)+'"').replaceAll('currentColor',color);const stem=path.join(record,'equations',name);await fs.writeFile(stem+'.tex',tex+'\n');await fs.writeFile(stem+'.svg',svg);const png=await sharp(Buffer.from(svg)).png().toBuffer();await fs.writeFile(stem+'.png',png);s.images.add({name,blob:png.buffer.slice(png.byteOffset,png.byteOffset+png.byteLength),contentType:'image/png',fit:'contain',alt:'LaTeX: '+tex,position:{left:cx-w/2,top:y,width:w,height:h}});equations.push({slide:p.slides.items.indexOf(s)+1,name,latex:tex,position:{left:cx-w/2,top:y,width:w,height:h}});
+}
+const s1=frame(cfg.titles[0]);
+txt(s1,'outcome-heading','Signed forecast change, conditional on an update',64,157,1090,39,29,'#B00000',true);
+await eq(s1,'signed-size-outcome',String.raw`Y_{iTt}=10{,}000\bigl[\ln F_{iTt}-\ln F_{iT,t-1}\bigr],\qquad D_{iTt}=1`,600,212,1060,39);
+await eq(s1,'signed-size-model',cfg.formula,600,285,1070,319);
+txt(s1,'direction-explanation','Market return and basket movement retain their signs.',64,664,1090,42,30);
+txt(s1,'one-model-explanation','One model pools upward and downward revisions.',64,731,1090,42,30,'#B00000');
+txt(s1,'fixed-effects','Institution, observation-quarter and horizon fixed effects',64,817,1090,31,24,'#555555');
+
+const s2=frame(cfg.titles[1]);
+const f=v=>v.toFixed(cfg.decimals),stars=p=>p<.01?'***':p<.05?'**':p<.1?'*':'';
+const values=[['Regressor','Signed revision']],cells=[];
+for(const [term,label]of cfg.rows){const c=coefs[term];const display=`${f(c.estimate)}${stars(c.p_value)}\n(${f(c.clustered_standard_error)})`;values.push([label,display]);cells.push({term,estimate:c.estimate,se:c.clustered_standard_error,p_value:c.p_value,display,bold:c.p_value<cfg.bold_p_less_than});}
+values.push(['Observations',model.diagnostics.observations.toLocaleString('en-US')],['Date clusters',model.diagnostics.date_clusters.toLocaleString('en-US')],['Within R-squared',model.diagnostics.within_r_squared.toFixed(4)]);
+const table=s2.tables.add({rows:values.length,columns:2,left:90,top:150,width:1020,height:633,columnWidths:[670,350],values});
+table.styleOptions={headerRow:false,bandedRows:false,firstColumn:false};table.borders.assign({fill:'#FFFFFF',width:0});
+table.cells.block({row:0,column:0,rowCount:values.length,columnCount:2}).assign({fill:'#FFFFFF',textStyle:{typeface:cfg.font_family,fontSize:25,color:'#111111'},margins:{left:8,right:8,top:0,bottom:0}});
+for(let r=0;r<values.length;r++){table.rows[r].height=r===0?44:r<=8?62:31;for(let c=0;c<2;c++){const significant=r>=1&&r<=8&&c===1&&coefs[cfg.rows[r-1][0]].p_value<cfg.bold_p_less_than;table.getCell(r,c).text.style={typeface:cfg.font_family,fontSize:r===0?28:r<=8?25:23,color:r===0?'#B00000':'#111111',bold:r===0||significant,alignment:c===0?'left':'center'};}}
+table.cells.block({row:0,column:0,rowCount:1,columnCount:2}).assign({borders:{bottom:{fill:'#B00000',width:1.4}}});
+txt(s2,'table-fe-note','Institution, observation-quarter and horizon fixed effects. Outcome: log bp.',56,798,1090,28,23,'#555555');
+await eq(s2,'signed-size-inference-key',String.raw`\text{Date-clustered SE in parentheses. Bold: ** or ***.}\quad{}^*p<0.10,\ {}^{**}p<0.05,\ {}^{***}p<0.01`,601,832,1090,26,'#555555');
+const notes='Sources: '+family+'/output/results.json; '+family+'/output/coefficients.csv; '+family+'/REGRESSION_SPECIFICATION.md; '+family+'/output/run_metadata.json; '+family+'/output/independent_validation.json.\nThis is the current user-authorized replacement with SIGNED net market and basket controls, not the archived absolute-control signed model. The saved run was independently validated. This presentation only reads these results and does not estimate or modify research outputs.\nObservation: institution i, same forecast target T, fixing/observation date t. F is USD/CNY forecast level in RMB per USD. Y=10000*(log current forecast-log audited own forecast from the previous fixing day), in log basis points. Positive Y is an upward forecast revision, implying weaker expected RMB; negative Y is downward, implying stronger expected RMB. P is log prior own forecast, not an error.\nThe sample is D=1 from the unchanged basket-complete parent: '+model.diagnostics.observations+' revisions with '+model.diagnostics.date_clusters+' date clusters, '+model.sample.institutions+' institutions, '+model.sample.quarters+' quarters and '+model.sample.horizon_bins+' horizon bins. No unchanged forecasts are used as size observations. One signed model pools both directions; there are no directional signed model duplicates.\nZ+ and Z- are nonnegative magnitudes formed AFTER summing signed daily net FD over the inherited reset<fixing date<=previous observation fixing day interval, in100log-bp units. No duration division. V is the standardized lagged20-fixing-day volatility, lagged one fixing day. R and B are signed accumulated market/basket log changes over the SAME interval, scaled to100logbp. Preserve sign instead of taking absolute values. Basket means combined synthetic-basket-implied USD/CNY movement, not raw CFETS index levels.\nInstitution, current observation-quarter and horizon FE; no target FE. Equal-row-weight within OLS. Date-clustered CR1 with t('+model.diagnostics.reference_df+') inference and inherited parameter-count convention. Coefficients are conditional associations, not causal effects. Retrospective FD/timing flags remain.\n';
+s1.speakerNotes.text=notes+'\nThe equation preserves all terms and the seven-line arrangement supplied by the user. Signed market and basket movements align control interpretation with the signed outcome. This is the user-selected specification, not a general claim that every signed regression must use signed controls.';
+s2.speakerNotes.text=notes+'\nAll eight coefficients, clustered standard errors, p-values and summary counts are read by semantic term from current canonical results. Numbers are displayed to4decimals. Parentheses hold date-clustered STANDARD ERRORS, not standard deviations or t statistics. Both coefficient and SE are bold exactly when unrounded p<0.05; stars use ***p<0.01,**p<0.05,*p<0.10. FD/market/basket coefficients are revision logbp per100logbp regressor unit; volatility is per1standardized unit and prior forecast per1log unit. The negative-FD main effect is not significant at5%; the positive-FD/volatility interaction has one star and remains unbolded.';
+for(const s of [s1,s2])s.speakerNotes.append('\nLaTeX sources:\n'+equations.filter(e=>e.slide===p.slides.items.indexOf(s)+1).map(e=>e.latex).join('\n'));
+const total=p.slides.items.length;if(total!==priorCount+2)throw Error('Exactly2new slides required');
+for(let i=0;i<total;i++){const fields=p.slides.items[i].shapes.items.filter(sh=>['page','footer-page'].includes(sh.name));if(fields.length!==1)throw Error('Page field mismatch');fields[0].text=`${i+1} / ${total}`;}
+await fs.writeFile(path.join(record,'equations.json'),JSON.stringify(equations,null,2)+'\n');await fs.writeFile(path.join(record,'display_cells.json'),JSON.stringify(cells,null,2)+'\n');
+const draft=path.join(build,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(draft);
+const final=path.join(build,'validated_v2','with_signed_size.pptx');await fs.mkdir(path.dirname(final),{recursive:true});
+await finalizePresentation({workspaceDir:root,candidatePath:draft,finalPath:final,pythonExecutable:path.join(runtime,'python/bin/python3'),integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','11430000,8572500','--validate-bullet-geometry','--validate-heading-fit','--require-native-table-slide','12','--require-native-table-slide',String(priorCount+2)],explicitTotalSlideCount:total,requiredNativeTableOwnerSlides:[12,priorCount+2],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'design',families:[cfg.font_family]},verifyArtifactToolImport:true,receiptPath:path.join(record,'validation_v2.json')});
+const saved=await PresentationFile.importPptx(await FileBlob.load(final));for(let i=0;i<total;i++){const png=await saved.export({slide:saved.slides.items[i],format:'png',scale:1.25});await fs.writeFile(path.join(record,`slide-${i+1}.png`),new Uint8Array(await png.arrayBuffer()));}
+for(const [f,h]of Object.entries(sourceHashes))if(hash(await fs.readFile(path.join(root,f)))!==h)throw Error('Protected source changed during presentation build');
+await fs.writeFile(path.join(record,'source_check.json'),JSON.stringify({current_model_id:results.spec_id,saved_validation:validation.status,selected_execution_identities_verified:true,signed_market_and_basket_terms_verified:true,all_eight_required_terms_present:true,observations:model.diagnostics.observations,date_clusters:model.diagnostics.date_clusters,source_sha256:sourceHashes,upstream_models_refitted:false},null,2)+'\n');
+await fs.writeFile(path.join(record,'edit_record.json'),JSON.stringify({master_path:registry.current_path,before_sha256:before,source_matches_registered_hash:before===registry.sha256,snapshot:path.relative(root,snapshot),candidate:path.relative(root,final),after_sha256:hash(await fs.readFile(final)),prior_slide_count:priorCount,slide_count:total,added_slides:2,added_slide_titles:cfg.titles,equations:equations.length,native_table_slides:[12,priorCount+2],upstream_estimators_run:false,visual_review:'pending',code_sha256:hash(await fs.readFile(fileURLToPath(import.meta.url))),config_sha256:hash(await fs.readFile(cfgPath)),runtime:{node:process.version,artifact_tool:'2.8.94',mathjax:'3.2.2'}},null,2)+'\n');
+console.log(JSON.stringify({validated_file:final,slides:total,new_slides:2}));

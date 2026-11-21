@@ -1,0 +1,19 @@
+{
+  "spec_id": "disagreement_accuracy_english_presentation",
+  "source_module_root": "Replica of Issac‘s 2.5——Prediction influenced by volatility",
+  "highlight_quarter": "2017Q2",
+  "cases": [
+    {"case_id": "case_1", "observation_date": "2017-06-20", "target_id": "2017-09-30"},
+    {"case_id": "case_2", "observation_date": "2017-06-20", "target_id": "2017-12-31"},
+    {"case_id": "case_3", "observation_date": "2017-06-20", "target_id": "2018-03-31"}
+  ],
+  "selection_reason": "Keep the earlier 2017-06-20 example and use the three nearest available target dates with at least 40 institutions. The earlier anchor cell was nearest the 2017Q2 median current-forecast disagreement. These are purposive illustrations, not a representative sample.",
+  "minimum_institutions": 40,
+  "central_interval_quantiles": [0.1, 0.9],
+  "figure_size_inches": [16, 9],
+  "png_dpi": 240,
+  "numeric_tolerance_bp": 0.0000001,
+  "language": "English",
+  "colors": {"forecasts": "#2D6283", "forecast_error": "#CD7D29", "realization": "#B5443C", "center": "#263746", "muted": "#687582"},
+  "swarm": {"horizontal_step": 0.045, "vertical_minimum_gap": 0.024, "case_spacing": 1.6}
+}

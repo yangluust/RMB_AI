@@ -1,0 +1,17 @@
+# OS / editor / bytecode noise
+.DS_Store
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.Rhistory
+.ipynb_checkpoints/
+
+# Generated layers: regenerate with scripts/rebuild_all.sh
+**/output/**/*.csv.gz
+**/output/**/*.npz
+**/output/**/*.parquet
+
+# Personal material and third-party documents
+output/handwritten_notes/IMG_*.png
+reference/*.pdf

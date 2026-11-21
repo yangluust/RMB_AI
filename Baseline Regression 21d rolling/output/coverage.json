@@ -1,0 +1,72 @@
+{
+ "sample_rows": 252618,
+ "sample_dates": 1216,
+ "revisions_sample": 4732,
+ "revisions_complete": 4545,
+ "complete_rows": 243241,
+ "complete_dates": 1174,
+ "first_complete_date": "2017-02-09",
+ "last_complete_date": "2021-12-31",
+ "missing_rows": {
+  "Z21": 9377,
+  "G": 0,
+  "vol": 0,
+  "prior": 0,
+  "fd_window": 9377,
+  "market_window": 0
+ },
+ "basket": {
+  "zero_filled_rows": 49832,
+  "share_zero_filled": 0.19726226951365303,
+  "missing_days_mean": 0.5622402204118472,
+  "missing_days_max": 21,
+  "distribution": {
+   "0": 202786,
+   "1": 4902,
+   "2": 37120,
+   "3": 3643,
+   "4": 234,
+   "5": 234,
+   "6": 233,
+   "7": 233,
+   "8": 233,
+   "9": 232,
+   "10": 232,
+   "11": 231,
+   "12": 231,
+   "13": 231,
+   "14": 231,
+   "15": 231,
+   "16": 231,
+   "17": 231,
+   "18": 231,
+   "19": 230,
+   "20": 230,
+   "21": 228
+  }
+ },
+ "outcomes_complete": {
+  "D": 4545,
+  "Du": 1737,
+  "Dd": 2808,
+  "D_equals_Du_plus_Dd": true
+ },
+ "fe_levels": {
+  "company": 90,
+  "quarter": 20,
+  "horizon_bin": 12
+ },
+ "year_counts": {
+  "2017": 51501,
+  "2018": 52709,
+  "2019": 49790,
+  "2020": 48595,
+  "2021": 40646
+ },
+ "revision_event_mismatch": 0,
+ "volatility_standardization": {
+  "mean": 0.0024135818769849505,
+  "sd": 0.0008420281158091086,
+  "unique_dates": 1216
+ }
+}

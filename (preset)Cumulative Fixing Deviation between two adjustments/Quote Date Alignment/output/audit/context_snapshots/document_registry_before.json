@@ -1,0 +1,27 @@
+{
+  "updated_at_utc": "2026-10-08T11:26:13.540528+00:00",
+  "updates": {
+    "(preset)Cumulative Fixing Deviation between two adjustments/SOURCE_MANIFEST.csv": {
+      "before_sha256": "457130a372ac9556eb0335edef8c39ebb95c3accc0b26b6475c2b4d437eaa1d7",
+      "after_sha256": "7036643c2e75b4157687b8ea12dee5619860207d46da9982c24c481d1700c70c",
+      "before_snapshot": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/output/fe_change_audit/manifest_snapshots/inventory-0.csv",
+      "path_base": "(preset)Cumulative Fixing Deviation between two adjustments",
+      "updated_document_paths": [
+        "../AGENTS.md"
+      ],
+      "reason": "User authorized related documentation updates; no scientific inventory row is changed"
+    },
+    "output/meeting_review_20261008/SOURCE_MANIFEST.csv": {
+      "before_sha256": "310106ff55100192d20fc978aeca87216ac2a151a50203313608c702e4f7302f",
+      "after_sha256": "b185b2b79e002e7cbbfe5d6c21f1135a3e66278556216360f31b920158d5d1b3",
+      "before_snapshot": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/output/fe_change_audit/manifest_snapshots/inventory-1.csv",
+      "path_base": ".",
+      "updated_document_paths": [
+        "output/meeting_review_20261008/教授要求_20261008.html",
+        "output/meeting_review_20261008/教授要求_20261008.md",
+        "docs/meeting_20261008_handoff.md"
+      ],
+      "reason": "User authorized related documentation updates; no scientific inventory row is changed"
+    }
+  }
+}

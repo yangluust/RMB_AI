@@ -1,0 +1,9 @@
+path,sha256,role
+"Fixed Effects: institution, quarter and horizon/README.md",aebb5aa4b16f2963a3ecdca87479135ebb3d74caec7d8400b1b72a4c86c5e4d9,docs
+"Fixed Effects: institution, quarter and horizon/code/build_behavior_fe_panel.py",bbea0bc133019f2f7b6f3caea13af6ae36a816cf27124fe6580923c8043e0e41,code
+"Fixed Effects: institution, quarter and horizon/config/behavior_fe.json",3e621e71f0498a1e5a47e059d673abe845a90518224be60ca206ccba48853ff5,config
+"Fixed Effects: institution, quarter and horizon/docs/build_behavior_fe_panel.md",c5ea7d0f0b6de1484f712f262e65240933354655a992e34ba6744b3fddf4bc28,docs
+"Fixed Effects: institution, quarter and horizon/output/behavior_fe_diagnostics_h252.json",e8dc39999941494cd1f0ef4bef111d54c0ab2dc50dbc4c560d4cab76475aaa2d,derived
+"Fixed Effects: institution, quarter and horizon/output/behavior_fe_level_support_h252.csv",a90112eaa1165c85cd2bbeb9a88f8dbd812276e50f69c90353121ae4c57aee45,derived
+"Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b,derived
+(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz,0b6208fbd82f152969787e3eccabcea7d4ae3bf25c66546de4f52bb63ec9e08f,input

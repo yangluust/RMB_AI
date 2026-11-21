@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-08T12:08:06.585359+00:00",
+  "code_sha256": "a992af420781efe62f1ea90115cb93215208a1383b0e08a544942bdad0c88730",
+  "run_metadata_sha256": "8fd8b9175a6ba16fcc84b8caea28937994e73a021d826c0d9d140c5cf7d591d6",
+  "intervals_independently_checked": [
+    {
+      "case_id": "interval_01",
+      "identity_abs_error": 0.0,
+      "affected_dates": [
+        "2017-04-14",
+        "2017-04-17"
+      ]
+    },
+    {
+      "case_id": "interval_02",
+      "identity_abs_error": 7.771561172376096e-16,
+      "affected_dates": [
+        "2017-12-25",
+        "2017-12-26"
+      ]
+    },
+    {
+      "case_id": "interval_03",
+      "identity_abs_error": 3.3306690738754696e-16,
+      "affected_dates": [
+        "2018-03-30",
+        "2018-04-02"
+      ]
+    },
+    {
+      "case_id": "interval_04",
+      "identity_abs_error": 2.220446049250313e-16,
+      "affected_dates": [
+        "2018-12-25",
+        "2018-12-26"
+      ]
+    },
+    {
+      "case_id": "interval_05",
+      "identity_abs_error": 2.220446049250313e-16,
+      "affected_dates": [
+        "2019-04-19",
+        "2019-04-22"
+      ]
+    },
+    {
+      "case_id": "interval_06",
+      "identity_abs_error": 5.551115123125783e-16,
+      "affected_dates": [
+        "2019-12-25",
+        "2019-12-26"
+      ]
+    },
+    {
+      "case_id": "interval_07",
+      "identity_abs_error": 1.6653345369377348e-15,
+      "affected_dates": [
+        "2020-04-10",
+        "2020-04-13"
+      ]
+    },
+    {
+      "case_id": "interval_08",
+      "identity_abs_error": 0.0,
+      "affected_dates": [
+        "2020-12-25",
+        "2020-12-28"
+      ]
+    },
+    {
+      "case_id": "interval_09",
+      "identity_abs_error": 9.992007221626409e-16,
+      "affected_dates": [
+        "2021-04-02",
+        "2021-04-06"
+      ]
+    }
+  ],
+  "missing_quote_requests_verified": 27,
+  "protected_scientific_assets_unchanged": 709,
+  "official_fixings_not_used_as_market_quotes": true,
+  "existing_fd_not_modified": true,
+  "no_estimation": true,
+  "repair_status": "awaiting_source_quotes"
+}

@@ -1,0 +1,194 @@
+{
+  "spec_id": "step1_zero_nonzero_distribution",
+  "generated_at_utc": "2026-10-06T18:15:53.036352+00:00",
+  "command": [
+    "/usr/local/bin/python3.13",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py",
+    "--config",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/output/fd_version_reruns/resolved_config/step1_shared.json",
+    "--skip-render"
+  ],
+  "coverage": {
+    "date_min": "2016-01-04",
+    "date_max": "2022-02-28",
+    "institutions": 97,
+    "targets": 28
+  },
+  "panel_audit": {
+    "input_rows": 314633,
+    "first_reports_excluded": 673,
+    "missing_prior_before": 912,
+    "warmup_priors_recovered": 239,
+    "revisions_recovered_at_entry": 11,
+    "valid_prior_rows": 313960
+  },
+  "event_audit": {
+    "canonical_calendar_events": 41746,
+    "events_mapped_into_fe_view": 12421,
+    "matched_event_kinds": {
+      "numerical": 5996,
+      "same": 5752,
+      "first": 673
+    },
+    "same_value_only_panel_rows": 5709,
+    "multiple_events_on_one_fixing_day_rows": 45,
+    "multiple_numerical_events_on_one_fixing_day_rows": 2,
+    "timing_ambiguous_panel_rows": 11451
+  },
+  "runtime": {
+    "python": "3.13.12 (v3.13.12:1cbe4818347, Feb  3 2026, 13:36:53) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "executable": "/usr/local/bin/python3.13",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0"
+    },
+    "uv_lock_present": false,
+    "uv_available": false
+  },
+  "inputs": {
+    "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz": "e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b",
+    "Baseline Regression/config/baseline_common.json": "4680001fd3e5d43bb045366cf0519b8fd87194a9629204c5c5765756e2218cd7",
+    "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py": "d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51"
+  },
+  "validation": {
+    "same_value_updates_nonrevisions": true,
+    "protected_source_unchanged": true,
+    "model_estimation_run": false,
+    "event_counter_reconciliation": true,
+    "html_render_succeeded": true,
+    "independent_validation_completed": false
+  },
+  "fd_version": "shared_no_fd",
+  "fd_version_label": "两版共享修订核查",
+  "effective_config": {
+    "spec_id": "step1_zero_nonzero_distribution",
+    "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "event_loader": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py",
+    "baseline_config": "Baseline Regression/config/baseline_common.json",
+    "output_dir": "output/fd_version_reruns",
+    "bp_per_log_unit": 10000.0,
+    "quantiles": [
+      0.9,
+      0.95
+    ],
+    "rounding_sensitivity_decimal_places": [
+      2,
+      3,
+      4
+    ],
+    "numerical_validation_tolerance": 1e-12,
+    "render_html": false
+  },
+  "effective_baseline_config": {
+    "spec_id": "baseline_v2_strict_fd_institution_quarter_horizon_h252",
+    "sample": {
+      "start_quarter": "2016Q1",
+      "end_quarter": "2021Q4",
+      "max_horizon_fixing_days": 252,
+      "require_risk_set_observed": true
+    },
+    "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "input_z_panel": "preset：Cumulative Fixing Deviation between two adjustments/output/strict_cumulative_fixing_deviation_panel_h252.csv.gz",
+    "z_column_bp": "Z_FD_market_residual_strict_tm1_bp",
+    "volatility_column": "px_close_1d_volatility_20d_lag1_fixing_day",
+    "market_return_column": "px_close_1d_log_change",
+    "horizon_column": "horizon_month_21d",
+    "time_fe_column": "decision_quarter",
+    "fixed_effects": [
+      "company",
+      "decision_quarter",
+      "horizon_month_21d"
+    ],
+    "cluster_column": "date",
+    "scales": {
+      "bp_per_100bp_unit": 100.0,
+      "bp_per_log_unit": 10000.0,
+      "volatility_standardization_ddof": 0
+    },
+    "models": {
+      "revision_probability": {
+        "outcome": "revision_event",
+        "sample_condition": "full risk set",
+        "z_transform": "absolute",
+        "market_transform": "absolute"
+      },
+      "signed_revision": {
+        "outcome": "revision_log_panel",
+        "sample_condition": "revision_event == 1",
+        "z_transform": "signed",
+        "market_transform": "signed"
+      },
+      "absolute_revision_size": {
+        "outcome": "absolute revision_log_panel in bp",
+        "sample_condition": "revision_event == 1",
+        "z_transform": "absolute",
+        "market_transform": "absolute"
+      }
+    },
+    "estimation": {
+      "estimator": "within-transformed OLS",
+      "regressors": [
+        "z_100bp",
+        "volatility_z",
+        "z_x_volatility_z",
+        "market_return_100bp"
+      ],
+      "cluster_inference": "date-clustered CR1 covariance with t(G-1) reference degrees of freedom",
+      "target_fixed_effect": null
+    },
+    "validation": {
+      "tolerance": 1e-09,
+      "self_test_seed": 20261004
+    }
+  },
+  "stage": "step1",
+  "estimation_algorithms_unchanged": true,
+  "specification_sha256": "4271bda2b7874dcdbd220167f2acf12cccd8bf0715f3efe4ffed1cf0937afd13",
+  "actual_stage_command": [
+    "/usr/local/bin/python3.13",
+    "-u",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py",
+    "--config",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/output/fd_version_reruns/resolved_config/step1_shared.json",
+    "--skip-render"
+  ],
+  "orchestrator_command": [
+    "/usr/local/bin/python3.13",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Two-Part Process Validation/code/run_fd_version_reruns.py"
+  ],
+  "code_hashes": {
+    "Two-Part Process Validation/code/run_fd_version_reruns.py": "012cf5a83f6da3babf5eaa452b430772d274e25335c71cd56b958f745e127b16",
+    "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py": "9d7d7679c108363e240a4bd28b7466d8d0faf660fb3248e105109d7656bc6831",
+    "Baseline Regression/code/run_baseline_regressions.py": "73d98483f0f64f6d88040b6bd75dfcecee616c3e58eccbe2ee7d1a0e9366a5f4",
+    "Two-Part Process Validation/Step 2 Common Sample Marginal Effects/code/run_step2.py": "dbebba9787e06fea39395e1496a5a597efb9613ff3363934568bbc73e3c3cab1",
+    "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/code/corrected_revision_definition.py": "d6d79042845bfcddf82c9801646cf0516394ca8246d33e2167cf33fa9c3997a4"
+  },
+  "config_hashes": {
+    "Two-Part Process Validation/config/fd_version_reruns.json": "92d19d82a97c5c434f7a17c09dad994dd56e8724e913c328e26594ef716e39ae",
+    "Two-Part Process Validation/output/fd_version_reruns/resolved_config/step1_shared.json": "66480eb6d5b1fdb2631aa4f4bce80da11b8c466ae35349155d1eb6a2b33542a4",
+    "Baseline Regression/config/baseline_common.json": "4680001fd3e5d43bb045366cf0519b8fd87194a9629204c5c5765756e2218cd7",
+    "Baseline Regression/config/fd_version_reruns.json": "13ca6d94784e3eb829557cc3232ea1613c7c5ab0b17a8c1ee886aa1f8aca727a"
+  },
+  "outputs": {
+    "audited_distribution_panel.csv.gz": "4f8018fe4a34aa4c398cad86431b71ca36c862656ebf2823b68da2f42fdb7f70",
+    "codebook.csv": "cbecb03da9dd20841dda598a620a1e00efc3a6c1065184c390818e9b691f7b88",
+    "direction_summary.csv": "ca581144e979e3fad3e4d41ebc101e2542f3ae40e1d1fd49d4bda20d196de7f7",
+    "execution_log.txt": "7b1fb66ad38f6d801f5c455ffb7128dd0bc38cc1a6765565b251ce2846260ca0",
+    "findings_CN.md": "8dc0fab1d7708682a51cd2079e944d99a551ec22c434c558aa42f4ba02348122",
+    "horizon_summary.csv": "120c46d0afed57ad7799dcc8d4d9aaf7f17fd480e48c631c49c0529d19e55d70",
+    "institution_summary.csv": "1327fde5a2214492f1918b43a62401c3185397737a4d317215a2a68f0057273e",
+    "mapped_source_events.csv.gz": "07fc46f990c543b2ec9009b104bf59b1ac4ef11d7040d1d65e880d6e21f771c1",
+    "multiple_event_days.csv": "72e088b9506d95929820eaf946b72051fc921dc58a1052ac3178df3480a50618",
+    "overall_summary.csv": "1723746e6aa91601b8228f0f6578003774a2901d3d98b6f3188958657f1f8d31",
+    "quarter_summary.csv": "3a3c028498dcafbf931a9ccbaa28321958cac2e50596abb44cbcd82821ca348a",
+    "render_log.txt": "c3bd627c0575c2dfc1b66c6838d495310733431740cf1c8847c8b4e85aa977fc",
+    "rounding_sensitivity.csv": "30ef7ba30d1d820ec9fd13723b39e8ca2d6adebdc6500a1b81a7d355598a7cf9",
+    "step1_report.html": "afb62a8360ea6b73b7acb62984bff90dcac1443ce18c148e00d27a61fa8c090a",
+    "step1_report.qmd": "0978e1453981905e5ff753393689002cdc34cf399a82f9efe002c1dc729a3e50",
+    "zero_nonzero_distribution.png": "04075cc711629d41aeef36be658da35a8b9a70788948de97e8241a6a5aa2fc89"
+  }
+}
