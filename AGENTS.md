@@ -47,7 +47,7 @@ advisor/credit decision.
 
 | Path | Role | Authority |
 |---|---|---|
-| `input/original/` | raw forecast histories mirrored from yangluust/RMB_AI; per-file sha256 in `input/SOURCE_MANIFEST.csv` | immutable source |
+| `input/original/` | Bloomberg raw forecast histories | immutable source |
 | `input/received/cpr_memo/` | received basket workbook | immutable source |
 | `cleaned/` | canonical forecast fact, dimensions, codebook, builder | canonical cleaned layer |
 | `(preset)Cumulative Fixing Deviation between two adjustments/` | daily FD primary, cumulative FD panels, construction code/config | generated data pipeline |
@@ -86,21 +86,6 @@ Replicas expect that location; the legacy project had moved it under
    panel, the cumulative net-FD panel and the audited revision panel; document
    grain, keys, sample filters, units and FE before estimation. The legacy
    project's 232,178-row parent is a historical result, not a current input.
-
-### Provenance and the reproduction boundary
-
-- `input/original/bloomberg/` — 116 files mirrored from
-  <https://github.com/yangluust/RMB_AI> at commit `a11d4e82` (2026-10-27),
-  downloaded 2026-11-16. `input/SOURCE_MANIFEST_download.json` records the
-  upstream `git_blob_sha1` per file; `input/SOURCE_MANIFEST.csv` records a
-  sha256 per file in layout order.
-- `input/received/cpr_memo/new_pillar1724.xlsx` — received; origin, date and
-  licence were never recorded. Do not redistribute without confirmation.
-- `(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz`
-  (37 MB, sha256 `0b6208fb…`) — declared `immutable_input` by the preset's own
-  `SOURCE_MANIFEST.csv`, and **no code in this tree or in either legacy tree
-  produces it**. The reproducible chain starts here. Never claim replication
-  from the raw CSVs alone.
 
 Quotation direction: USD/CNY is RMB per USD; higher = weaker RMB. Revision
 outcome: log change in the forecast level, in basis points
@@ -153,10 +138,6 @@ packages or migrate the environment without user approval.
   (sibling of the 21-day module), as part of the thinking chain. It is not part
   of the baseline because it is mechanically ±(Du-Dd) and fragile to FE.
 - No baseline sample, specification, estimation command or result exists yet.
-- Environment: install `requirements-data.txt` for the data pipeline and
-  `requirements-analysis.txt` for estimation. `pyproject.toml` pairs two
-  different observed runtimes and must not be used to install a tree; see
-  `docs/environment.md`.
 
 ## Maintenance
 

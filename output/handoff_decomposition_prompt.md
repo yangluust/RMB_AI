@@ -169,7 +169,7 @@ decomposition_at_vs_individual/
 - M2 results: Baseline Regression extensive margin/M2 Cumulative Z plus L/output/results.json
 - M3 results: Baseline Regression extensive margin/M3 Daily Z plus L/output/results.json
 - M4 results: Baseline Regression extensive margin/M4 L only/output/results.json
-- 21d / intensive: Baseline Regression 21d rolling/、Baseline Regression intensive margin/
+- 21d / intensive: Baseline Regression 21d rolling/、Baseline Regression M2 intensive margin/
 - Z–L deck: output/z_l_ppt/
 - 设计背景: docs/probability_model_review.md
 - Legacy slices/net-Z reference（只读）: /Users/ianwang/Desktop/lumpy forecast in CNY:USD legacy ver/Baseline Regression 20261015ver net Z/

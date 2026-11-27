@@ -241,7 +241,7 @@ def main() -> None:
         (FE_ROOT / "README.md", "docs"),
         (FE_ROOT / "docs" / "build_behavior_fe_panel.md", "docs"),
         (CONFIG, "config"),
-        (Path(__file__).resolve(), "code"),
+        (Path(__file__), "code"),
         (INPUT_PANEL, "input"),
         (OUTPUT_PANEL, "derived"),
         (OUTPUT_LEVELS, "derived"),

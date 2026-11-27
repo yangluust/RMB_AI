@@ -13,7 +13,7 @@ controls; 232,178 rows / 1,216 dates, 4,398 revisions. Outcomes are `Du`, `Dd`
 and `Du - Dd`; `D` is descriptive only. Date-clustered CR1, `t(G-1)`.
 
 This module is the extensive-margin counterpart of
-`Baseline Regression intensive margin/` (conditional size models). The
+`Baseline Regression M2 intensive margin/` (conditional size models). The
 `Baseline Regression 21d rolling/` module is a separate exposure experiment and
 is not part of this module.
 

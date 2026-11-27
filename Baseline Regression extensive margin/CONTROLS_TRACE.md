@@ -112,7 +112,7 @@ stale/no-controls.
 |---|---|---|---|
 | New M1–M4 (`Baseline Regression extensive margin/`) | **No pre-fix; fixed 2026-11-20** | **Yes** (company, quarter, horizon) | spec says controls; code omitted them pre-fix |
 | `Baseline Regression 21d rolling/` | Yes (G±, P, R±, B±, V) | Yes | full M2-style set |
-| `Baseline Regression intensive margin/` | Yes (G±, P, R±, B±, V) | Yes | size models |
+| `Baseline Regression M2 intensive margin/` | Yes (G±, P, R±, B±, V) | Yes | size models |
 | `Baseline Regression cleaned M2 (pooled c)/` | Yes (G±, P, R±, B±, V) | Yes | cleaned models |
 | Legacy `Baseline Regression/` main | Yes, but narrower: V, R, X×V | Yes (company, quarter, horizon) | earlier baseline; no G/prior/basket |
 | Legacy `Baseline Regression 20261015ver net Z/` | Yes (Z±, V, interactions, market, basket, prior) | Yes | sole-primary net baseline |

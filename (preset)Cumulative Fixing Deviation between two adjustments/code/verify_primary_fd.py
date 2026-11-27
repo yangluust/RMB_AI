@@ -69,11 +69,7 @@ def verify(config_path=DEFAULT_CONFIG):
     assert (panels['daily_absolute'].loc[complete,'cumulative_fd_log']+1e-12>=panels['net'].loc[complete,'cumulative_fd_log'].abs()).all()
     comparisons={}
     for measure,identity in config['comparison_inputs'].items():
-        path=PROJECT/identity['path']
-        if not path.is_file():
-            comparisons[measure]={'skipped':True,'reason':'retired interpolated panel is not shipped in the code-only snapshot'}
-            continue
-        assert sha(path)==identity['sha256']
+        path=PROJECT/identity['path'];assert sha(path)==identity['sha256']
         prior=pd.read_csv(path,float_precision='round_trip',low_memory=False);current=panels[measure]
         assert len(prior)==len(current)
         pd.testing.assert_frame_equal(prior[KEY],current[KEY],check_dtype=False)

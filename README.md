@@ -1,139 +1,70 @@
-# CNY/USD fixing-forecast project — reproducible snapshot
+# CNY/USD fixing-forecast research project (Nov 2026)
 
-A code-and-data snapshot of an empirical project that maps survey forecasts of
-the CNY/USD fixing to a "cleansed" belief measure, following Baley & Turén,
-*Lumpy Forecasts* (2026-08). The snapshot is meant to be **auditable and
-re-runnable end to end**, not to be a one-click replication package.
+Clean restart of the baseline regression on the CNY/USD fixing-forecast data.
+Migrated on 2026-11-16 from `../lumpy forecast in CNY:USD`; the legacy project
+is untouched and serves as the rollback snapshot.
 
-**Status.** The data pipeline rebuilds with exact numerical agreement against
-the frozen originals (see *Verification* below). The estimation modules and
-their results are included; their rebuild commands are documented but were not
-exercised in this snapshot.
+**Status:** data, code and reference material migrated and hash-checked; the
+three behavior/state Replica modules are present as code/config/docs (their
+outputs were removed); the earlier advisor A−T replication is archived at
+`A-T replication/` (top-level, sibling of the 21-day module) and is not part of the baseline; the new
+baseline regression has **not** been built or estimated yet.
 
-## Quick start
+## Where to start
 
-```sh
-# 1. environment (see docs/environment.md for why there are two)
-python3.13 -m pip install -r requirements-data.txt       # data pipeline
-python3.13 -m pip install -r requirements-analysis.txt   # estimation
-
-# 2. what is here, verified as shipped
-bash scripts/verify_all.sh        # contract checks, FD chain, tests, golden values
-
-# 3. regenerate the generated layers, then verify again
-bash scripts/rebuild_all.sh fd fe cleaned step1
-bash scripts/verify_all.sh
-```
+1. `AGENTS.md` — project rules, directory roles, data definitions, protected
+   files, environment and current gaps.
+2. `docs/data_lineage.md` — how raw inputs become the FD, FE and audited
+   revision panels, with grains, keys and units.
+3. `docs/rebuild_order.md` — exact Replica rebuild commands and dependency
+   order (the tree is not one-click).
+4. `docs/migration_manifest.csv` — verified source→destination hashes.
+5. `docs/legacy/` — old instructions and `baseline_common.json` for provenance.
 
 ## Layout
 
-| Path | Role |
-|---|---|
-| `input/` | immutable sources. `SOURCE_MANIFEST.csv` gives per-file sha256 plus origin |
-| `cleaned/` | canonical forecast fact, dimensions, codebook, builder |
-| `(preset)Cumulative Fixing Deviation between two adjustments/` | daily FD primary + three cumulative FD panels |
-| `Fixed Effects: institution, quarter and horizon/` | `behavior_fe_panel_h252` analysis view |
-| `Two-Part Process Validation/Step 1 .../` | audited revision panel and revision definitions |
-| `Baseline Regression .../` | estimation modules and their `results.json` + `RESULTS.md` |
-| `Replica of Issac's 2.5——.../` (3) | frozen behaviour/state replication modules |
-| `report/`, `output/` | shared report code, figures, decks |
-| `docs/` | lineage, rebuild order, environment, deviations ledger, golden values |
-| `tests/`, `scripts/` | contract checks, rebuild and verification drivers |
-
-## Verification
-
-Two tiers, because byte equality is not generally available (see
-`docs/environment.md`).
-
-**Tier A — structural and numerical** (this is what the repository enforces)
-
-```sh
-bash scripts/verify_all.sh
+```text
+input/                    raw sources (immutable)
+cleaned/                  canonical forecast fact, dimensions, codebook, builder
+(preset).../              daily FD primary + cumulative FD panels + construction code
+Fixed Effects.../         behavior FE analysis panel h252 + code
+Two-Part .../Step 1.../   audited revision panel + revision-definition code
+report/code/              shared state replication / chartbook code
+reference/                papers, RMB_slides, rawdata mirror
+Replica ... (3 folders)   frozen behavior/state replication modules, code/config/docs
+output/baseline_regression/   empty: new work starts here
+Baseline Regression extensive margin/   M2 extensive margin (M1-M4), probability only
+Baseline Regression M2 intensive margin/   M2 intensive margin, size only
+Baseline Regression M2 L-spline C-kink (Extensive)/  M2 extension: spline L + kink C (extensive)
+Baseline Regression 21d rolling/        21-day exposure experiment (separate from M2)
+Baseline Regression cleaned M2 (pooled c)/  M2 cleaned with c=0.4221 (extensive + intensive)
+docs/                     current and legacy documentation
 ```
 
-runs `tests/run_contract_checks.py`, re-verifies the FD chain, runs the module
-tests (28 passing) and compares `docs/golden_values.csv` (83 pinned values).
+## Migration facts
 
-**Tier B — byte identity** of generated artefacts. Available only for a fully
-materialised tree: `python3 tests/run_contract_checks.py --strict`. It is
-expected to fail here and after any local rebuild.
+- Copied with `rsync`; old project not modified.
+- Key inputs verified byte-for-byte (SHA-256) against the legacy project.
+- Replica `output/` excluded; the only retained generated artifact is the 26 MB
+  `Replica ... volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz`,
+  a **derived input** required by the two state Replicas.
+- Reproducibility smoke tests passed on the new tree:
+  - `Revision Size` build: 5.3 s, all validation flags true.
+  - FD20 state replication build: 43.9 s, `completed: true`.
+  Both test outputs were deleted afterwards.
+- Not migrated: old baseline/horizon/cumulative/consensus-c/cleaned-forecast
+  regression modules, `archive/`, `tmp/`, old `output/` presentations, old
+  `docs/`, and the 77 MB meeting audio/photo in `input/received/meetings/`.
+- Folder names for the FD preset, FE panel and Step 1 are preserved so the
+  Replica configs and recorded input hashes resolve.
 
-Measured on 2026-11-21 in a scratch copy (`rebuild_all.sh` stages `fd`, `fe`, `cleaned`,
-`step1`, all exit 0):
+## Environment
 
-| Artefact | Rows | Columns | Max abs difference vs frozen original |
-|---|---:|---:|---|
-| `behavior_fe_panel_h252` | 314,633 | 97 | — |
-| `forecast_observation_fact_h252` | 314,633 | 44 | — |
-| `audited_distribution_panel` | 314,633 | 31 | `revision_bp_audited` **0.0** over 313,960 values |
-| `net/cumulative_fd_panel` | 314,633 | 26 | `cumulative_fd_bp` **0.0** |
+`/usr/local/bin/python3.13`; dependencies in `pyproject.toml`; Quarto at
+`/usr/local/bin/quarto`; `uv` is not installed; no Git repository or resolved
+uv lock. See `AGENTS.md`.
 
-## Data provenance and the reproduction boundary
+## Skill
 
-1. **Raw forecast histories** — `input/original/bloomberg/` holds 116 files
-   (114 institution CSVs + two workbooks) mirrored from
-   <https://github.com/yangluust/RMB_AI> at commit `a11d4e82` (2026-10-27),
-   downloaded 2026-11-16. `input/SOURCE_MANIFEST.csv` records a sha256 per file;
-   `input/SOURCE_MANIFEST_download.json` records the upstream `git_blob_sha1`
-   and states that each file is byte-identical to the GitHub tree blob. The
-   earlier description of this material as "Bloomberg raw forecast histories"
-   described the vendor of the content, not the retrieval path.
-2. **Received basket workbook** — `input/received/cpr_memo/new_pillar1724.xlsx`.
-   Received; no origin, date or licence was recorded. Treat as non-redistributable
-   unless confirmed otherwise.
-3. **The starting panel** — `(preset).../input/daily_fixing_event_panel_exposure_20bp.csv.gz`
-   (37 MB, sha256 `0b6208fb…`) is declared `immutable_input` by the preset's own
-   `SOURCE_MANIFEST.csv`. **No code in this snapshot or in either legacy tree
-   produces it.** It is a received, already-cleaned institution forecast-event
-   panel plus the canonical fixing calendar.
-
-   Consequence: **the reproducible chain starts at that panel.** Rebuilding it
-   from the raw CSVs and workbooks would require writing a new builder, and the
-   result could not be validated against the frozen file. The honest claim is
-   "reproducible from the starting panel", not "reproducible from raw data".
-
-## What is intentionally not in the repository
-
-| Excluded | Size | Why |
-|---|---:|---|
-| 16 generated panels (`*.csv.gz`, `*.npz`) | 102 MB | regenerated by `scripts/rebuild_all.sh` |
-| 4 handwritten-note photos | 75 MB | personal; the rendered PDF is kept |
-| 5 copyrighted PDFs | 14 MB | papers and a received memo; URLs are in `reference/SOURCE_MANIFEST.csv` |
-| mirrored copy of the 116 raw files | 7 MB | byte-identical duplicate of `input/original/bloomberg/` |
-| Replica exploration probes, caches, `.DS_Store` | 1 MB | junk |
-
-`docs/repo_manifest.csv` records every file that was materialised, with its
-origin, sha256 and the reason for each exclusion.
-
-## Known deviations
-
-`docs/patches.csv` is the deviation ledger. It records, per path, the recorded
-hash and its successor, plus the scope:
-
-- `check-patch` — the two verification scripts gained a code-only-snapshot mode.
-- `pre-existing-drift` — four documents had already drifted from the preset
-  manifest **before** this snapshot (observed in the untouched migration source).
-- `portability-patch` — `build_behavior_fe_panel.py` resolved a path against a
-  symlinked root and failed under `/tmp`; one `.resolve()` fixes it.
-
-`tests/run_contract_checks.py` accepts a successor only when it is listed in the
-ledger, so an undocumented edit still fails.
-
-## Notes for collaborators
-
-- `Fixed Effects: institution, quarter and horizon/` contains a colon. Git
-  stores it fine, but Windows cannot check it out: use WSL, or
-  `git clone -c core.protectNTFS=false`. The name is load-bearing — configs and
-  recorded hashes resolve against it, so do not rename it.
-- The repository is private. No licence is granted beyond reading it; the raw
-  data remains subject to the upstream repository's terms and the received
-  workbook to its source's terms.
-
-## Side effects of a rebuild
-
-A rebuild rewrites provenance receipts that are tracked on purpose. After
-`scripts/rebuild_all.sh`, `git status` shows about nine modified files: the
-`run_metadata.json` / `independent_validation.json` receipts, the module
-`SOURCE_MANIFEST.csv`, two codebooks, and one regenerated figure. Nothing becomes
-untracked — regenerated panels are ignored. Whether to commit the refreshed
-receipts is a deliberate choice: they record *your* run, not the 2026-10 one.
+`econ-research-workflow` is registered in the DSH user skill root
+(`~/.dsh/skills/econ-research-workflow` → `~/.codex/skills/econ-research-workflow`).

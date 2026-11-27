@@ -1,0 +1,11 @@
+{
+  "primary_spec": "S3_both",
+  "primary_band_k": 1.96,
+  "outcomes": ["Du", "Dd", "Dminus"],
+  "tests": {
+    "sym_within": {"null": "Wplus - Wminus = 0", "role": "secondary_primary"},
+    "sym_extra": {"null": "Xplus - Xminus = 0", "role": "descriptive_underpowered"}
+  },
+  "k_sensitivity": [0.5, 0.75, 1.0, 1.25, 1.5, 1.96],
+  "notes": "No joint test. k sensitivity changes the band and estimand; report all k, no selection."
+}
