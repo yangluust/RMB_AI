@@ -1,0 +1,71 @@
+{
+ "archived_at": "2026-12-02T17:45:18",
+ "reason": "Intensive-state results before removing vol_z from the state ladder. I0-I3, robustness and direction composition all included vol_z.",
+ "files": [
+  {
+   "path": "REGRESSION_SPECIFICATION.md",
+   "sha256": "138c2e1f474738841e4f402dcf3cccd250f1f3b00a81f57c941591a1890ee48e",
+   "bytes": 4999
+  },
+  {
+   "path": "RESULTS.md",
+   "sha256": "22190fb90bbf0071d678c7a0cafa4c1dac69c4c49be5862fadf0ae9e3e0c98e4",
+   "bytes": 4560
+  },
+  {
+   "path": "results/I0_intensive_m2/results.json",
+   "sha256": "17e5e7730cb1c9ad84dbffdd714377f2038b6e2061fb27fe79bbcdc45e403cf3",
+   "bytes": 6477
+  },
+  {
+   "path": "results/I1_state_main/results.json",
+   "sha256": "6f5ee376dc86eec65e83d3072b6ce0a641f0eba3416584de3e075dab76fc9c45",
+   "bytes": 6838
+  },
+  {
+   "path": "results/I2_state_interactions/results.json",
+   "sha256": "f91f6ce7cfdb0f270d2d9c84bd056eb7e253a65e66565773e199585d2bc83c4d",
+   "bytes": 7627
+  },
+  {
+   "path": "results/I3_kink_extension/results.json",
+   "sha256": "6eb9fe9910b463beeb351bf72380d86333b90928a4285ada10709cc2385bb1a1",
+   "bytes": 7607
+  },
+  {
+   "path": "results/coefficients_all.csv",
+   "sha256": "9a7261591d2a8e74b0355f7c614c681abcc36da3cc7b4aa43f4531172d3ab8fe",
+   "bytes": 18435
+  },
+  {
+   "path": "results/direction_composition.csv",
+   "sha256": "34bdb2602fe6a4655ca9e63febdcba0c3be68b9bb060ff529d55b38df0f2c88b",
+   "bytes": 1041
+  },
+  {
+   "path": "results/i0_validation.json",
+   "sha256": "d686597d0a79250721740217a898ef89aee6ee74b7d0480162c25e6e0d0bd70e",
+   "bytes": 74
+  },
+  {
+   "path": "results/state_interactions.csv",
+   "sha256": "e6ea940210d9d890c8b7409941b94f8e3809f67cfd2b65727334d104dbe5cdea",
+   "bytes": 1878
+  },
+  {
+   "path": "results/state_robustness.csv",
+   "sha256": "8eb3e4735ef24b8500ce1a6827974f638fb86667ce9d30f674208ac2f80126d5",
+   "bytes": 3581
+  },
+  {
+   "path": "run_models.py",
+   "sha256": "0981ada6b895f16fdcb84bd32e03019080aed04a730949d85e69efbfb04bbd18",
+   "bytes": 6693
+  },
+  {
+   "path": "specs.json",
+   "sha256": "9b631d27aeafc73ff56637d108d4c6675a486452a8392845efb88374dcb48923",
+   "bytes": 1498
+  }
+ ]
+}

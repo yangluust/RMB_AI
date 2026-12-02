@@ -1,0 +1,51 @@
+{
+ "run_at": "2026-12-02T17:45:45",
+ "python": "3.13.12",
+ "command": "code/run_models.py",
+ "sample": "Baseline Regression M2 intensive state/output/intensive_state_sample.csv.gz",
+ "sample_sha256": "c060a23f0e173d0e8b0dac67db968ec006e1e499cc66e77a1c3da9158448d7a6",
+ "sample_n": 4398,
+ "sample_dates": 762,
+ "specs_sha256": "ae6293d921d4c7abcf330b897188fce26f6ebe42067086eee3aee07aab7dd18a",
+ "code_sha256": "dcb81fe8253aa11794ddedefae388d0250d046a0b6bd0ec4c494e3d55738ce5f",
+ "ladder_controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus"
+ ],
+ "replication_controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus",
+  "vol_z"
+ ],
+ "i0_validation": {
+  "compared_to": "Baseline Regression M2 intensive margin/Signed Revision/output/coefficients.csv",
+  "compared_model": "main",
+  "outcome": "Y",
+  "n_terms": 18,
+  "max_abs_diff": 0.0,
+  "tolerance": 1e-08,
+  "passed": true,
+  "n": 4398,
+  "controls": [
+   "Gplus",
+   "Gminus",
+   "prior_log",
+   "Rplus",
+   "Rminus",
+   "Bplus",
+   "Bminus",
+   "vol_z"
+  ]
+ },
+ "limitation": "State-ladder estimates exclude vol_z. I0_intensive_m2 includes vol_z and is the replication check only."
+}

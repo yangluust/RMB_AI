@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the D=1 intensive sample with quarterly volatility states and kink variables."""
+"""Build the D=1 intensive sample with quarterly volatility states."""
 from __future__ import annotations
 
 import json
@@ -19,9 +19,8 @@ HMM_Q = ROOT / CFG["hmm_quarterly_state"]
 OUT = MODULE / "output"
 OUT.mkdir(parents=True, exist_ok=True)
 
-SIGMA_LR_BP = float(CFG["knot"]["sigma_lr_bp"])
-MULT = float(CFG["knot"]["multiplier"])
 KEYS = ["date", "company", "target_id"]
+MIN_QTD = 10
 
 
 def expanding_state(df: pd.DataFrame, q: pd.DataFrame) -> pd.Series:
@@ -53,7 +52,7 @@ def main() -> None:
         raise ValueError("missing L/Zcum after M2 merge")
 
     state = pd.read_csv(QSTATE, parse_dates=["date"])
-    state = state[["date", "quarter", "qtd_vol_bp", "rt_state2", "lag_state2", "state2_lag20"]]
+    state = state[["date", "quarter", "qtd_vol_bp", "n_prev", "rt_state2", "lag_state2", "state2_lag20"]]
     if state.duplicated(["date"]).any():
         raise ValueError("state date not unique")
     df = df.merge(state, on="date", how="left", validate="many_to_one")
@@ -73,31 +72,18 @@ def main() -> None:
     if df["exp_state2"].isna().any():
         raise ValueError("missing expanding state")
 
-    df["state_high"] = (df["rt_state2"] == "high").astype(float)
+    # Fewer than 10 prior returns: this quarter's state is not yet observed.
+    # Do not fill high/low from the previous quarter.
+    observed = df["n_prev"] >= MIN_QTD
+    df["state_high"] = pd.Series(np.where(observed, (df["rt_state2"] == "high").astype(float), np.nan), index=df.index)
+    df.loc[~observed, "rt_state2"] = np.nan
     df["lag_high"] = (df["lag_state2"] == "high").astype(float)
     df["exp_high"] = (df["exp_state2"] == "high").astype(float)
     df["hmm_high"] = (df["hmm_q_top30"] == "high").astype(float)
     df["lag20_high"] = (df["state2_lag20"] == "high").astype(float)
 
-    df["m"] = df["L"] - 1.0
-    df["knot_z"] = MULT * (SIGMA_LR_BP / 100.0) * np.sqrt(df["m"])
-    df["Zplus"] = df["Zcum"].clip(lower=0.0)
-    df["Zminus"] = (-df["Zcum"]).clip(lower=0.0)
-    # keep source Zcumplus/minus (same construction); use them for I0
-    df["Wplus"] = np.minimum(df["Zcumplus"], df["knot_z"])
-    df["Xplus"] = np.maximum(df["Zcumplus"] - df["knot_z"], 0.0)
-    df["Wminus"] = np.minimum(df["Zcumminus"], df["knot_z"])
-    df["Xminus"] = np.maximum(df["Zcumminus"] - df["knot_z"], 0.0)
-
-    for col in ["state_x_Zplus", "state_x_Zminus", "state_x_Wplus", "state_x_Xplus",
-                "state_x_Wminus", "state_x_Xminus"]:
-        pass
     df["state_x_Zplus"] = df["state_high"] * df["Zcumplus"]
     df["state_x_Zminus"] = df["state_high"] * df["Zcumminus"]
-    df["state_x_Wplus"] = df["state_high"] * df["Wplus"]
-    df["state_x_Xplus"] = df["state_high"] * df["Xplus"]
-    df["state_x_Wminus"] = df["state_high"] * df["Wminus"]
-    df["state_x_Xminus"] = df["state_high"] * df["Xminus"]
     df["absY"] = df["Y"].abs()
     lo, hi = df["Y"].quantile([.01, .99])
     df["Y_winsor"] = df["Y"].clip(lo, hi)
@@ -106,13 +92,13 @@ def main() -> None:
         "n": int(len(df)), "dates": int(df["date"].nunique()),
         "du": int(df["Du"].sum()), "dd": int(df["Dd"].sum()),
         "first": str(df["date"].min().date()), "last": str(df["date"].max().date()),
-        "main_state_counts": df["rt_state2"].value_counts().to_dict(),
+        "min_qtd": MIN_QTD,
+        "state_missing_n": int((~observed).sum()),
+        "state_missing_dates": int(df.loc[~observed, "date"].nunique()),
+        "main_state_counts": df["rt_state2"].value_counts(dropna=True).to_dict(),
         "lag_state_counts": df["lag_state2"].value_counts().to_dict(),
         "exp_state_counts": df["exp_state2"].value_counts().to_dict(),
         "hmm_state_counts": df["hmm_q_top30"].value_counts().to_dict(),
-        "xplus_nonzero": int((df["Xplus"] > 0).sum()),
-        "xminus_nonzero": int((df["Xminus"] > 0).sum()),
-        "knot_min": float(df["knot_z"].min()), "knot_max": float(df["knot_z"].max()),
         "winsor_bounds": {"p1": float(lo), "p99": float(hi)},
         "merge_keys": KEYS,
     }

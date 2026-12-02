@@ -15,8 +15,24 @@
     "Y",
     "absY"
   ],
+  "control_note": "controls is the state-ladder list and excludes vol_z, because the ladder's object is the volatility state. replication_controls is that list plus vol_z and is used only by I0_intensive_m2, the replication of Signed Revision main.",
+  "replication_model": "I0_intensive_m2",
+  "replication_controls": [
+    "Gplus",
+    "Gminus",
+    "prior_log",
+    "Rplus",
+    "Rminus",
+    "Bplus",
+    "Bminus",
+    "vol_z"
+  ],
   "models": {
     "I0_intensive_m2": [
+      "Zcumplus",
+      "Zcumminus"
+    ],
+    "I0_state_baseline": [
       "Zcumplus",
       "Zcumminus"
     ],
@@ -31,13 +47,6 @@
       "state_high",
       "state_x_Zplus",
       "state_x_Zminus"
-    ],
-    "I3_kink_extension": [
-      "Wminus",
-      "Xminus",
-      "state_high",
-      "state_x_Wminus",
-      "state_x_Xminus"
     ]
   },
   "fixed_effects": [
@@ -52,17 +61,20 @@
     "Rplus",
     "Rminus",
     "Bplus",
-    "Bminus",
-    "vol_z"
+    "Bminus"
   ],
   "cluster": [
     "date"
   ],
-  "knot": {
-    "sigma_lr_bp": 11.69550765678913,
-    "multiplier": 1.96
-  },
   "validation": {
     "I0_tolerance": 1e-08
+  },
+  "duration": {
+    "replication": "lbin",
+    "ladder": "spline",
+    "spline_source": "Baseline Regression M2 L-spline C-kink (Extensive)/output/regressors/parent_with_regressors.csv.gz",
+    "spline_columns": ["L_spline_1", "L_spline_2", "L_spline_3", "L_spline_4", "L_spline_5"],
+    "spline_internal_knots": [10, 30, 70, 150],
+    "spline_note": "Natural cubic basis already built for the C-kink module. Merged by date x company x target_id. Not refit on the intensive sample."
   }
 }

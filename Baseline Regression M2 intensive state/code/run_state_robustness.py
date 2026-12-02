@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""I1/I2 robustness across alternative state measurements (no HMM in main table)."""
+"""I1/I2 robustness across alternative state measurements (no HMM in main table).
+
+The saved output/results/spline/state_robustness.csv is the run from when a
+missing early-quarter state was still filled from the previous quarter
+(n = 4,398; main I1 on Y is -18.81). The current sample leaves those days
+missing. A new run dropna's state_high and would replace that file.
+"""
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 import pandas as pd
 
@@ -10,10 +17,9 @@ BASE = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("rm", BASE / "code/run_models.py")
 rm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rm)
+rm.check_config()
 
-df = pd.read_csv(BASE / "output/intensive_state_sample.csv.gz", parse_dates=["date"])
-for lab in rm.LB[1:]:
-    df[f"Lbin_{lab}"] = (df["Lbin"].astype(str) == lab).astype(int)
+df = rm.attach_duration(pd.read_csv(BASE / "output/intensive_state_sample.csv.gz", parse_dates=["date"]))
 
 states = {
     "main_rt_state2": "state_high",
@@ -52,5 +58,15 @@ for label, col in states.items():
                              "n": r["n"], "dates": r["dates"],
                              "note": "S main absorbed by quarter FE" if label in QUARTER_LEVEL else ""})
 out = pd.DataFrame(rows)
-out.to_csv(BASE / "output/results/state_robustness.csv", index=False)
+rm.OUT_SPLINE.mkdir(parents=True, exist_ok=True)
+out.to_csv(rm.OUT_SPLINE / "state_robustness.csv", index=False)
+record = {
+    "controls": rm.CONTROLS,
+    "duration": "spline",
+    "duration_terms": rm.SPLINE,
+    "note": "Same controls and L spline as the state ladder. vol_z is excluded. Lbin is not used.",
+}
+(rm.OUT_SPLINE / "state_robustness_record.json").write_text(json.dumps(record, indent=1) + "\n")
+print("controls:", rm.CONTROLS)
+print("duration:", rm.SPLINE)
 print(out.to_string(index=False))
