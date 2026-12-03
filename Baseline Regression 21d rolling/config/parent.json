@@ -1,7 +1,7 @@
 {
   "inputs": {
     "audited_panel": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
-    "fe_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "fe_panel": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
     "daily_fd": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
     "daily_controls": "reference/rmb_slides_derived/daily_controls.csv"
   },

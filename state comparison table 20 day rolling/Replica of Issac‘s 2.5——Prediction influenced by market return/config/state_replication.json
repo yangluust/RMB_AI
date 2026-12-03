@@ -43,7 +43,7 @@
     "Missing-state dates are excluded; new quarterly curves can differ from original because coverage changes.",
     "No resolved environment lock or root Git repository; exact runtime versions and SHA-256 source identities are recorded."
   ],
-  "protection_manifest": "Replica of Issac‘s 2.5——Prediction influenced by net FD change /output/audit/protection_before.json",
+  "protection_manifest": "Replica of Issac‘s 2.5——Prediction influenced by net FD change/output/audit/protection_before.json",
   "randomness": "none",
   "indicator": "trend20",
   "indicator_label": "Trend20",
