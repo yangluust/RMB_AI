@@ -1,0 +1,31 @@
+{
+ "run_at": "2026-12-02T22:55:29",
+ "primary_spec": "S3_both",
+ "primary_band_k": 1.96,
+ "primary_test": "sym_within (Wplus = Wminus)",
+ "k_grid": [
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.96
+ ],
+ "outcomes": [
+  "Du_clean",
+  "Dd_clean",
+  "Dminus_clean"
+ ],
+ "sample": {
+  "n": 231446,
+  "dates": 1216
+ },
+ "s3_alignment_max_abs_diff": 0.0,
+ "Xplus_rows_at_primary_k": 470,
+ "Xplus_dates_at_primary_k": 21,
+ "inputs": {
+  "parent_sha256": "059897a8a05b5f1a17c0d076b6e323fca26020d85e97997352f6fb48b3fef45b",
+  "regressors_sha256": "878e52f38fc4a44bc7c26a5c3b27a9b263af7c6c6cf643c044566a961af06076",
+  "validation_results_sha256": "12d2b34bad9cd0f90f826033fd77af1746640719121f548f7144e9ae929b9650"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "run_at": "2026-12-02T22:54:40",
+ "sample": {
+  "n": 231446,
+  "dates": 1216,
+  "revisions": 4386,
+  "Du_clean": 1746,
+  "Dd_clean": 2640,
+  "raw_Du": 1676,
+  "raw_Dd": 2710,
+  "direction_changed": 260,
+  "raw_up_to_cleaned_down": 95,
+  "raw_down_to_cleaned_up": 165
+ },
+ "consensus_c": 0.4221,
+ "inputs": {
+  "parent": "Baseline Regression cleaned M2 (pooled c)/output/cleaned_m2_parent.csv.gz",
+  "parent_sha256": "059897a8a05b5f1a17c0d076b6e323fca26020d85e97997352f6fb48b3fef45b",
+  "regressors_sha256": "878e52f38fc4a44bc7c26a5c3b27a9b263af7c6c6cf643c044566a961af06076",
+  "validation_results_sha256": "12d2b34bad9cd0f90f826033fd77af1746640719121f548f7144e9ae929b9650",
+  "code_sha256": "4ad271411c4b1c77151a7afccb25a27ad3e72bfcdd2f828062d417be45c10e9b"
+ },
+ "specs": {
+  "S0_cleaned_replication": {
+   "purpose": "cleaned extensive M2 replication",
+   "terms": [
+    "Zcumplus",
+    "Zcumminus",
+    "Lbin_11-15",
+    "Lbin_16-21",
+    "Lbin_22-42",
+    "Lbin_43-63",
+    "Lbin_64-105",
+    "Lbin_106-147",
+    "Lbin_148+"
+   ]
+  },
+  "S1_lspline_only": {
+   "purpose": "L-spline + linear C",
+   "terms": [
+    "Zcumplus",
+    "Zcumminus",
+    "L_spline_1",
+    "L_spline_2",
+    "L_spline_3",
+    "L_spline_4",
+    "L_spline_5"
+   ]
+  },
+  "S2_kinkC_only": {
+   "purpose": "Lbin + kink C",
+   "terms": [
+    "Wplus",
+    "Xplus",
+    "Wminus",
+    "Xminus",
+    "Lbin_11-15",
+    "Lbin_16-21",
+    "Lbin_22-42",
+    "Lbin_43-63",
+    "Lbin_64-105",
+    "Lbin_106-147",
+    "Lbin_148+"
+   ]
+  },
+  "S3_both": {
+   "purpose": "L-spline + kink C",
+   "terms": [
+    "Wplus",
+    "Xplus",
+    "Wminus",
+    "Xminus",
+    "L_spline_1",
+    "L_spline_2",
+    "L_spline_3",
+    "L_spline_4",
+    "L_spline_5"
+   ]
+  }
+ },
+ "s0_validation": {
+  "tolerance": 1e-08,
+  "max_abs_diff": 2.4424906541753444e-15,
+  "passed": true,
+  "reference": {
+   "Du_clean": "E_clean_dir_Du_clean",
+   "Dd_clean": "E_clean_dir_Dd_clean",
+   "Dminus_clean": "E_clean_dir_Dminus_clean"
+  },
+  "n": 231446,
+  "dates": 1216,
+  "top_diffs": {
+   "Dd_clean:cleaned_prior_log": 2.4424906541753444e-15,
+   "Du_clean:cleaned_prior_log": 1.27675647831893e-15,
+   "Dminus_clean:cleaned_prior_log": 8.881784197001252e-16,
+   "Dd_clean:Lbin_148+": 1.457167719820518e-16,
+   "Dminus_clean:Lbin_148+": 1.1622647289044608e-16,
+   "Dminus_clean:Zcumplus": 6.505213034913027e-17,
+   "Dd_clean:Lbin_106-147": 5.898059818321144e-17,
+   "Dminus_clean:Lbin_106-147": 5.811323644522304e-17,
+   "Dd_clean:Zcumplus": 4.0332320816460765e-17,
+   "Dd_clean:Gplus": 3.8163916471489756e-17
+  }
+ },
+ "primary_kink_test": "negative side",
+ "rescaling": "extensive coefficients are not multiplied by (1-c)"
+}

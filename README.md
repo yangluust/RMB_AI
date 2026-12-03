@@ -9,7 +9,8 @@ three behavior/state Replica modules are present as code/config/docs (their
 outputs were removed); the earlier advisor A−T replication is archived at
 `A-T replication/` (top-level, sibling of the 21-day module) and is not part of the baseline; the new
 baseline regression is estimated for the M2 extensive margin, the M2
-intensive margin and the M2 intensive state module.
+intensive margin, the M2 intensive state module, the L-spline C-kink,
+and the same kink menu on cleaned directions at c=0.4221.
 
 ## Where to start
 
@@ -38,6 +39,7 @@ Baseline Regression extensive margin/   M2 extensive margin (M1-M4), probability
 Baseline Regression M2 intensive margin/   M2 intensive margin, size only
 Baseline Regression M2 intensive state/    M2 intensive state: I0–I2 spline ladder and notes
 Baseline Regression M2 L-spline C-kink (Extensive)/  M2 extension: spline L + kink C (extensive)
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/  same kink menu on cleaned directions, c=0.4221
 Baseline Regression 21d rolling/        21-day exposure experiment (separate from M2)
 Baseline Regression cleaned M2 (pooled c)/  M2 cleaned with c=0.4221 (extensive + intensive)
 docs/                     current and legacy documentation

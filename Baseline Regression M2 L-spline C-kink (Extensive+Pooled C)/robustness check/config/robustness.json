@@ -1,0 +1,12 @@
+{
+  "module_origin": "Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)",
+  "main_spec": "S3_both",
+  "outcomes": ["Du_clean", "Dd_clean", "Dminus_clean"],
+  "band_multipliers": [1.0, 1.5, 1.96, 2.58, 3.0],
+  "primary_multiplier": 1.96,
+  "bins_ratio_to_band": [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, null],
+  "sides": ["negative", "positive"],
+  "primary_side": "negative",
+  "sample": "M2 base sample with cleaned prior available",
+  "inference": "date-clustered CR1 for band regressions; date-clustered mean SE for binned profile"
+}

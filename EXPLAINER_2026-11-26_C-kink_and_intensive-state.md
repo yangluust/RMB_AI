@@ -4,6 +4,8 @@
 范围：`Baseline Regression M2 L-spline C-kink (Extensive)/`、`Baseline Regression M2 intensive state/`，以及它们依赖的 M2 基线、三个 state 对照表、lag-20 benchmark 和 `ci_analysis` 评估 memo。  
 写法：只读核对，不重估任何回归；所有数字都能在对应 `output/results/` 或模块文档里复核。审计口径的问题另见 `../lumpy forecast in CNY:USD/审计核对_2026-11-26.md`。
 
+状态更新（2026-12-03）：下文 B 部分的正文仍是 2026-11-26 的核对，数字以当时保存的输出为准。当前 intensive state 阶梯见该模块的 `RESULTS.md`。signed 状态系数按保存文件是四份：含 `vol_z` 的 −39.33（t −2.26，`output/with_vol_z_archive/`）；去掉 `vol_z`、仍用 Lbin、季初回填的 −18.75（t −1.20，不显著，`output/lbin_ladder_archive/`）；同一回填样本上换成样条的 −18.81（t −1.19，不显著，`output/results/spline/state_robustness.csv`，28 行里 3 行 p<0.05，停止回填后未重跑）；当前样条、季初缺失不回填的 −43.61（t −2.52，n = 3,630）。−18.81 与 −18.75 是两份估计。Gelbach 分解已停用。C-kink 与 intensive margin 没有改。
+
 ---
 
 ## 0. 一页版
