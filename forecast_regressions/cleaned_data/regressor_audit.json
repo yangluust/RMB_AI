@@ -1,0 +1,25 @@
+{
+ "sigma": {
+  "n": 1215,
+  "sd_bp": 6.223228933058918,
+  "lrv_multiplier": 3.5318853716326366,
+  "sigma_lr_bp": 11.69550765678913
+ },
+ "raw": {
+  "rows": 252618,
+  "analysis_rows": 232178,
+  "analysis_dates": 1216,
+  "xplus_rows": 481,
+  "xminus_share": 0.0598463248025222,
+  "output": "D:\\RMB_AI\\forecast_regressions\\cleaned_data\\regressors_raw.csv.gz"
+ },
+ "cleaned": {
+  "rows": 252618,
+  "analysis_rows": 231446,
+  "analysis_dates": 1216,
+  "xplus_rows": 470,
+  "xminus_share": 0.0595084814600382,
+  "output": "D:\\RMB_AI\\forecast_regressions\\cleaned_data\\regressors_cleaned.csv.gz"
+ },
+ "spline_audit": "matched"
+}
