@@ -1,0 +1,16 @@
+{
+  "input": "appendix/retired_versions/output/strict_cumulative_fixing_deviation_panel_h252.csv.gz",
+  "output_directory": "output/zfd_distribution",
+  "date_start": "2016-01-01",
+  "date_end": "2021-12-31",
+  "horizon_min": 1,
+  "horizon_max": 252,
+  "risk_set_observed": 1,
+  "variable_bp": "Z_FD_market_residual_strict_tm1_bp",
+  "variable_log": "Z_FD_market_residual_strict_tm1_log",
+  "standard_deviation_ddof": 1,
+  "comparison_threshold_bp": 20,
+  "weighting": "equal weight per institution x target x observation-date row; retain valid zero exposures; exclude missing exposures",
+  "fd_version": "with_gaps",
+  "fd_version_label": "修复后有缺口版"
+}

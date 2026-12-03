@@ -1,0 +1,49 @@
+spec,outcome,test,stat,df,p,primary,note
+S2_kinkC_only,Du,neg_within_zero,0.07655189025814314,1,0.7820257360963793,True,"primary: no response inside band, negative side"
+S2_kinkC_only,Du,neg_extra_zero,3.5518470967962017,1,0.059479204749206795,True,"primary: no extra response beyond band, negative side"
+S2_kinkC_only,Du,neg_no_kink,1.5472296734340216,1,0.21354488251438283,True,"primary: no kink, negative side"
+S2_kinkC_only,Du,pos_within_zero,0.2796344922312181,1,0.5969408835552099,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Du,pos_extra_zero,0.0034345425759720496,1,0.9532667515445976,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Du,pos_no_kink,0.0008013714643269699,1,0.9774160971838589,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Du,joint_within_zero,0.5178906453949446,2,0.7718652253983773,False,both sides; descriptive
+S2_kinkC_only,Du,joint_extra_zero,3.554186809895055,2,0.16912902311617087,False,both sides; descriptive
+S2_kinkC_only,Dd,neg_within_zero,0.02379150026560194,1,0.8774166123484324,True,"primary: no response inside band, negative side"
+S2_kinkC_only,Dd,neg_extra_zero,0.011296967150399803,1,0.9153544934516256,True,"primary: no extra response beyond band, negative side"
+S2_kinkC_only,Dd,neg_no_kink,0.019555776160671695,1,0.8887848529883066,True,"primary: no kink, negative side"
+S2_kinkC_only,Dd,pos_within_zero,1.8255804052255011,1,0.17665045917116617,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dd,pos_extra_zero,4.036798993504402,1,0.04451818721238558,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dd,pos_no_kink,4.158591233312228,1,0.04142384373554816,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dd,joint_within_zero,1.9286177793137897,2,0.38124659217536105,False,both sides; descriptive
+S2_kinkC_only,Dd,joint_extra_zero,4.037540026292705,2,0.13281872994447003,False,both sides; descriptive
+S2_kinkC_only,Dminus,neg_within_zero,0.004312066044309501,1,0.9476434844606302,True,"primary: no response inside band, negative side"
+S2_kinkC_only,Dminus,neg_extra_zero,2.764993216683236,1,0.09634709531657366,True,"primary: no extra response beyond band, negative side"
+S2_kinkC_only,Dminus,neg_no_kink,1.1475574592806106,1,0.2840610432063581,True,"primary: no kink, negative side"
+S2_kinkC_only,Dminus,pos_within_zero,2.273855565412227,1,0.13157221606085112,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dminus,pos_extra_zero,2.3508420061736675,1,0.12521535780829798,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dminus,pos_no_kink,2.5076067758202427,1,0.11329787309958271,False,"appendix: two-episode, underpowered"
+S2_kinkC_only,Dminus,joint_within_zero,2.606141710741434,2,0.27169617100754706,False,both sides; descriptive
+S2_kinkC_only,Dminus,joint_extra_zero,5.25242101895256,2,0.07235212107468315,False,both sides; descriptive
+S3_both,Du,neg_within_zero,0.05494907620094696,1,0.8146649937194007,True,"primary: no response inside band, negative side"
+S3_both,Du,neg_extra_zero,3.755261646898497,1,0.05264155630440016,True,"primary: no extra response beyond band, negative side"
+S3_both,Du,neg_no_kink,1.583106801095776,1,0.2083137508662513,True,"primary: no kink, negative side"
+S3_both,Du,pos_within_zero,0.5077647176086831,1,0.4761080969962451,False,"appendix: two-episode, underpowered"
+S3_both,Du,pos_extra_zero,0.002669738811420895,1,0.9587920280462825,False,"appendix: two-episode, underpowered"
+S3_both,Du,pos_no_kink,8.707699563819795e-05,1,0.9925546438541593,False,"appendix: two-episode, underpowered"
+S3_both,Du,joint_within_zero,0.7949706256216622,2,0.6720078124809736,False,both sides; descriptive
+S3_both,Du,joint_extra_zero,3.7592747175176457,2,0.15264545125690074,False,both sides; descriptive
+S3_both,Dd,neg_within_zero,0.24497332200291133,1,0.6206369700895684,True,"primary: no response inside band, negative side"
+S3_both,Dd,neg_extra_zero,0.014561764863012834,1,0.9039507284348902,True,"primary: no extra response beyond band, negative side"
+S3_both,Dd,neg_no_kink,0.11416427653168394,1,0.7354520784561722,True,"primary: no kink, negative side"
+S3_both,Dd,pos_within_zero,0.9260152578102882,1,0.33590050295145735,False,"appendix: two-episode, underpowered"
+S3_both,Dd,pos_extra_zero,3.8272408420320367,1,0.0504258779437221,False,"appendix: two-episode, underpowered"
+S3_both,Dd,pos_no_kink,3.8366771523462404,1,0.05014280182971563,False,"appendix: two-episode, underpowered"
+S3_both,Dd,joint_within_zero,1.7762746226113513,2,0.41142138943027684,False,both sides; descriptive
+S3_both,Dd,joint_extra_zero,3.8721561609510577,2,0.14426865173807382,False,both sides; descriptive
+S3_both,Dminus,neg_within_zero,0.3117511419826447,1,0.5766075974510692,True,"primary: no response inside band, negative side"
+S3_both,Dminus,neg_extra_zero,2.4587155359069826,1,0.116874320607874,True,"primary: no extra response beyond band, negative side"
+S3_both,Dminus,neg_no_kink,0.5322424971363958,1,0.46566559003816366,True,"primary: no kink, negative side"
+S3_both,Dminus,pos_within_zero,1.6127348858583925,1,0.20410778718044845,False,"appendix: two-episode, underpowered"
+S3_both,Dminus,pos_extra_zero,2.1671005554657548,1,0.14099184465865192,False,"appendix: two-episode, underpowered"
+S3_both,Dminus,pos_no_kink,2.2808604209676897,1,0.13097919224126023,False,"appendix: two-episode, underpowered"
+S3_both,Dminus,joint_within_zero,2.76070048016376,2,0.25149045559526584,False,both sides; descriptive
+S3_both,Dminus,joint_extra_zero,4.729546042780571,2,0.09397062727034418,False,both sides; descriptive

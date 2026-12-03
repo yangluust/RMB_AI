@@ -1,0 +1,152 @@
+{
+  "generated_at_utc": "2026-10-15T14:00:04.371812+00:00",
+  "actual_command": [
+    "/usr/local/bin/python3.13",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/(preset)Cumulative Fixing Deviation between two adjustments/code/build_primary_fd.py",
+    "--config",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/(preset)Cumulative Fixing Deviation between two adjustments/config/primary_fd.json"
+  ],
+  "effective_config": {
+    "spec_id": "sole_interpolated_primary_fd_three_measures",
+    "primary_daily_path": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "primary_daily_sha256": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980",
+    "expected_available_dates": 1250,
+    "expected_missing_dates": 1,
+    "expected_interpolated_dates": 18,
+    "expected_short_segment_dates": 28,
+    "bp_per_log_unit": 10000,
+    "interval_rule": "previous_forecast_reset < fixing_date <= observation_previous_fixing_date",
+    "inputs": {
+      "canonical_panel": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz",
+        "sha256": "0b6208fbd82f152969787e3eccabcea7d4ae3bf25c66546de4f52bb63ec9e08f"
+      },
+      "base_config": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/config/strict_pipeline.json",
+        "sha256": "8252132216244aff297136417022ca8630eed6ed8500d0c7fae5ddca102ed814"
+      },
+      "shared_constructor": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/code/run_strict_pipeline.py",
+        "sha256": "ac4ab1836233bed0c16e1763abc6da34630cc97a4dde19e508c8ce8a6d77d2dc"
+      },
+      "cumulative_helpers": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/code/build_cumulative_variants.py",
+        "sha256": "8950cc1fb4e9a2118e74ba2f66c60f37f9bdd839bc16436101932a02b8ed496a"
+      }
+    },
+    "comparison_inputs": {
+      "net": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/output/interpolated/net/cumulative_fd_panel.csv.gz",
+        "sha256": "b08467dc0e3a5cfd0f9bf252d1cb5ee6248dc145d96cb469a0c397dea5790ae4"
+      },
+      "daily_absolute": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/output/interpolated/daily_absolute/cumulative_fd_panel.csv.gz",
+        "sha256": "3adb112b64ece798954e48a0c1467b9b513356d018e2b1d90f1db94802a43f07"
+      },
+      "daily_absolute_intensity": {
+        "path": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/output/duration_normalized/interpolated/daily_absolute/cumulative_fd_panel.csv.gz",
+        "sha256": "79ca3eb004bf2189fce02951ae39057e711d089817222805244b10f4fbf3bfae"
+      }
+    },
+    "variants": {
+      "net": {
+        "value_column": "cumulative_fd_bp",
+        "unit": "log bp"
+      },
+      "daily_absolute": {
+        "value_column": "cumulative_fd_bp",
+        "unit": "log bp"
+      },
+      "daily_absolute_intensity": {
+        "value_column": "cumulative_fd_intensity_bp_per_fixing_day",
+        "unit": "log bp per fixing day"
+      }
+    }
+  },
+  "base_config": {
+    "spec_id": "strict_fd_continuous_regime_windows_h252",
+    "training_scope": "continuous_regime_segment",
+    "regime_date_basis": "next_fixing_date",
+    "rolling_window": 30,
+    "max_horizon_fixing_days": 252,
+    "regime_rules": [
+      {
+        "label": "R1",
+        "end_date": "2017-02-19"
+      },
+      {
+        "label": "R2",
+        "end_date": "2017-05-25"
+      },
+      {
+        "label": "R3",
+        "end_date": "2018-01-08"
+      },
+      {
+        "label": "R2",
+        "end_date": "2018-08-23"
+      },
+      {
+        "label": "R3",
+        "end_date": "2020-10-26"
+      },
+      {
+        "label": "R2",
+        "end_date": "2021-12-08"
+      },
+      {
+        "label": "R3",
+        "end_date": "2022-02-28"
+      }
+    ],
+    "regime_x_columns": {
+      "R1": [
+        "close_gap_log",
+        "basket_gap_log"
+      ],
+      "R2": [
+        "close_gap_log",
+        "overnight_gap_log"
+      ],
+      "R3": [
+        "close_gap_log",
+        "overnight_gap_log",
+        "daytime_gap_log"
+      ]
+    }
+  },
+  "input_sha256": {
+    "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980",
+    "(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz": "0b6208fbd82f152969787e3eccabcea7d4ae3bf25c66546de4f52bb63ec9e08f",
+    "(preset)Cumulative Fixing Deviation between two adjustments/config/strict_pipeline.json": "8252132216244aff297136417022ca8630eed6ed8500d0c7fae5ddca102ed814",
+    "(preset)Cumulative Fixing Deviation between two adjustments/code/run_strict_pipeline.py": "ac4ab1836233bed0c16e1763abc6da34630cc97a4dde19e508c8ce8a6d77d2dc",
+    "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/code/build_cumulative_variants.py": "8950cc1fb4e9a2118e74ba2f66c60f37f9bdd839bc16436101932a02b8ed496a"
+  },
+  "code_sha256": {
+    "(preset)Cumulative Fixing Deviation between two adjustments/code/build_primary_fd.py": "02464c96234936eb466fb5a48db60f0de4d1b6bba57a676c1a707c55e42dccc3",
+    "(preset)Cumulative Fixing Deviation between two adjustments/code/run_strict_pipeline.py": "ac4ab1836233bed0c16e1763abc6da34630cc97a4dde19e508c8ce8a6d77d2dc",
+    "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/Cumulative FD Variants/code/build_cumulative_variants.py": "8950cc1fb4e9a2118e74ba2f66c60f37f9bdd839bc16436101932a02b8ed496a"
+  },
+  "config_sha256": "f17dc42538c2000b136a3bab5c85907a63f353fcd6c6e9d622032ffb3326ad3d",
+  "runtime": {
+    "python": "3.13.12",
+    "executable": "/usr/local/bin/python3.13",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "environment_lock": "No resolved lock or root Git checkout; observed runtime recorded.",
+  "randomness": "none",
+  "stage": "daily bytes adopted; cumulative reconstruction only; no fitting",
+  "output_sha256": {
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/results.json": "8e5f3c0c6db9cbb10e09c7ce64d8678fa069023ee50adf2e4b309f9952a5cb90",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/independent_validation.json": "649fc40b9696346c919bf57ad0cbd6b4c0ac1e67622d850a925d399ee5f3df83",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/active_versions.json": "7e65e9b970508cf413e4b58e7c3c0f5664825f2ef19606eaa9cae7d392f132ab",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/interval_ledger.csv.gz": "0ae0c8df4a402f1d601dda5f77da831a84bebae273be045a4d936e88c4004b8e",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/codebook.csv": "38bd9126d281aedfc1f26ba717433a02fba166bb4d0f04f0c6d9a1e561fc95d5",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/net/cumulative_fd_panel.csv.gz": "44e19e64b5d8553122e3140c1d5e8367907786cc6926c7e31b9bf20b92a0faa3",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute_intensity/cumulative_fd_panel.csv.gz": "4083acdfac28ed4f6c16fb69634ef3dcfd0ef54781ba140f85de5bfcb761104e",
+    "(preset)Cumulative Fixing Deviation between two adjustments/Cumulative FD Variants/output/daily_absolute/cumulative_fd_panel.csv.gz": "7c47105381fc5534444cda73296854a525e084e5ff94f90de70e75ae4a1a09ef"
+  },
+  "independent_validation": "passed",
+  "verification_code_sha256": "3ee6674dbc8b11e9ae3dd89abe97982a36dc9d5e63c313f2423fb0ffc557c04d"
+}

@@ -1,0 +1,61 @@
+{
+  "spec_id": "step1_zero_nonzero_distribution",
+  "generated_at_utc": "2026-10-05T08:31:03.981392+00:00",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py"
+  ],
+  "coverage": {
+    "date_min": "2016-01-04",
+    "date_max": "2022-02-28",
+    "institutions": 97,
+    "targets": 28
+  },
+  "panel_audit": {
+    "input_rows": 314633,
+    "first_reports_excluded": 673,
+    "missing_prior_before": 912,
+    "warmup_priors_recovered": 239,
+    "revisions_recovered_at_entry": 11,
+    "valid_prior_rows": 313960
+  },
+  "event_audit": {
+    "canonical_calendar_events": 41746,
+    "events_mapped_into_fe_view": 12421,
+    "matched_event_kinds": {
+      "numerical": 5996,
+      "same": 5752,
+      "first": 673
+    },
+    "same_value_only_panel_rows": 5709,
+    "multiple_events_on_one_fixing_day_rows": 45,
+    "multiple_numerical_events_on_one_fixing_day_rows": 2,
+    "timing_ambiguous_panel_rows": 11451
+  },
+  "runtime": {
+    "python": "3.13.12 (v3.13.12:1cbe4818347, Feb  3 2026, 13:36:53) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "executable": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0"
+    },
+    "uv_lock_present": false,
+    "uv_available": false
+  },
+  "inputs": {
+    "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz": "e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b",
+    "Baseline Regression/config/baseline_common.json": "4680001fd3e5d43bb045366cf0519b8fd87194a9629204c5c5765756e2218cd7",
+    "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py": "d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51"
+  },
+  "validation": {
+    "same_value_updates_nonrevisions": true,
+    "protected_source_unchanged": true,
+    "model_estimation_run": false,
+    "event_counter_reconciliation": true,
+    "html_render_succeeded": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "spec_id": "strict_fd_continuous_regime_windows_h252",
+  "training_scope": "continuous_regime_segment",
+  "regime_date_basis": "next_fixing_date",
+  "rolling_window": 30,
+  "max_horizon_fixing_days": 252,
+  "regime_rules": [
+    {"label": "R1", "end_date": "2017-02-19"},
+    {"label": "R2", "end_date": "2017-05-25"},
+    {"label": "R3", "end_date": "2018-01-08"},
+    {"label": "R2", "end_date": "2018-08-23"},
+    {"label": "R3", "end_date": "2020-10-26"},
+    {"label": "R2", "end_date": "2021-12-08"},
+    {"label": "R3", "end_date": "2022-02-28"}
+  ],
+  "regime_x_columns": {
+    "R1": ["close_gap_log", "basket_gap_log"],
+    "R2": ["close_gap_log", "overnight_gap_log"],
+    "R3": ["close_gap_log", "overnight_gap_log", "daytime_gap_log"]
+  }
+}

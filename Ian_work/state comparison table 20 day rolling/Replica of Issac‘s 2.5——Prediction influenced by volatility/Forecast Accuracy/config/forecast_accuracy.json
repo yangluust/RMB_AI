@@ -1,0 +1,57 @@
+{
+  "spec_id": "forecast_accuracy_rmse_first_fe_adjusted_observation_time_h252",
+  "max_horizon_fixing_days": 252,
+  "target_level_source": "central_parity_usdcny on target_fixing_date from the active FE panel",
+  "volatility_source": "px_close_1d_volatility_20d_lag1_fixing_day",
+  "volatility_state_quantiles": [
+    0.25,
+    0.75
+  ],
+  "horizon_main": "horizon_month_21d",
+  "time_index": "decision_quarter from observation date",
+  "forecast_sample": "risk-set rows with available target fixing and forecast; nonrevisions retained",
+  "rmse_definition": "Within each model cell: MSE=mean(error_bp^2); raw RMSE=sqrt(MSE); WLS on raw RMSE; no later square root",
+  "fixed_effects": {
+    "institution": "institution_fe_id; both models",
+    "time": "time_fe_quarter_id; controlled in horizon model, displayed in quarter model",
+    "horizon": "horizon_month_21d_fe_id; controlled in quarter model, displayed with state interactions in horizon model",
+    "target": null
+  },
+  "benchmark_status": "active-panel-target-fixing-match; excludes target dates after active panel coverage",
+  "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "quarter_model": {
+    "aggregation": [
+      "company",
+      "quarter",
+      "horizon_month_21d"
+    ],
+    "controls": [
+      "company",
+      "horizon_month_21d"
+    ],
+    "display": "quarter"
+  },
+  "horizon_model": {
+    "aggregation": [
+      "company",
+      "quarter",
+      "horizon_state"
+    ],
+    "controls": [
+      "company",
+      "quarter"
+    ],
+    "display": "horizon_state"
+  },
+  "cell_weights": "underlying observation count",
+  "standardization": "pooled observation-weighted distribution of nuisance FE",
+  "validation_tolerance_bp": 1e-07,
+  "meeting_evidence": {
+    "transcript_path": "/Users/ianwang/Desktop/lumpy forecast in CNY:USD legacy/tmp/meeting_review_20260928/transcript_machine.txt",
+    "time_minutes": [
+      29.19,
+      29.32
+    ],
+    "status": "machine-transcript meeting interpretation; not author algorithm verification"
+  }
+}

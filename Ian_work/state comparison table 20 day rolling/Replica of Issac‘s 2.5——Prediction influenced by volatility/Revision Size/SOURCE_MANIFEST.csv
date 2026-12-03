@@ -1,0 +1,17 @@
+path,sha256,role
+"Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b,input
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/README.md,6aef869d28010284b5ab5cbaea9adf7d8959cad36db200ee962c89a044c619ef,specification
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/code/build_revision_size.py,63761254814662e0875f0c51d9aaa732f3de38f592ff4c3855523ac6c039b374,code
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/config/revision_size.json,c41569a6746b97c1219052a2a4c80bdaafe0749d7acdcc4ee95bfaae824e0337,config
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_across_quarters_h252.csv,54d201c34f2f97ba28708298b91cf500a4bea65f3242eab9c5ff380606256421,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_across_quarters_h252.pdf,a8cde0bc94117de1b47da289f8dcb718db8351405adbbdbb343eea81bd49ea02,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_across_quarters_h252.png,cfd7dfb6b5190306bd6cf4587d4de58330dbd3b2dfc9666df54b761b4768e737,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_by_horizon_volatility_h252.csv,179ee81734d921a5679ee1cb0553c5ef145bd93cfc6ff96fddf7e6909b4280ce,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_by_horizon_volatility_h252.pdf,f68586fb057d7d17c931537a9c14f36ef6b4c2a20d7108fd0309995e8365abd9,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_by_horizon_volatility_h252.png,d9447752916296d51c3a5eaeb389b69f478c42c27b1bcbe145376fd52d86467a,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_horizon_state_cells.csv,f62f283e1310b557307ffe5e8e6175417e5f5e948c4209518c0f2392c8af9812,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_horizon_state_coefficients.csv,bac65204ac4181c21f38a28f8d5ff82853e02ed5bce09d24aec277c6f271aa85,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_metadata.json,9286a65a6389870bc540c1da17be94324c493f3b9608c778b2e7c8572e8c489d,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_quarter_cells.csv,d3f8443583f5cc938aa701a84b1585650cf9d8275c2fe63ad4681ed9d80ea538,generated
+Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/output/revision_size_quarter_coefficients.csv,806409a71a86598a0934bd1fbe21bc0c69f3ce4f1eb872f46218e17407865358,generated
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/code/corrected_revision_definition.py,d6d79042845bfcddf82c9801646cf0516394ca8246d33e2167cf33fa9c3997a4,shared_code

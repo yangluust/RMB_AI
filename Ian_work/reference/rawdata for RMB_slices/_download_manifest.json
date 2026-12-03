@@ -1,0 +1,825 @@
+{
+ "source_repository": "https://github.com/yangluust/RMB_AI",
+ "commit": "a11d4e82feadda4236a93a7c7678ef7c9ebf8ffc",
+ "commit_date_utc": "2026-10-27T08:27:39Z",
+ "downloaded_at": "2026-11-16T00:08:01+08:00",
+ "scope": "all blobs under rawdata/ (including rawdata/invidiual_comapnies/)",
+ "file_count": 116,
+ "total_bytes": 7502131,
+ "integrity": "each file byte-identical to git blob sha1 from the GitHub tree API",
+ "files": [
+  {
+   "repo_path": "rawdata/close_rate_2010_2023.xlsx",
+   "local_path": "reference/rawdata/close_rate_2010_2023.xlsx",
+   "bytes": 74693,
+   "git_blob_sha1": "3d64221b99a706e01d663cdd141e719e1ec10512",
+   "sha256": "651c33d80c49271d3d272223f899a575c7aa8274d191e03ae5058956068cb429"
+  },
+  {
+   "repo_path": "rawdata/cpr_2016_2023.xlsx",
+   "local_path": "reference/rawdata/cpr_2016_2023.xlsx",
+   "bytes": 413933,
+   "git_blob_sha1": "2518f5dc988261e1f6457b48755d8e42f91cf3b7",
+   "sha256": "194f4e8e4485c7f5b63c0eab46ff236f9d53669288140fcffb346e17fe035e6d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ABNAmro.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ABNAmro.csv",
+   "bytes": 86995,
+   "git_blob_sha1": "b30b58a16ec7a278751abcb2691e1e65d4b9b73d",
+   "sha256": "6823a304c067a7e68b26a04b4c1275e30d3fafaafdef34044ca1beef37997d1b"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/AFEX.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/AFEX.csv",
+   "bytes": 791,
+   "git_blob_sha1": "33d95b196e3718b134823799d68773012fb25178",
+   "sha256": "246b7b26b50db7a16abe73c8cbed1cd6ced646bdf507b033438851d93bcd976b"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/AccionesyValores.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/AccionesyValores.csv",
+   "bytes": 1329,
+   "git_blob_sha1": "f0e9ff39a2524033392839830828550e3cf5c39f",
+   "sha256": "8b48629750859f31fb844c697fcf0f5a1e6bc8c884712156c2497e571657cd6c"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/AdvancedCurrencyMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/AdvancedCurrencyMarkets.csv",
+   "bytes": 2085,
+   "git_blob_sha1": "ef7217bc81b2fe0f585fbcbeada84d834b2ff997",
+   "sha256": "c83d27fbdf6fd12cdac7064533bd4fee03b7a002837353fb8c7263176f1d2c3f"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Ageas.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Ageas.csv",
+   "bytes": 4694,
+   "git_blob_sha1": "73c10f2f4b5b4c5b80cab9d9b6caab898d5a7f46",
+   "sha256": "3db3b7a52542e37a465e4d963d8d9fcbad4924225cb1dce79bab02cd1005f28a"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/AusbilInvestmentManagementLimited.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/AusbilInvestmentManagementLimited.csv",
+   "bytes": 58864,
+   "git_blob_sha1": "9dda6b946b520b485f8bf6ff540e993c82ca8168",
+   "sha256": "a83efb483001dba1c9654c85d5e0f82c82ebba4fa89ffc1e270e7a204ef8c944"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/AustraliaNewZealandBankingGroup.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/AustraliaNewZealandBankingGroup.csv",
+   "bytes": 288013,
+   "git_blob_sha1": "0c04fb70dc6a8e8ec681f7ea090846a5d215e0fe",
+   "sha256": "35ee8cc7a50e0cacb5c591714f8cb0ebf0dd12b5acffb10cda0845ebab4624cb"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BMOCapitalMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BMOCapitalMarkets.csv",
+   "bytes": 47920,
+   "git_blob_sha1": "20576b04b1afe7669b339d42d1620902092fdbca",
+   "sha256": "433bdb580a6e30b0b5874a685c8b018381a63be9acc25ced938d16b0e346507a"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BMetzlerseelSohnCo.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BMetzlerseelSohnCo.csv",
+   "bytes": 3203,
+   "git_blob_sha1": "10f5ac35410d55752c6ec27153b0be9bd31f9f7a",
+   "sha256": "a3df93ef4313b84165b2fd2f8926540920badf2d274417c2419238e77dd24a76"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BNPParibas.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BNPParibas.csv",
+   "bytes": 177477,
+   "git_blob_sha1": "cdbcdfcc2d12189ccd3a4a86452e051b81fda67a",
+   "sha256": "4ac37f74983b027ad202f32938f86cf5c7d3930a7dafc967b8970d398a094a38"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BOCOMInternational.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BOCOMInternational.csv",
+   "bytes": 870,
+   "git_blob_sha1": "b57565df8ecab189933de9ff7d976f423fe37e43",
+   "sha256": "33b5918ba9278453eb36fc7f776da1fb882b1e537e4bc3127527c76a7795c046"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BancoBilbaoVizcayaArgentaria.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BancoBilbaoVizcayaArgentaria.csv",
+   "bytes": 141149,
+   "git_blob_sha1": "552748b227d20ca771c66d427ebc206b439702f3",
+   "sha256": "4e745ecb0c5db9d52a65cb0989710362ec0dd97343ee8f7e845c1132b3b91f87"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BancoSantander.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BancoSantander.csv",
+   "bytes": 2836,
+   "git_blob_sha1": "ddb41a21c60f2229c52f9d7c6686381a7fb678d1",
+   "sha256": "ea1011433cfb00fb3e2b5de9468998a7e41cf2dc13a213c5f4ab747f80cfbe58"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BankJuliusBaer.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BankJuliusBaer.csv",
+   "bytes": 3729,
+   "git_blob_sha1": "5271155615fe1b64006d0842132a361aef7d59de",
+   "sha256": "4c1df8bc404db165ee22ac3f8d2ab992201df8469bab990a2536e0413e013a1a"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BankofAmericaMerrillLynch.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BankofAmericaMerrillLynch.csv",
+   "bytes": 205299,
+   "git_blob_sha1": "60ab8e19a85d353522044bf5166458e0252ef0c0",
+   "sha256": "b0765db164685f0588b1856a66809f42a1bdffe9835811559753affefdc50efd"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BankofNewYorkMellon.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BankofNewYorkMellon.csv",
+   "bytes": 3785,
+   "git_blob_sha1": "ca9726760404ac00b922e4bfc097a3ca1c2ebc33",
+   "sha256": "712b958a2a2eced4243564a5ae1113aa2564ba721f72720fd1d1ce28810f0cfb"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BankofNewZealand.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BankofNewZealand.csv",
+   "bytes": 7742,
+   "git_blob_sha1": "1c3fd57508ed12c35836799e1b8806c8a2e86a7d",
+   "sha256": "59db8f4192f834f95df5ae90a5d87dd318448ea1d210804f90b0ae0188e3339a"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Barclays.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Barclays.csv",
+   "bytes": 206642,
+   "git_blob_sha1": "12ed23f9b0163899a0989823539877b865b24ad2",
+   "sha256": "8d8974a23f4df0fd20f29dd87d4195a33976b0190de44ada9c5974fe1378c19d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BayerischeLandesbank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BayerischeLandesbank.csv",
+   "bytes": 40671,
+   "git_blob_sha1": "20993983fd1312d58c003d79d347aee452ecbcc5",
+   "sha256": "22d4033986e7ac9bb2d5140bc29641dbcf63c2b300d7f6f0f42cc4b1eb813e42"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/BrownBrothersHarriman.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/BrownBrothersHarriman.csv",
+   "bytes": 13562,
+   "git_blob_sha1": "a213e321e0414671b67df3420434ebe94c847c6d",
+   "sha256": "b4f741c74d580e3236689b396a0d5dbe3eb4687d117a1b621322ddf5c8e58496"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CIBBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CIBBank.csv",
+   "bytes": 786,
+   "git_blob_sha1": "7658f22b6e97200bb23962f961643ae5ba01def6",
+   "sha256": "8585980177bfc940e10ff32cf71de056f4cc0d6cdebbf7b246a6c1cca2d0d328"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CICC.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CICC.csv",
+   "bytes": 339,
+   "git_blob_sha1": "59238e2b49c18e5b4012dba3e56332709cbcc8fe",
+   "sha256": "55c459bf6105fbfc48f3748ec9477e460e957357edcc0288990d3b681fb4a4da"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CIMB.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CIMB.csv",
+   "bytes": 8543,
+   "git_blob_sha1": "787e71fbc9a5a311ffe66fda91c8f45ed9adb0e9",
+   "sha256": "652df5fba64ae01fa6d415a6c24b3c615e9518bb79134c6c6d264c0f69fc4804"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CambridgeGlobalPayments.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CambridgeGlobalPayments.csv",
+   "bytes": 5887,
+   "git_blob_sha1": "2aa19cfa0e1351a4826fd3402107c510806e5539",
+   "sha256": "e18163e377d49fa04549c31b97ab647679caa1326bd526e64a727e290afe5426"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CanadianImperialBankofCommerce.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CanadianImperialBankofCommerce.csv",
+   "bytes": 89738,
+   "git_blob_sha1": "569dd9ca8ad7a3a71ac64ad07b9188f82bba876e",
+   "sha256": "f8e04e0980561a4576ce692fb8c357de4400a3446da2786fb453be4e986e6d15"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ChinaCITICBankInternational.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ChinaCITICBankInternational.csv",
+   "bytes": 2936,
+   "git_blob_sha1": "81a3de89ef0e70cdec22cb5fd180f0de5dee68ce",
+   "sha256": "6948bc0de5a02d172d07f6400c2761f226ac0833e54304f4633545543dc0c6d2"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ChinaConstructionBankAsia.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ChinaConstructionBankAsia.csv",
+   "bytes": 10542,
+   "git_blob_sha1": "053328cf4315d5674e6702c317d9b3bc1262057f",
+   "sha256": "1138fb17f3429e9d938069d70dc83c09d5f8fe640350bf2f608f77115b517fc1"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ChinaMerchantsBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ChinaMerchantsBank.csv",
+   "bytes": 9777,
+   "git_blob_sha1": "a34aa53c889496aab7833f696fafad1888b63eb9",
+   "sha256": "911e5d092e91dd32b05b1b31bcc45db1cf2e5fcddd0e1ff07ce9ade25d52afde"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Cinkciarzpl.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Cinkciarzpl.csv",
+   "bytes": 27171,
+   "git_blob_sha1": "4ca6d609a0b2d3f30a83b40b48d6485e21e25824",
+   "sha256": "e6305eb99c1ed28b0dbb5bfbd9893854a448f428183862c25ee3574ccffaad20"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Citigroup.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Citigroup.csv",
+   "bytes": 243230,
+   "git_blob_sha1": "13fb16cfee70dc70f518c4189191da3c6ce72a7c",
+   "sha256": "f539f31720cd6aec363d3e67a824a88ed2e597e6f6ebe2b26d338886ab8ade07"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Commerzbank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Commerzbank.csv",
+   "bytes": 131164,
+   "git_blob_sha1": "0f18624ae6c553a81a3730d6907eae05891c1a8b",
+   "sha256": "3a63e08c40bd09e54120bb9c3ac8318fd8e6ad6439f9cffb59a7a4507f729ec2"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CommonwealthBankofAustralia.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CommonwealthBankofAustralia.csv",
+   "bytes": 111295,
+   "git_blob_sha1": "fa7b3be3b948ac215dd94bb236f61392e284d955",
+   "sha256": "ff6cd1459172d7ba78ad8adc09e4be241622d6cb0b24112cf2d6b429ae06778d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CreditAgricoleCIB.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CreditAgricoleCIB.csv",
+   "bytes": 188171,
+   "git_blob_sha1": "e2370205be2c55dc2e8d2fc2064580f71943a975",
+   "sha256": "7358260bd007ff59dfbf06629749872dd1a44f58a48c211b2ba3b35c1891e642"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/CreditSuisseGroup.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/CreditSuisseGroup.csv",
+   "bytes": 179134,
+   "git_blob_sha1": "3e83307e9d72d3970bffd556b76c77ab948d4928",
+   "sha256": "3c2f79f69b3b58652c01ef2740ca6ec33444c942f480ac75afdb0b8421dbf882"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DNB.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DNB.csv",
+   "bytes": 50157,
+   "git_blob_sha1": "e03522f316c9cba1458aefd291145ee878b7b11b",
+   "sha256": "945cf7e592f9cb33e691c5d75198f9ce09690e5f4e57973f7f21ffef5384500f"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DZBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DZBank.csv",
+   "bytes": 21771,
+   "git_blob_sha1": "3593b2d19e7f3dba6b0e8eca71050bbdca257231",
+   "sha256": "f77542dacf1d36e838eb76d35e9f92b2dbdbd4efbdcca21a9874a3a9081db0ef"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DaiwaCapitalMarketsHongKongLtd.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DaiwaCapitalMarketsHongKongLtd.csv",
+   "bytes": 5376,
+   "git_blob_sha1": "f9f1d7ec8620887628d506dd14f2b217f9a2b5e7",
+   "sha256": "daeb8f3f344a729888b3517213d21b7901101002d4aa761a154252c2bc001e39"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DanskeBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DanskeBank.csv",
+   "bytes": 78713,
+   "git_blob_sha1": "cfa78c09dacee861d50817e418ca86c3adfeb3a4",
+   "sha256": "16cad882a863c8ca5a6e05dd040329a9d3793a45c0d0702e6c180a0651a86f40"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DeutscheBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DeutscheBank.csv",
+   "bytes": 64578,
+   "git_blob_sha1": "4dac36c184ebd6719d522d974a2332cdd305a8c0",
+   "sha256": "e81b40918c52cf0b1e43d3017bf5867226737c74fa99b0f57c77276577f6d5e7"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/DomMaklerskiAFSSpzoo.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/DomMaklerskiAFSSpzoo.csv",
+   "bytes": 5243,
+   "git_blob_sha1": "eaa54e5ab23ff75e0e8a90ffc7a5694b7a857418",
+   "sha256": "30caba41f3b362b30108bc26d7599fa6fe6ec99f3ad05ba67309a4578bce086a"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Ebury.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Ebury.csv",
+   "bytes": 36304,
+   "git_blob_sha1": "937c1433b097879b6fb605baf1a0e6e28b05c86f",
+   "sha256": "da60391e55229ee8876f9ecac497b4bb06a020256b2622cf90a80dfedba05314"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/EmiratesNBD.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/EmiratesNBD.csv",
+   "bytes": 14797,
+   "git_blob_sha1": "10d7b3ab6b3d0f78111d7fe901a7ae5e30e19bd2",
+   "sha256": "3f1197250a05051dec7d87bc7c2bfad8f05bd42051b3f0eac3fb1cd2fdf6cc57"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ErsteGroupBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ErsteGroupBank.csv",
+   "bytes": 637,
+   "git_blob_sha1": "b4be0173bc3b41e931a5fb0a55d34e1cfef7b371",
+   "sha256": "10fc64ec7df8ceb356a0e7657a93ebdcf44e27c521b93b0282d504a6e4557294"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/EurobankCyprus.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/EurobankCyprus.csv",
+   "bytes": 9471,
+   "git_blob_sha1": "bc66b61a5a090b889dac17ba0f1e00938273356c",
+   "sha256": "03ce06e8d3a7753b443cc290b93f9fb0512c8aa2fb79a260c5b40ef344e2b66f"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ExmoorPartners.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ExmoorPartners.csv",
+   "bytes": 1796,
+   "git_blob_sha1": "8353a7d0d656940796d539fa655a82e446b590f6",
+   "sha256": "e6c02e468bf426cccdc9e29b0461c120401de4b651b998249e2c50186fbac264"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/GoldmanSachsGroup.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/GoldmanSachsGroup.csv",
+   "bytes": 3960,
+   "git_blob_sha1": "a6e5dd44908b33b966213fc69e58a1cdfb95b891",
+   "sha256": "5cab619e8b67cbbb87a523d7a43b7ecee5eb9fdb973958570e62b84ea0d3971e"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/HBOS.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/HBOS.csv",
+   "bytes": 710,
+   "git_blob_sha1": "a34cfcd9878afdbf0d44534dc758e757b149d7c9",
+   "sha256": "50d9b366445151a4ca64c110e05fb5cdc78b161f1a8cd632654ae5b824f9badc"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/HIFXPLC.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/HIFXPLC.csv",
+   "bytes": 1003,
+   "git_blob_sha1": "d2ce5df04bf0e05a2326c5f821b3d832fd489c67",
+   "sha256": "d01f488aac951aabb3b6842910dd758bbe702f60c7cf342982dc96f9397b9e11"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/HLBankSingapore.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/HLBankSingapore.csv",
+   "bytes": 1959,
+   "git_blob_sha1": "3a077c6a8141e22c32fbf7f626c245f0000848c7",
+   "sha256": "47a58632087d0d967a5b0b6162cb2c35d9a335660826765135fe0e3e2ae10f99"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/HSBCHoldings.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/HSBCHoldings.csv",
+   "bytes": 127780,
+   "git_blob_sha1": "1c4858366e846fb1fbf6a5383bbcb5b8dcb3480e",
+   "sha256": "758d9427262b54aedffee711c69287dd78ad02f7d9f74201bddab2fec719bf03"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Handelsbanken.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Handelsbanken.csv",
+   "bytes": 41137,
+   "git_blob_sha1": "4f0af78a6a1e15a259421b9ee89d41ca383b0a13",
+   "sha256": "490759ab73e141c3878b7819ced516f46a625c62fb52136380212b23a3e4c625"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/HongLeongBankBhd.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/HongLeongBankBhd.csv",
+   "bytes": 1144,
+   "git_blob_sha1": "c9cd5bd164cf2e5b76be7e38a87038da8d6844b6",
+   "sha256": "104ce57064e559013e0845b48d2c38a71d77dd347a618a74e1a732061054b2d2"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ICICIBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ICICIBank.csv",
+   "bytes": 871,
+   "git_blob_sha1": "9eae6cbb46410f3c2780b508a016f37e3b087f68",
+   "sha256": "bac5ab1831d30fddbda6af931336acf0bccea43fb619a24e9a0959f7ca71e224"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/IDEAglobal.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/IDEAglobal.csv",
+   "bytes": 1115,
+   "git_blob_sha1": "3507661dbc560ae5d536c9e897124fd9763114e3",
+   "sha256": "87dba9473c68b18f6c4d0eeceb816723b4882ef6b37fe4eff306edde45183c11"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/INGFinancialMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/INGFinancialMarkets.csv",
+   "bytes": 185203,
+   "git_blob_sha1": "8b05a668e6f48e6616ebf905056690202c72d5b2",
+   "sha256": "56ed23a224cb8701c3f462b9a4919466f090988d92e39e4c828ead5dbac89a96"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/IntesaSanpaolo.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/IntesaSanpaolo.csv",
+   "bytes": 10929,
+   "git_blob_sha1": "668d80afde9f39e383c0d6da5d34e1b338be1a14",
+   "sha256": "ed4ca91b829e972796402cd8b88fdf0326998f51c61edc62bf873bc5bee466ab"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Investec.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Investec.csv",
+   "bytes": 734,
+   "git_blob_sha1": "7ce74ad389f81ec36aa4121f923f68f4daac72e7",
+   "sha256": "28e4094c1d3c5884ff00d9e8383a56131ac98dcdf3d61702555c5fc6d8dc3382"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/JPMorganChase.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/JPMorganChase.csv",
+   "bytes": 105881,
+   "git_blob_sha1": "ae08ca9f12f52f589b276c9283386015ea34bb3f",
+   "sha256": "5a3244a17f88d3a9322f35090fbe155ec3cc982a7b0f46c4cceaaf7cc4284601"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/JyskeBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/JyskeBank.csv",
+   "bytes": 26095,
+   "git_blob_sha1": "d10ba847a62fdb156bd16052f452dc75d1e68fc2",
+   "sha256": "7d839b6a963d633180219a6724db7b602f1c18abe90aa4039e5e11ff5ee72b96"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/KasikornBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/KasikornBank.csv",
+   "bytes": 5996,
+   "git_blob_sha1": "b6eb3bafeb15e34aed0da7f331d51e5a982734bf",
+   "sha256": "caa18655e62fd76535fc3912c32a2811bb00c77761fe0c8880119db48549512b"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/KlarityFX.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/KlarityFX.csv",
+   "bytes": 21121,
+   "git_blob_sha1": "1ce657e7c06d26cc3ea28c3dac95bc8d6c97943c",
+   "sha256": "e8526fdc2ef45bdb9466928bbd61d49c45765b47d7c9dee294fc128258234337"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/KrungThaiBankPCL.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/KrungThaiBankPCL.csv",
+   "bytes": 70189,
+   "git_blob_sha1": "708690228b58e136512291f8421b66e735dcd3bd",
+   "sha256": "15461be834d6f82b78ca344d0c3ae0282b0864d3340ccfc961ded7204b816aba"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/LGTBankSingaporeLtd.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/LGTBankSingaporeLtd.csv",
+   "bytes": 8175,
+   "git_blob_sha1": "8c33f8ca9bb02985e52993eb9c9092e216ee60b8",
+   "sha256": "dec17de9f70c0add6d04a71bf6fdaf3096015742f617e19db6fd509b571851d9"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/LandesbankBadenWuerttemberg.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/LandesbankBadenWuerttemberg.csv",
+   "bytes": 138487,
+   "git_blob_sha1": "ce2cfcf90271cd43aaf9281a98c2d048b2cf64f0",
+   "sha256": "b6e151b7f04650f578182096fd06c2f07e02756ca868b2cf680976bf49a80328"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/LloydsBankCommercialBanking.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/LloydsBankCommercialBanking.csv",
+   "bytes": 187005,
+   "git_blob_sha1": "3ef8725d90c8d5d7c65b41728e283024255ec390",
+   "sha256": "7b8697912c29c7fb5e0f2607e3c9e99c33e8449195da099b5702bb4ec6436cf7"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MPSCapitalServices.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MPSCapitalServices.csv",
+   "bytes": 1118,
+   "git_blob_sha1": "6a01c1f8d665bfb5da31324b30b126d31e3d8a5b",
+   "sha256": "b9e13dc559eeb5af7ea94d4ae0235eea822dbc78f9929bd7e296bdbdc661ae3f"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MUFG.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MUFG.csv",
+   "bytes": 64798,
+   "git_blob_sha1": "a35794223cde8b3fcdbd7a35ecf84ecf1c5f8d66",
+   "sha256": "cee15447e831e636f2a87c5811e52a030855d3e866e88c8b5e9aa325523996fa"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MacquarieBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MacquarieBank.csv",
+   "bytes": 10980,
+   "git_blob_sha1": "472449d6d45de67d769cb653c1e57cc70f447433",
+   "sha256": "e89e37d68531ab6fe734be83f5ac7a9d514247590b8816fd4d52f2e809e649f1"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MaybankSingapore.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MaybankSingapore.csv",
+   "bytes": 166541,
+   "git_blob_sha1": "93d5e8caa35aa7f7981d36a6292193788e4932fe",
+   "sha256": "2f7127e11cfc79ec76ca79b9ff5035e0ac17678aa068382322a9ffe1ad8b60ca"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MizuhoBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MizuhoBank.csv",
+   "bytes": 48225,
+   "git_blob_sha1": "945dcb3c4e3e9e2debcb910082802a286e320030",
+   "sha256": "9bf331abb6bf2a3efe8fc6deb68773105c98360e9c0c5c258f24b222e181aa56"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MonexEuropeLtd.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MonexEuropeLtd.csv",
+   "bytes": 34765,
+   "git_blob_sha1": "d9fbeba3acd70d63a4c9643d0a3c7efc9dfca2cf",
+   "sha256": "2eede53fa38042aa2fa3c8af7909f201a34fe748662f25210b81cad2322f7278"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MonexUSACorp.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MonexUSACorp.csv",
+   "bytes": 1269,
+   "git_blob_sha1": "7eddb6a2275ea3a66d0941d31586778ab00d0b71",
+   "sha256": "95621296d6753953ae3279c33ccd4f2d36e141154f5efd4308c766b1be2ec36d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MorganStanley.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MorganStanley.csv",
+   "bytes": 239683,
+   "git_blob_sha1": "3542a258b936fdc50637a20bea126d77a172c172",
+   "sha256": "124c1fa581ca272fb9e2f98deb92d0a640308ed25c971c3f4e5ab3a50b782152"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/MouvementDesjardins.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/MouvementDesjardins.csv",
+   "bytes": 95122,
+   "git_blob_sha1": "8625653c967875f1174e8b48781853326f30a70a",
+   "sha256": "1a04148f69c88feede0f68d677967f18b0dded3c5c9f729a9c70e3e4b9147972"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NABBNZ.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NABBNZ.csv",
+   "bytes": 153615,
+   "git_blob_sha1": "73a14339486b1266114204651f95fe39b2fd2493",
+   "sha256": "b14659733652c73e6ee0192b05afae437cc848911cee7212c40262ebc32f38ca"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NationalBankFinancial.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NationalBankFinancial.csv",
+   "bytes": 101173,
+   "git_blob_sha1": "580db3b305842bba165808faefd94d420a834730",
+   "sha256": "ced9c31cbd6315290b697a602a43541b7662233e9876086198894c4a1dda9fc0"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Natixis.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Natixis.csv",
+   "bytes": 14280,
+   "git_blob_sha1": "74715690400d1bcca3f4ab02c20d88c2c2e6f633",
+   "sha256": "0f8c23b20604590502a6f7407f34f25ff062717ffa65e5440be1f1711c1444af"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NatwestMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NatwestMarkets.csv",
+   "bytes": 143624,
+   "git_blob_sha1": "291e8be545d9942eda1c361dceed8b3953646ba6",
+   "sha256": "05537e8677acbc6d59f4a9a20b3a1d65130956f598420b206751571fe913bc90"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NomuraBankInternational.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NomuraBankInternational.csv",
+   "bytes": 108019,
+   "git_blob_sha1": "c70fa1ad37ddceb4a58bc5c4605f2b6d21f1163d",
+   "sha256": "f004debb1da3fd22a92490514c1058bbfd6432323f6b05fcb336a384cea29e89"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NorddeutscheLandesbank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NorddeutscheLandesbank.csv",
+   "bytes": 138703,
+   "git_blob_sha1": "db0c9bf83abc46354e45179dda1f30b9e4e8fb4e",
+   "sha256": "4c2b8c9cae417c38df54e12aff8ed20e5f14525c76959ae7d598661eebbe96b0"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/NordeaBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/NordeaBank.csv",
+   "bytes": 67890,
+   "git_blob_sha1": "f12c21dd4ae81f97edee47664f40cb757537da1f",
+   "sha256": "b4c36e40e49b564363a630ee960ca89a58362a31f95a339e46110100ba1761ee"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/OverseaChineseBankingCorp.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/OverseaChineseBankingCorp.csv",
+   "bytes": 67356,
+   "git_blob_sha1": "eaf0a392ce086320a29b7eb0f527da35f49034fb",
+   "sha256": "96767e52b44f0d955b6487ac73e180a65522492d6e07403aa3572a2fdbebeebf"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/PKOBankPolski.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/PKOBankPolski.csv",
+   "bytes": 29511,
+   "git_blob_sha1": "d3d7fd1a487c7a0e948fb860ed619d8f7d297ec6",
+   "sha256": "4d3695a868021bbb88c0bb22518b3e133d9d734355aa6687a19303a3dcdef521"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/PNCFinancial.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/PNCFinancial.csv",
+   "bytes": 42861,
+   "git_blob_sha1": "7827d1d26a73323653c29025dfbb02c200baf52c",
+   "sha256": "4f9bc46a367529a55883ee36cdb4bc7021e964c9b5870a7305e6544b04e5c8da"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ParadigmWealthManagement.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ParadigmWealthManagement.csv",
+   "bytes": 3942,
+   "git_blob_sha1": "dbc4ebd9a16d58d8fe342241388a78de3fd53ecb",
+   "sha256": "9ff802e384fc3d32ec80bfd89e304c22cf200d6820339fe11eaa1e37ebde9b11"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/PrestigeEconomicsLLC.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/PrestigeEconomicsLLC.csv",
+   "bytes": 102766,
+   "git_blob_sha1": "fc9577aa8528984e18d32e56e80a179f33cd8378",
+   "sha256": "323404e5a8f7a2d381ad89d6bffc2d44c4dc657afb12761d6c62799fa702fbd6"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/RBCCapitalMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/RBCCapitalMarkets.csv",
+   "bytes": 142107,
+   "git_blob_sha1": "ca7c49a46c31e4b5e82605e824df9b60fd31c9a6",
+   "sha256": "764ed4ee6bd95787753a79769f384bdc1e57ddccc61c016b4080171aef7ce0ef"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/RHBBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/RHBBank.csv",
+   "bytes": 3041,
+   "git_blob_sha1": "23f5114da5a2ad72d1ee6f8b18f03648bd2c34f1",
+   "sha256": "f7a3e23a909c6e8a20ff9cb46ad7ca248db08ffdb8b11fcb2da7efdeb548a850"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/RHBOSKSecurities.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/RHBOSKSecurities.csv",
+   "bytes": 9054,
+   "git_blob_sha1": "374f59314b9921f370c91dcef9ba085a3e37d57a",
+   "sha256": "9a1a3ba918ac32d14944c872e1df8e7850de093560ebbcdfbddc92355b91245e"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Rabobank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Rabobank.csv",
+   "bytes": 172317,
+   "git_blob_sha1": "2f607da3220b83f88728c87af78f7d22c74f8d09",
+   "sha256": "b1689adddf89c5d7529c3c904f2e98633909391a4c9279c4104fc5c1fe805981"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Raiffeisen.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Raiffeisen.csv",
+   "bytes": 6163,
+   "git_blob_sha1": "b0aa11f47478f8fae88ec9078ad59394514c4d9b",
+   "sha256": "fd85e5e2715383630ed06be38e1ca13f69128f540d48a59c4e8ec2fccb111d11"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/RandMerchantBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/RandMerchantBank.csv",
+   "bytes": 87836,
+   "git_blob_sha1": "a2cdae914d481a05d71a5801b4ba81442c0b6d4b",
+   "sha256": "fe1e74d3da836dc6da02802b6de864fdbe9c0166b75c001aedefa4697c391856"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ReelKapitalSecurities.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ReelKapitalSecurities.csv",
+   "bytes": 19772,
+   "git_blob_sha1": "67179be6e498928c9d3890b2876d687b21a7ee92",
+   "sha256": "3d8328ccb8e659b07b0b4f0b0caa758a3b1375cb88a202034cb20bf3a36b9b9d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SCBSecurities.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SCBSecurities.csv",
+   "bytes": 15948,
+   "git_blob_sha1": "7de774f2600c8e46e20dc3e796af82feab2eb8e6",
+   "sha256": "816acddf08215e406ba59d2b0fa253f378bde6fefbd335539870c979f61cf378"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SJSMarkets.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SJSMarkets.csv",
+   "bytes": 54961,
+   "git_blob_sha1": "639a15d6263456a40b0960f2526d6f5a89b0a78a",
+   "sha256": "04f62435071df60b6f6db2b1286d85db23fe3c0fd1ddc1abb4c3c942f2ae7598"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Scotiabank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Scotiabank.csv",
+   "bytes": 173675,
+   "git_blob_sha1": "28b82e15192ee8815f45bd1df19482f35686d07f",
+   "sha256": "9a17c9df109b80e9386fd6054919e07c5ea67a830ab490a0bf5fbc36916bbbf0"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SiliconValleyBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SiliconValleyBank.csv",
+   "bytes": 87256,
+   "git_blob_sha1": "8db3c5395f7f5dba8ac6748ff8545bcb84a51ed8",
+   "sha256": "164c9f583ec50a83cab190c451225b7d66e47990c97fdff40d0fb64010355cff"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SkandinaviskaEnskildaBanken.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SkandinaviskaEnskildaBanken.csv",
+   "bytes": 105170,
+   "git_blob_sha1": "a810578f85fca8e1f8dc2b2841644f1bc600d454",
+   "sha256": "95dbd517b6acffc8768e9bf74b9d294a60d96008fde078811f9dd995068cc2e4"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SocieteGenerale.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SocieteGenerale.csv",
+   "bytes": 39569,
+   "git_blob_sha1": "189bfabe25c51336d8f90507cc16f8c59cb39710",
+   "sha256": "da32f1dce809bbccff9990b9bfc68c185426b32998ee8579c99dd441c56bd891"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/StGeorgeBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/StGeorgeBank.csv",
+   "bytes": 20975,
+   "git_blob_sha1": "bb698daef56508f27b70bbeb5eba8aaf6e32803e",
+   "sha256": "7a8ec77424e11d82c5a43a53154b064eeb0057eb60acd5e01b0ade5e8d28d58d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/StandardBankGroup.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/StandardBankGroup.csv",
+   "bytes": 13064,
+   "git_blob_sha1": "7f0cb989278c2cbb88884457bccd1e917a04f66c",
+   "sha256": "1b3ea96fe17a5ee89dbebd808e776fdb66854340d41de105145b90b49ebea659"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/StandardChartered.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/StandardChartered.csv",
+   "bytes": 268566,
+   "git_blob_sha1": "f3b54dd34eff478f5065c61427d0fbae90153d75",
+   "sha256": "debd4b12e0a816baf2d625a83a7620205e1d641d99a4cdcf1b83c0036159afed"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/Swedbank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/Swedbank.csv",
+   "bytes": 10041,
+   "git_blob_sha1": "1f97b96903d893a05ca973a837ba6bd44b466124",
+   "sha256": "5ddf5ce38b806135917c3c8ec3395096e26395aa24902dd129090e313f70b229"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/SwissquoteBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/SwissquoteBank.csv",
+   "bytes": 12480,
+   "git_blob_sha1": "7522b09505b0986ef4f3bf9df3e5f4fe96f81486",
+   "sha256": "6624f0714576a615ece29a5edf0d1dd75f80cb3dda9af4b448e1f34637581e3b"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/TDSecurities.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/TDSecurities.csv",
+   "bytes": 66455,
+   "git_blob_sha1": "0baa43f3d3a3b9b2a2fa31a927f589a07ece5039",
+   "sha256": "b8b90e68dbeb035d853fbadd31cbed0b6bfc73c4af6117852453a6fa2fa6ec25"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/TMSBrokers.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/TMSBrokers.csv",
+   "bytes": 309,
+   "git_blob_sha1": "40f8c75942e3568a07992ca2b5d3735cae04f82d",
+   "sha256": "5c30f70ffd120e507f4974f9a77b41c70e778ccb96bf8878a617091b11aeb31c"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ThaiMilitaryBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ThaiMilitaryBank.csv",
+   "bytes": 46433,
+   "git_blob_sha1": "f591d8d25bc9c00d4fb99d8bfa269d1caf43b630",
+   "sha256": "b841a3df7eb0bb525c00d7710f17af7dc136a1df8c937e00870ec84263107f43"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/ThePrivateBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/ThePrivateBank.csv",
+   "bytes": 2488,
+   "git_blob_sha1": "5fbe0fae2be864638e2dfd6baa6a7d4527559e47",
+   "sha256": "3d27cbaeca82d8f9b85e8406820065b3de8ecf8e99d669db959c4a23d0c39ff2"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/UBS.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/UBS.csv",
+   "bytes": 26490,
+   "git_blob_sha1": "d42b8a6773795b1e0dffab9f383de4bd1f49d8fb",
+   "sha256": "303a5e5e4ecc7a4863bcdfb61c4a5cd7f8ab7009f161358706eae8c6b4cd4508"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/UniCredit.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/UniCredit.csv",
+   "bytes": 27625,
+   "git_blob_sha1": "f0ac864755609c5add3477b917907d3e387c5d3b",
+   "sha256": "104583cbc5ad386ef1d4272065cf37266fe730c6670b6e2066a1f2acf1b04a67"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/UnitedOverseasBank.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/UnitedOverseasBank.csv",
+   "bytes": 55686,
+   "git_blob_sha1": "c9f7b5af038bae9950009767967d264558c2425a",
+   "sha256": "924868b5e8942c07fc3aca054e726fd2b4de7f5b16d7c54a6c9a19ea0399dbe9"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/VTBCapital.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/VTBCapital.csv",
+   "bytes": 1563,
+   "git_blob_sha1": "14a07d5fa119a5b3a3669ab3ea8b5f6c531c2b46",
+   "sha256": "3208072d8227d0ee5f8d199bf79c6d865efa98b049eccf42081f49643c509b16"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/WellsFargo.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/WellsFargo.csv",
+   "bytes": 126036,
+   "git_blob_sha1": "42f7a42c6d4f92ffe9ba3f06443b31b0a3b49eaf",
+   "sha256": "066315dc5b5fbb44ef5106b2760f1d5b97b68228ba548abe7399cbe72000cd9d"
+  },
+  {
+   "repo_path": "rawdata/invidiual_comapnies/WestpacBanking.csv",
+   "local_path": "reference/rawdata/invidiual_comapnies/WestpacBanking.csv",
+   "bytes": 247478,
+   "git_blob_sha1": "d2b781523b43c61d01b76b3ac3744b70d0082fea",
+   "sha256": "7f3675feebdf5bd46229fae4d9163aac21e66c04fe79404493d323f376adcccf"
+  }
+ ],
+ "failures": []
+}

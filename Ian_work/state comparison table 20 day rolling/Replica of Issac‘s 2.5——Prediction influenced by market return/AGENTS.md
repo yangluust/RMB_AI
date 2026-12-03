@@ -1,0 +1,15 @@
+# Trend20 state replication
+
+- Read docs/specification.md and config/state_replication.json, then the root docs/state_replication_handoff.md.
+- This module is a parallel state-indicator replication authorized on 2026-10-15. Existing volatility results, raw inputs, daily FD and other research results remain protected.
+- Shared builder: report/code/state_replication.py; independent verifier: report/code/verify_state_replication.py. Import existing estimator functions without calling old main entry points.
+- From any directory run `/usr/local/bin/python3.13 "/Users/ianwang/Desktop/lumpy forecast in CNY:USD/Replica of Issac‘s 2.5——Prediction influenced by market return/code/build_state_replication.py"`, then the sibling verify_state_replication.py. Use OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1 to bound numerical threading.
+- Build the six-page vector PDF and HTML gallery using bundled Python and report/code/state_chartbook.py --config this module's config/state_replication.json. Render all six PDF pages and inspect; rebuild resets visual QA.
+- state_daily.csv grain/key: observation fixing date. Sample key: date/company/target_id. Disagreement-cell key: date/target_id. Horizon-display key: horizon_month_21d/state. All are analysis outputs, not primitive cleaned facts.
+- Window: exactly t-20,...,t-1 on the complete fixing calendar, requiring every component; never compress away missing daily observations. No absolute value. Low <= date-level q25; high > q75; mid otherwise. Threshold populations inherit each source module.
+- Both quarterly and state plots require complete state. FD coverage therefore changes the quarterly sample and FE reference quarter; the earliest observed quarter replaces the source builder's fixed 2016Q1 assertion. No sign-only state or causal interpretation.
+- Trend20 is the sum of 20 daily log market returns, equal to log(P[t-1])-log(P[t-21]) when endpoints exist. Positive means USD/CNY rises, or RMB depreciates.
+- Keep the original FE normalizations: Frequency/Size reference-category levels; Accuracy pooled row-weighted nuisance mix; Disagreement pooled equal-cell nuisance mix; Consensus signed-gap slopes with fixing-date-clustered CR1 intervals. No target FE or post-adjustment clipping/square root.
+- Any rebuild must verify input hashes, the frozen pre-existing-file protection list, and actual numerical checks. Runtime versions are recorded; there is no resolved environment lock or root Git repository.
+
+- Consensus quarterly presentation (2026-10-16): show only signed-gap coefficients and pointwise 95% CI, with a zero reference. No blue indicator overlay, secondary axis or Corr annotation. Horizon/state plots retain their state curves. Render saved quarterly tables without estimation via shared `report/code/render_consensus_quarters.py --config` this module config. `output/consensus_quarter_presentation.json` records current quarterly PNG/PDF identities; the numerical `output/results.json` is retained as the original estimation record. Reassemble the chartbook and inspect changed pages after rendering.

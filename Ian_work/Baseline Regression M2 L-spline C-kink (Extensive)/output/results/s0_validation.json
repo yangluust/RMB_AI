@@ -1,0 +1,19 @@
+{
+ "tolerance": 1e-08,
+ "max_abs_diff": 0.0,
+ "passed": true,
+ "n": 232178,
+ "dates": 1216,
+ "top_diffs": {
+  "Du:const": 0.0,
+  "Du:Zcumplus": 0.0,
+  "Du:Zcumminus": 0.0,
+  "Du:Lbin_11-15": 0.0,
+  "Du:Lbin_16-21": 0.0,
+  "Du:Lbin_22-42": 0.0,
+  "Du:Lbin_43-63": 0.0,
+  "Du:Lbin_64-105": 0.0,
+  "Du:Lbin_106-147": 0.0,
+  "Du:Lbin_148+": 0.0
+ }
+}

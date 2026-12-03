@@ -1,0 +1,13 @@
+{
+  "roots": [
+    "/Users/ianwang/Desktop",
+    "/Users/ianwang/Downloads"
+  ],
+  "excluded": [
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD availability audit",
+    "/Users/ianwang/Desktop/lumpy forecast in CNY:USD legacy"
+  ],
+  "method": "Filename search only; legacy contents not read",
+  "candidate_paths": []
+}

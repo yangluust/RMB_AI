@@ -1,0 +1,30 @@
+{
+ "panel_rows": 307758,
+ "risk_rows": 307089,
+ "revisions": 5868,
+ "accuracy_rows": 290561,
+ "disagreement_cells": 5570,
+ "consensus_rows": 307089,
+ "quarters": 24,
+ "k_high": 7,
+ "cut2_bp": 27.62886644642955,
+ "q25_bp": 19.907320022644214,
+ "q75_bp": 28.160164662394962,
+ "top_share": 0.3,
+ "min_qtd": 10,
+ "lag20_cut_bp": 28.215329604238693,
+ "lag20_k_high": 7,
+ "lag20_quarter_corr": 0.939696066077751,
+ "overlap_high_quarters": 6,
+ "state_quarter_table": "output/state_quarters.csv",
+ "state_daily_table": "output/state_daily.csv",
+ "comparison_long": "output/comparison_table_long.csv",
+ "comparison_md": "comparison_table.md",
+ "limitations": [
+  "Real-time state uses current-quarter-to-date volatility but full-sample thresholds; expanding/rolling cutoffs are a robustness check.",
+  "Lag state for 2016Q1 is undefined (no previous quarter in the sample); lag rows exclude it.",
+  "Quarterly state is measured at observation date, not target quarter; target-quarter alignment is a later robustness extension.",
+  "Outcomes are descriptive; no causal interpretation.",
+  "Frequency/Size use first reports excluded; Accuracy uses target fixing map; Disagreement requires >=2 institutions."
+ ]
+}

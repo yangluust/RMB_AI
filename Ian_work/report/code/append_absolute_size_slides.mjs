@@ -1,0 +1,86 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const cfgPath=path.join(root,'report/config/absolute_size_slides.json');
+const cfg=JSON.parse(await fs.readFile(cfgPath,'utf8'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const json=async rel=>JSON.parse(await fs.readFile(path.join(root,rel),'utf8'));
+const registry=await json(cfg.master_registry),family=cfg.family;
+const results=await json(family+'/output/results.json'),model=results.models.overall;
+const meta=await json(family+'/output/run_metadata.json'),validation=await json(family+'/output/independent_validation.json');
+const baseline=path.dirname(family);
+if(validation.status!=='passed'||results.spec_id!=='net_z_20261016_conditional_absolute_revision_size')throw Error('Validated absolute-size family required');
+const audit=await json(cfg.record_directory+'/source_audit.json');
+if(audit.spec_id!==results.spec_id||!audit.effective_config_matches_saved_run)throw Error('Source audit mismatch');
+for(const identity of audit.recorded_identities)if(hash(await fs.readFile(path.join(root,identity.resolved_path)))!==identity.sha256)throw Error('Saved execution identity changed: '+identity.recorded_path);
+const coefs=Object.fromEntries(cfg.model_order.map(k=>[k,Object.fromEntries(results.models[k].coefficients.map(c=>[c.term,c]))]));
+for(const key of cfg.model_order){
+ const m=results.models[key],terms=m.diagnostics.terms;
+ if(terms.length!==8||Object.keys(coefs[key]).length!==8||!terms.includes('market_return_abs_100bp')||!terms.includes('basket_return_abs_100bp')||terms.includes('market_return_100bp')||terms.includes('basket_return_100bp'))throw Error('Absolute controls required in every model');
+ for(const [term]of cfg.rows){if(!coefs[key][term])throw Error('Missing term');for(const v of ['estimate','clustered_standard_error','p_value'])if(!Number.isFinite(coefs[key][term][v]))throw Error('Invalid inference');}
+ const expected={overall:'D',upward:'Du',downward:'Dd'}[key];if(m.condition!==expected||m.diagnostics.condition!==expected)throw Error('Direction sample mismatch');
+}
+const record=path.join(root,cfg.record_directory),build=path.join(root,cfg.build_directory);await fs.mkdir(path.join(record,'equations'),{recursive:true});await fs.mkdir(build,{recursive:true});
+const sourceFiles=[cfg.record_directory+'/source_audit.json',family+'/output/results.json',family+'/output/run_metadata.json',family+'/output/independent_validation.json',family+'/REGRESSION_SPECIFICATION.md',family+'/config/models.json',baseline+'/config/common.json',...cfg.model_order.flatMap(k=>{const f=family+'/'+results.models[k].folder;return [f+'/output/coefficients.csv',f+'/output/clustered_covariance.csv',f+'/output/diagnostics.json',f+'/REGRESSION_SPECIFICATION.md'];})];
+const sourceHashes={};for(const f of sourceFiles)sourceHashes[f]=hash(await fs.readFile(path.join(root,f)));
+const master=path.join(root,registry.current_path),bytes=await fs.readFile(master),before=hash(bytes);
+const snapshot=path.join(root,registry.history_directory,`before_absolute_size_${before.slice(0,12)}.pptx`);
+try{await fs.writeFile(snapshot,bytes,{flag:'wx'});}catch(e){if(e.code!=='EEXIST'||hash(await fs.readFile(snapshot))!==before)throw e;}
+for(const [name,f]of [['registry_before.json',cfg.master_registry],['AGENTS_before.md','AGENTS.md'],['handoff_before.md','docs/presentation_master_handoff.md']])await fs.writeFile(path.join(record,name),await fs.readFile(path.join(root,f)));
+const runtime='/Users/ianwang/.cache/codex-runtimes/codex-primary-runtime/dependencies';
+const skill='/Users/ianwang/.codex/plugins/cache/openai-primary-runtime/presentations/26.1013.11914/skills/presentations';
+process.env.RUNTIME_NODE_MODULES=path.join(runtime,'node/node_modules');
+const require=createRequire(path.join(runtime,'node/package.json'));
+const {PresentationFile,FileBlob}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')).href);
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const sharp=require('sharp'),mathRequire=createRequire(path.join(root,'tmp/daily_fd_english_build/package.json'));
+const {mathjax}=mathRequire('mathjax-full/js/mathjax.js');const {TeX}=mathRequire('mathjax-full/js/input/tex.js');const {SVG}=mathRequire('mathjax-full/js/output/svg.js');const {liteAdaptor}=mathRequire('mathjax-full/js/adaptors/liteAdaptor.js');const {RegisterHTMLHandler}=mathRequire('mathjax-full/js/handlers/html.js');const {AllPackages}=mathRequire('mathjax-full/js/input/tex/AllPackages.js');
+const adaptor=liteAdaptor();RegisterHTMLHandler(adaptor);const mathDoc=mathjax.document('',{InputJax:new TeX({packages:AllPackages}),OutputJax:new SVG({fontCache:'none'})});
+const p=await PresentationFile.importPptx(await FileBlob.load(master)),priorCount=p.slides.items.length;
+if(p.slides.items.some(s=>s.shapes.items.some(sh=>String(sh.text??'')===cfg.titles[0])))throw Error('Absolute-size section already present; edit current deck instead of duplicating');
+function rect(s,name,x,y,w,h,fill){return s.shapes.add({geometry:'rect',name,position:{left:x,top:y,width:w,height:h},fill,line:{fill:'none',width:0}});}
+function txt(s,name,value,x,y,w,h,size=28,color='#111111',bold=false,align='left'){const sh=s.shapes.add({geometry:'textbox',name,position:{left:x,top:y,width:w,height:h},fill:'none',line:{fill:'none',width:0}});sh.text=value;sh.text.insets=0;sh.text.style={typeface:cfg.font_family,fontSize:size,color,bold,alignment:align};return sh;}
+function frame(title){const s=p.slides.add();s.background.fill='#FFFFFF';rect(s,'header-gray',0,0,1200,36,'#D9D9D9');rect(s,'header-red',0,0,600,36,'#B00000');txt(s,'section','Regression',451,6,146,26,24,'#FFFFFF');rect(s,'title-band',0,36,1200,91,'#F2F2F2');txt(s,'title',title,27,64,1150,55,40,'#CC0000');rect(s,'footer-gray',0,871,1200,29,'#D9D9D9');rect(s,'footer-red',0,871,388,29,'#B00000');txt(s,'footer-subject','Forecast revision size',26,875,355,24,20,'#FFFFFF');txt(s,'footer-section','Net cumulative fixing deviation',425,875,550,24,20,'#B00000');txt(s,'page','',1105,875,85,24,20,'#B00000');return s;}
+const equations=[];
+async function eq(s,name,tex,cx,y,maxW,height,color='#111111'){
+ const outer=adaptor.outerHTML(mathDoc.convert(tex,{display:true}));if(outer.includes('data-mjx-error'))throw Error('LaTeX error: '+name);let svg=outer.slice(outer.indexOf('<svg'),outer.lastIndexOf('</svg>')+6);const vb=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);const w=Math.min(maxW,height*vb[2]/vb[3]),h=w*vb[3]/vb[2];svg=svg.replace(/width="[^"]*"/,'width="'+Math.ceil(w*3)+'"').replace(/height="[^"]*"/,'height="'+Math.ceil(h*3)+'"').replaceAll('currentColor',color);const stem=path.join(record,'equations',name);await fs.writeFile(stem+'.tex',tex+'\n');await fs.writeFile(stem+'.svg',svg);const png=await sharp(Buffer.from(svg)).png().toBuffer();await fs.writeFile(stem+'.png',png);s.images.add({name,blob:png.buffer.slice(png.byteOffset,png.byteOffset+png.byteLength),contentType:'image/png',fit:'contain',alt:'LaTeX: '+tex,position:{left:cx-w/2,top:y,width:w,height:h}});equations.push({slide:p.slides.items.indexOf(s)+1,name,latex:tex,position:{left:cx-w/2,top:y,width:w,height:h}});
+}
+const s1=frame(cfg.titles[0]);
+txt(s1,'outcome-heading','Absolute forecast change, conditional on an update',64,157,1090,39,29,'#B00000',true);
+await eq(s1,'absolute-size-outcome',String.raw`A_{iTt}=|Y_{iTt}|=10{,}000\left|\ln F_{iTt}-\ln F_{iT,t-1}\right|`,600,212,1060,39);
+await eq(s1,'absolute-size-model',cfg.formula,600,285,1070,319);
+txt(s1,'control-explanation','Market and basket movements enter in absolute values.',64,640,1090,42,29);
+for(const [i,label]of ['Overall','Upward','Downward'].entries())txt(s1,'sample-heading-'+i,label,64+i*380,708,332,35,28,'#B00000',true,'center');
+for(const [i,tex]of [String.raw`D=1,\quad A=|Y|`,String.raw`D^u=1,\quad A=Y`,String.raw`D^d=1,\quad A=-Y`].entries())await eq(s1,'sample-condition-'+i,tex,230+i*380,756,332,33);
+txt(s1,'fixed-effects','Separate models with institution, observation-quarter and horizon fixed effects',64,817,1090,31,24,'#555555');
+
+const s2=frame(cfg.titles[1]);
+const f=v=>v.toFixed(cfg.decimals),stars=p=>p<.01?'***':p<.05?'**':p<.1?'*':'';
+const values=[['Regressor','Overall','Upward','Downward']],cells=[];
+for(const [term,label]of cfg.rows){const row=[label];for(const key of cfg.model_order){const c=coefs[key][term],display=`${f(c.estimate)}${stars(c.p_value)}\n(${f(c.clustered_standard_error)})`;row.push(display);cells.push({model:key,term,estimate:c.estimate,se:c.clustered_standard_error,p_value:c.p_value,display,bold:c.p_value<cfg.bold_p_less_than});}values.push(row);}
+values.push(['Observations',...cfg.model_order.map(k=>results.models[k].diagnostics.observations.toLocaleString('en-US'))],['Date clusters',...cfg.model_order.map(k=>results.models[k].diagnostics.date_clusters.toLocaleString('en-US'))],['Within R-squared',...cfg.model_order.map(k=>results.models[k].diagnostics.within_r_squared.toFixed(4))]);
+const table=s2.tables.add({rows:values.length,columns:4,left:48,top:150,width:1104,height:633,columnWidths:[420,228,228,228],values});
+table.styleOptions={headerRow:false,bandedRows:false,firstColumn:false};table.borders.assign({fill:'#FFFFFF',width:0});
+table.cells.block({row:0,column:0,rowCount:values.length,columnCount:4}).assign({fill:'#FFFFFF',textStyle:{typeface:cfg.font_family,fontSize:25,color:'#111111'},margins:{left:8,right:8,top:0,bottom:0}});
+for(let r=0;r<values.length;r++){table.rows[r].height=r===0?44:r<=8?62:31;for(let c=0;c<4;c++){const significant=r>=1&&r<=8&&c>=1&&coefs[cfg.model_order[c-1]][cfg.rows[r-1][0]].p_value<cfg.bold_p_less_than;table.getCell(r,c).text.style={typeface:cfg.font_family,fontSize:r===0?27:r<=8?25:23,color:r===0?'#B00000':'#111111',bold:r===0||significant,alignment:c===0?'left':'center'};}}
+table.cells.block({row:0,column:0,rowCount:1,columnCount:4}).assign({borders:{bottom:{fill:'#B00000',width:1.4}}});
+txt(s2,'table-fe-note','All models: institution, observation-quarter and horizon fixed effects. Outcome: log bp.',56,798,1090,28,23,'#555555');
+await eq(s2,'absolute-size-inference-key',String.raw`\text{Date-clustered SE in parentheses. Bold: ** or ***.}\quad{}^*p<0.10,\ {}^{**}p<0.05,\ {}^{***}p<0.01`,601,832,1090,26,'#555555');
+const notes='Sources: '+family+'/output/results.json; model-owned output/coefficients.csv, clustered_covariance.csv and diagnostics.json in Overall Revision Size/, Upward Revision Size/ and Downward Revision Size/; family REGRESSION_SPECIFICATION.md, output/run_metadata.json and output/independent_validation.json. This presentation consumes validated saved results and performs no estimation. Some historical shared recipes/documents resolve by expected hash to exact preserved snapshots after the separately authorized signed-control change; numeric absolute-size outputs are checked directly at their CURRENT paths and remain unchanged.\nThe observation is institution i, same target T and fixing/observation date t. Forecast F is USD/CNY in RMB per USD. Y=10000*(log current forecast-log audited prior forecast). A=abs(Y), a POSITIVE revision magnitude, in log basis points. P is log prior own forecast. V is the standardized lagged20-fixing-day volatility, lagged one fixing day.\nZ+ and Z- are nonnegative magnitudes from signed daily NET FD summed FIRST and then split, in100log-bp units, without duration division. R/B are signed cumulative market/synthetic-basket changes over the same inherited reset<fixing date<=previous observation fixing day interval. Absolute values are taken AFTER signed accumulation. These controls are abs(sum daily changes), not sum(abs daily changes). Basket is combined synthetic-basket-implied USD/CNY movement, not a raw CFETS index.\nThere are THREE separate conditional-size regressions: overall D=1, upward Du=1 with A=Y, downward Dd=1 with A=-Y. Downward size is a positive magnitude. Inaction is excluded. Both FD sides and interactions remain in every model. Coefficients are estimated separately and may differ. Upward/downward samples partition the overall revision rows, but their coefficients do not add. This differs from the same-sample probability decomposition.\nAll models retain institution, current observation-quarter and horizon FE, equal-row weights, date-clustered CR1 and original t(G-1) conventions. No target FE. Volatility is not re-standardized by direction. Actual rows/clusters: '+cfg.model_order.map(k=>k+' '+results.models[k].diagnostics.observations+'/'+results.models[k].diagnostics.date_clusters).join(', ')+'. These are conditional selected-sample associations, not causal effects or revision probabilities. Retrospective FD/timing flags remain.\n';
+s1.speakerNotes.text=notes+'\nThe supplied seven-line overall formula includes D=1. The three sample labels show the conditions used in the separately estimated upward and downward models. The superscript A denotes the magnitude model family, not equality restrictions across samples. Absolute market/basket controls follow the user-selected specification, not a universal requirement for every absolute-outcome regression.';
+s2.speakerNotes.text=notes+'\nAll24coefficient/SE cells and summary counts load by semantic model/term key from canonical saved results. Values round to4decimals. Parentheses contain date-clustered STANDARD ERRORS, not SD or t-statistics. Bold both estimate and SE iff unrounded p<0.05. Stars use ***p<0.01,**p<0.05,*p<0.10. FD/market/basket coefficients are revision logbp per100logbp regressor unit; volatility is per1standardized unit and prior forecast per1log unit. Significance within one model is not a test of coefficient differences across directions.';
+for(const s of [s1,s2])s.speakerNotes.append('\nLaTeX sources:\n'+equations.filter(e=>e.slide===p.slides.items.indexOf(s)+1).map(e=>e.latex).join('\n'));
+const total=p.slides.items.length;if(total!==priorCount+2)throw Error('Exactly2new slides required');
+for(let i=0;i<total;i++){const fields=p.slides.items[i].shapes.items.filter(sh=>['page','footer-page'].includes(sh.name));if(fields.length!==1)throw Error('Page field mismatch');fields[0].text=`${i+1} / ${total}`;}
+await fs.writeFile(path.join(record,'equations.json'),JSON.stringify(equations,null,2)+'\n');await fs.writeFile(path.join(record,'display_cells.json'),JSON.stringify(cells,null,2)+'\n');
+const draft=path.join(build,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(draft);
+const final=path.join(build,'validated','with_absolute_size.pptx');await fs.mkdir(path.dirname(final),{recursive:true});
+await finalizePresentation({workspaceDir:root,candidatePath:draft,finalPath:final,pythonExecutable:path.join(runtime,'python/bin/python3'),integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','11430000,8572500','--validate-bullet-geometry','--validate-heading-fit','--require-native-table-slide','12','--require-native-table-slide','15','--require-native-table-slide',String(priorCount+2)],explicitTotalSlideCount:total,requiredNativeTableOwnerSlides:[12,15,priorCount+2],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'design',families:[cfg.font_family]},verifyArtifactToolImport:true,receiptPath:path.join(record,'validation.json')});
+const saved=await PresentationFile.importPptx(await FileBlob.load(final));for(let i=0;i<total;i++){const png=await saved.export({slide:saved.slides.items[i],format:'png',scale:1.25});await fs.writeFile(path.join(record,`slide-${i+1}.png`),new Uint8Array(await png.arrayBuffer()));}
+for(const [f,h]of Object.entries(sourceHashes))if(hash(await fs.readFile(path.join(root,f)))!==h)throw Error('Protected source changed during presentation build');
+await fs.writeFile(path.join(record,'source_check.json'),JSON.stringify({current_model_id:results.spec_id,saved_validation:validation.status,selected_execution_identities_verified:true,absolute_market_and_basket_terms_verified:true,all_eight_required_terms_present:true,model_sample_counts:audit.model_sample_counts,source_sha256:sourceHashes,upstream_models_refitted:false},null,2)+'\n');
+await fs.writeFile(path.join(record,'edit_record.json'),JSON.stringify({master_path:registry.current_path,before_sha256:before,source_matches_registered_hash:before===registry.sha256,snapshot:path.relative(root,snapshot),candidate:path.relative(root,final),after_sha256:hash(await fs.readFile(final)),prior_slide_count:priorCount,slide_count:total,added_slides:2,added_slide_titles:cfg.titles,equations:equations.length,native_table_slides:[12,15,priorCount+2],upstream_estimators_run:false,visual_review:'pending',code_sha256:hash(await fs.readFile(fileURLToPath(import.meta.url))),config_sha256:hash(await fs.readFile(cfgPath)),runtime:{node:process.version,artifact_tool:'2.8.94',mathjax:'3.2.2'}},null,2)+'\n');
+console.log(JSON.stringify({validated_file:final,slides:total,new_slides:2}));

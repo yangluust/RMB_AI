@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-08T12:05:00.027236+00:00",
+  "nine_intervals_checked": 9,
+  "actual_fixing_dates_verified": 18,
+  "received_full_interval_identities_valid": true,
+  "all_eighteen_dates_absent_from_existing_daily": true,
+  "missing_quotes_not_imputed": true,
+  "no_estimators_executed": true,
+  "scientific_assets_unchanged": 709,
+  "repair_status": "awaiting_source_quotes"
+}

@@ -1,0 +1,58 @@
+{
+ "stage": "2026-11-22",
+ "parent": "/Users/ianwang/Desktop/lumpy forecast CNY:USD Nov 2026/Baseline Regression extensive margin/output/parent_diagnostics.csv.gz",
+ "parent_rows": 252618,
+ "base_sample_rows": 232178,
+ "analysis_rows": 232178,
+ "analysis_dates": 1216,
+ "analysis_first": "2017-01-04",
+ "analysis_last": "2021-12-31",
+ "L_min": 1.0,
+ "L_max": 827.0,
+ "m_min": 0.0,
+ "m_max": 826.0,
+ "sigma": {
+  "n": 1215,
+  "start": "2017-01-04",
+  "end": "2021-12-31",
+  "mean_bp": -0.695820423731101,
+  "sd_bp": 6.223228933058918,
+  "lrv_bp2": 136.78489935001318,
+  "lrv_multiplier": 3.5318853716326366,
+  "sigma_lr_bp": 11.69550765678913
+ },
+ "sigma_lr_bp": 11.69550765678913,
+ "knot_multiplier": 1.96,
+ "knot_min_z": 0.0,
+ "knot_max_z": 7.4913618552192185,
+ "knot_formula_max_abs_error": 0.0,
+ "kink_identity_max_abs_error_plus": 0.0,
+ "kink_identity_max_abs_error_minus": 4.440892098500626e-16,
+ "Xplus_nonzero_share_analysis": 0.002071686378554385,
+ "Xminus_nonzero_share_analysis": 0.0598463248025222,
+ "spline_columns": [
+  "L_spline_1",
+  "L_spline_2",
+  "L_spline_3",
+  "L_spline_4",
+  "L_spline_5"
+ ],
+ "spline_rank": 6,
+ "spline_internal_knots": [
+  10,
+  30,
+  70,
+  150
+ ],
+ "lbin_counts_analysis": {
+  "22-42": 55771,
+  "1-10": 52424,
+  "43-63": 28654,
+  "16-21": 26485,
+  "11-15": 25067,
+  "64-105": 23782,
+  "148+": 10987,
+  "106-147": 9008
+ },
+ "base_sample_rule": "base_sample == True and lbin_ok == True"
+}

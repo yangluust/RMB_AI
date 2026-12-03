@@ -1,0 +1,8 @@
+{
+ "command": "python3.13 code/run_models.py",
+ "parent": "output/parent_21d.csv.gz",
+ "parent_sha256": "6ca1aa296a39ba37de9b2c10468c95c058c27c85df3915ccec13b2f064bb7220",
+ "code_sha256": "2d6bf382daa61c0c6d9df12aa4f86462fa2ca7fc463851b24fcdbda5c49a28a9",
+ "config_sha256": "cec718a11ee310c4ac31a24f5d98a035cc877f48846f5faf104bd1c92c0a316a",
+ "randomness": "none"
+}

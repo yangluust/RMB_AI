@@ -1,0 +1,38 @@
+{
+ "panel_rows": 307758,
+ "risk_rows": 307089,
+ "revisions": 5868,
+ "accuracy_rows": 290561,
+ "disagreement_cells": 5570,
+ "consensus_rows": 307089,
+ "state_variants": [
+  "HMM order0 filtered p>0.5 (main)",
+  "HMM order0 filtered top30%",
+  "HMM order0 smoothed p>0.5",
+  "HMM order1 filtered p>0.5",
+  "HMM order0 quarterly top30%"
+ ],
+ "order0_bic": -149.38951522752942,
+ "order1_bic": -149.0807126314114,
+ "order0_expected_durations": [
+  9.504507964630989,
+  5.080517680374904
+ ],
+ "order1_ar_coef": -0.07277947060579172,
+ "quarterly_hmm_high_quarters": [
+  "2018Q1",
+  "2018Q2",
+  "2018Q3",
+  "2018Q4",
+  "2020Q1",
+  "2020Q4",
+  "2021Q1"
+ ],
+ "quarterly_hmm_corr_full_vol": 0.9194219868982902,
+ "limitations": [
+  "HMM parameters are estimated on the full sample; filtered probabilities are real-time given parameters, but a rolling/expanding estimation is a later robustness.",
+  "Gaussian emission; fat tails and residual volatility clustering are not fully modelled.",
+  "High/low regime labels are assigned ex post by estimated variance.",
+  "State is market FX volatility, not policy regime."
+ ]
+}

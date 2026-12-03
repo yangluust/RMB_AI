@@ -1,0 +1,12 @@
+{
+  "spec_id": "fd_continuous_regime_in_sample_warmup_filled_h252",
+  "base_config": "config/strict_pipeline.json",
+  "warmup_policy": "initial_window_in_sample",
+  "short_segment_policy": "leave_missing",
+  "output_directory": "output/in_sample_filled",
+  "bp_per_log_unit": 10000.0,
+  "validation_atol": 1e-12,
+  "validation_rtol": 1e-9,
+  "regime_selection_evidence": "reference/20250513CPR_RA_Memo.pdf; supplied regime dates retained",
+  "short_segment_rule": "No fit when fewer than the configured 30 usable observations are available in the segment."
+}

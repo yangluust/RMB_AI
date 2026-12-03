@@ -1,0 +1,137 @@
+{
+ "sample_rows": 252618,
+ "sample_dates": 1216,
+ "available": {
+  "Zcum": 232178,
+  "Zdaily": 252183,
+  "L": 251903,
+  "controls": 252618
+ },
+ "base_rows": 232178,
+ "base_dates": 1216,
+ "first_base_date": "2017-01-04",
+ "last_base_date": "2021-12-31",
+ "lbin_rows": 232178,
+ "lbin_dates": 1216,
+ "zdaily_rows": 232165,
+ "zdaily_dates": 1214,
+ "common_rows": 232165,
+ "common_dates": 1214,
+ "common_revisions": 4398,
+ "common_du": 1681,
+ "common_dd": 2717,
+ "first_common_date": "2017-01-05",
+ "last_common_date": "2021-12-31",
+ "basket": {
+  "zero_filled_rows": 40400,
+  "share_zero_filled": 0.1740141709560011,
+  "missing_days_mean": 0.363095212456658,
+  "missing_days_max": 20
+ },
+ "lbin": [
+  {
+   "Lbin": "1-10",
+   "rows": 52411,
+   "revisions": 233,
+   "du": 63,
+   "dd": 170,
+   "revision_days": 98,
+   "companies": 84
+  },
+  {
+   "Lbin": "11-15",
+   "rows": 25067,
+   "revisions": 254,
+   "du": 104,
+   "dd": 150,
+   "revision_days": 94,
+   "companies": 84
+  },
+  {
+   "Lbin": "16-21",
+   "rows": 26485,
+   "revisions": 899,
+   "du": 350,
+   "dd": 549,
+   "revision_days": 266,
+   "companies": 84
+  },
+  {
+   "Lbin": "22-42",
+   "rows": 55771,
+   "revisions": 1616,
+   "du": 586,
+   "dd": 1030,
+   "revision_days": 448,
+   "companies": 84
+  },
+  {
+   "Lbin": "43-63",
+   "rows": 28654,
+   "revisions": 737,
+   "du": 294,
+   "dd": 443,
+   "revision_days": 264,
+   "companies": 84
+  },
+  {
+   "Lbin": "64-105",
+   "rows": 23782,
+   "revisions": 498,
+   "du": 207,
+   "dd": 291,
+   "revision_days": 206,
+   "companies": 81
+  },
+  {
+   "Lbin": "106-147",
+   "rows": 9008,
+   "revisions": 108,
+   "du": 48,
+   "dd": 60,
+   "revision_days": 60,
+   "companies": 70
+  },
+  {
+   "Lbin": "148+",
+   "rows": 10987,
+   "revisions": 53,
+   "du": 29,
+   "dd": 24,
+   "revision_days": 42,
+   "companies": 54
+  }
+ ],
+ "fe_levels": {
+  "company": 84,
+  "quarter": 20,
+  "horizon_bin": 12
+ },
+ "volatility_standardization": {
+  "mean": 0.0024135818769849505,
+  "sd": 0.0008420281158091086,
+  "unique_dates": 1216
+ },
+ "distributions": {
+  "Zcum": {
+   "count": 232165.0,
+   "mean": -0.33026753052690294,
+   "std": 0.9391381181052691,
+   "min": -7.7096885020110975,
+   "5%": -1.7501187879839692,
+   "50%": -0.045098203435234296,
+   "95%": 0.4388883868016169,
+   "max": 1.2548576581884117
+  },
+  "Zdaily": {
+   "count": 232165.0,
+   "mean": -0.0073729934636539325,
+   "std": 0.06353077513721583,
+   "min": -0.3899115368766077,
+   "5%": -0.11425279163462389,
+   "50%": -0.0012820815507370588,
+   "95%": 0.07413629680722514,
+   "max": 0.29263940676370587
+  }
+ }
+}

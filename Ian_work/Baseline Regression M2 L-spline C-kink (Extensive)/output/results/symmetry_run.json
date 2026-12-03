@@ -1,0 +1,41 @@
+{
+ "run_at": "2026-11-27T22:08:14",
+ "module": "/Users/ianwang/Desktop/lumpy forecast CNY:USD Nov 2026/Baseline Regression M2 L-spline C-kink (Extensive)",
+ "primary_spec": "S3_both",
+ "primary_band_k": 1.96,
+ "primary_test": "sym_within (Wplus = Wminus)",
+ "descriptive_test": "sym_extra (Xplus = Xminus); underpowered",
+ "no_joint_test": true,
+ "k_grid": [
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.96
+ ],
+ "outcomes": [
+  "Du",
+  "Dd",
+  "Dminus"
+ ],
+ "sample": {
+  "n": 232178,
+  "dates": 1216,
+  "first": "2017-01-04",
+  "last": "2021-12-31"
+ },
+ "s3_alignment_max_abs_diff": 0.0,
+ "support_file": "output/results/symmetry_support.csv",
+ "inputs": {
+  "parent_sha256": "179a1bd418ce07e37e40c96e70b6bbfe0e87dc9340d9e553c762711385d3c772",
+  "regressors_sha256": "98fee2a6999d8f539d51e409bf53cd6ece274f9ec3cc2d81880a0468eda24eb8",
+  "m2_results_sha256": "209bc9a2dc5efb65b798b6710005b18a7d969e50f90927e7d70ae1a1221446e6"
+ },
+ "notes": [
+  "S3 re-estimated here must match output/results/S3_both/results.json (max|diff|<=1e-8).",
+  "No joint test: the X component is underpowered, so a joint test would be uninformative.",
+  "sym_within is the main-text secondary test; Holm-adjusted p across the three outcomes is reported.",
+  "Small-k results change the band and the estimand; they are sensitivity checks, not alternative main specs."
+ ]
+}

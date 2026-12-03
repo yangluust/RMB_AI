@@ -1,0 +1,21 @@
+{
+ "compared_to": "Baseline Regression M2 intensive margin/Signed Revision/output/coefficients.csv",
+ "compared_model": "main",
+ "outcome": "Y",
+ "n_terms": 18,
+ "max_abs_diff": 0.0,
+ "tolerance": 1e-08,
+ "passed": true,
+ "n": 4398,
+ "controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus",
+  "vol_z"
+ ],
+ "duration": "lbin"
+}

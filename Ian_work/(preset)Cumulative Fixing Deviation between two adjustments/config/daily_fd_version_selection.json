@@ -1,0 +1,22 @@
+{
+  "spec_id": "sole_primary_daily_fd",
+  "active_primary_versions": [
+    "interpolated_short_segment_filled"
+  ],
+  "primary": {
+    "version": "interpolated_short_segment_filled",
+    "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "sha256": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980"
+  },
+  "available_dates": 1250,
+  "remaining_missing_dates": 1,
+  "appendix_registry": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/relocation_registry.json",
+  "interpretation": "Retrospective in-sample and interpolation information retained; not a real-time surprise.",
+  "interpolated": {
+    "version": "interpolated_short_segment_filled",
+    "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "sha256": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980",
+    "alias_of": "primary",
+    "not_an_additional_version": true
+  }
+}

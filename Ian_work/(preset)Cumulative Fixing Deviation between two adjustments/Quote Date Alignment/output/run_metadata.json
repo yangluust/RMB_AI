@@ -1,0 +1,106 @@
+{
+  "generated_at_utc": "2026-10-08T12:05:00.027599+00:00",
+  "actual_command": [
+    "(preset)Cumulative Fixing Deviation between two adjustments/Quote Date Alignment/code/audit_quote_alignment.py"
+  ],
+  "effective_config": {
+    "spec_id": "fd_quote_date_alignment_audit",
+    "sample_start_fixing_date": "2017-01-04",
+    "sample_end_fixing_date": "2022-02-28",
+    "expected_mismatched_intervals": 9,
+    "quote_timezone": "Asia/Tokyo",
+    "source_morning_clock": "08:30:00",
+    "source_evening_clock": "17:30:00",
+    "identity_atol": 1e-11,
+    "close_comparison_atol": 1e-08,
+    "inputs": {
+      "received_pillar": "input/received/cpr_memo/new_pillar1724.xlsx",
+      "original_fixing": "input/original/bloomberg/cpr_2016_2023.xlsx",
+      "original_close": "input/original/bloomberg/close_rate_2010_2023.xlsx",
+      "canonical_calendar": "(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz",
+      "filled_daily": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/daily_residuals.csv",
+      "transition_status": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/transition_status.csv",
+      "filled_metadata": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/diagnostics.json",
+      "memo": "reference/20250513CPR_RA_Memo.pdf",
+      "meeting_transcript": "output/meeting_review_20261008/transcript_timestamped.txt"
+    },
+    "missing_quote_policy": "leave_missing",
+    "repair_status": "awaiting_source_quotes",
+    "external_quote_input": null,
+    "user_source_availability": "User confirmed no CleanedCFETS or 830/1730 source files available on 2026-10-08.",
+    "excluded_from_scope": [
+      "initial_R1_short_training",
+      "2020-12-31_pillar_missing",
+      "downstream_regression_refits"
+    ]
+  },
+  "input_identities": {
+    "received_pillar": {
+      "path": "input/received/cpr_memo/new_pillar1724.xlsx",
+      "sha256": "9ea3261d870c705977c287620c04948dc5696d8f138931d1e8f6ff33029f2880"
+    },
+    "original_fixing": {
+      "path": "input/original/bloomberg/cpr_2016_2023.xlsx",
+      "sha256": "194f4e8e4485c7f5b63c0eab46ff236f9d53669288140fcffb346e17fe035e6d"
+    },
+    "original_close": {
+      "path": "input/original/bloomberg/close_rate_2010_2023.xlsx",
+      "sha256": "651c33d80c49271d3d272223f899a575c7aa8274d191e03ae5058956068cb429"
+    },
+    "canonical_calendar": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz",
+      "sha256": "0b6208fbd82f152969787e3eccabcea7d4ae3bf25c66546de4f52bb63ec9e08f"
+    },
+    "filled_daily": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/daily_residuals.csv",
+      "sha256": "7de0b4ad20748413d289a6df81657bd1e7a67c14f920d64cc7df98de86c3e0bb"
+    },
+    "transition_status": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/transition_status.csv",
+      "sha256": "9cebc19d61e8a6096d4da6c15c1cfb129488d8d0a2b730309c15ee844dfcbb55"
+    },
+    "filled_metadata": {
+      "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/in_sample_filled/diagnostics.json",
+      "sha256": "cf86acc42b39e6c6bf7a173ff451149a455ae58992738e439c3dbfe0696a09d9"
+    },
+    "memo": {
+      "path": "reference/20250513CPR_RA_Memo.pdf",
+      "sha256": "500d009a07b6773d062e1b41b07c81fa4c597d8f1a9df23c35cff535577dbdfd"
+    },
+    "meeting_transcript": {
+      "path": "output/meeting_review_20261008/transcript_timestamped.txt",
+      "sha256": "4c69603bab617f38daf2f1d951abe7c141282f986686d8ca7582a646da915b85"
+    }
+  },
+  "code_sha256": "bdb7b0a01fe510b137080c465e7fdeb659d90939a4a659237fb39d4ca556628f",
+  "verification_code_sha256": "a992af420781efe62f1ea90115cb93215208a1383b0e08a544942bdad0c88730",
+  "config_sha256": "6e0374e3b7efa9a29a9b232b78cf169e300315a4b3756e3944b4d140a183f47f",
+  "specification_sha256": "1b64e64895a4e6a6aa205dd764b50e2de558f5c007d5ee83cd0ebd1c3dd783c4",
+  "output_sha256": {
+    "output/interval_audit.csv": "0a38305037687657a619b1d31b2e194a8eec85e4bc25776a826699eadfe632fb",
+    "output/affected_fixing_dates.csv": "69651ddafa43f162b8927c6fcfcdaf7883163d894dc3c14ca7d1374dae285e7e",
+    "output/received_endpoint_rows.csv": "c4ea438a911b06f12f0acb1198506114cadc63d670ec5dcb6d97a1b701c3d6fb",
+    "output/missing_quote_requests.csv": "d5ebc3318aedbf0a65ea29a791fd8b57a976e3511322c25eebbd8af1a088a735",
+    "output/codebook.csv": "fbb1e624d9aacf579dc8b144cb6916fe8516dbb4042926b30fb558c9130a0e98",
+    "output/results.json": "ecbfe1dd3d4c92c249ce45e494d7f4773ce42cbe070d588876880a9b377e6bf2",
+    "output/source_search.json": "29f6f42048f3fe3099ecc0a96219710ee8500b7a83bdf41f3e6e835e818f7db5",
+    "output/validation.json": "d60d8b2bf5196cd3cd2e65ed35c3d1a91f5cd6fc330060c4fbff770f18ca1f25",
+    "README.md": "7a838572f9153ee175c6158a886dc0e36539712c8683224bd3a02621cd8a2fa5"
+  },
+  "project_handoff_identity": {
+    "path": "docs/fd_quote_alignment_handoff.md",
+    "sha256": "4ebd1158952d2b93eb0c62a974137945936beaeb55538d2f9a176ed3a5318fbd"
+  },
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "executable": "/Users/ianwang/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5"
+  },
+  "environment_lock": null,
+  "git_checkout": false,
+  "estimation": "none",
+  "data_recovery": "none; required quotes unavailable"
+}
