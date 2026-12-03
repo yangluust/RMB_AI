@@ -3,7 +3,7 @@
 *Complete version · one path from M2 to the kink*  
 *lumpy forecast CNY:USD · 2026-11-27*
 
-**Note:** This document follows the project's actual practice and walks through the logic from M2 to the kink: first the noise band under the null, then how the data force us to adjust it, and finally how the kink and the L spline are implemented. Plain language; all numbers come from saved project outputs.
+**Note:** This document follows the project's actual practice and walks through the logic from M2 to the kink: first the noise band under the null, then how the data force us to adjust it, and finally how the kink and the L spline are implemented. Plain language; all numbers come from saved project outputs. The final appendix repeats §§7–9 on consensus-weight-adjusted revision directions ($c=0.4221$).
 
 ---
 
@@ -325,3 +325,81 @@ At $k=1$, $X^+$ has 4,545 rows/165 days, but the top 5 dates account for 24.6% o
 ### Appendix: S4 exploratory check
 
 S4 splits the kink slopes by duration group (1–15 / 16–42 / 43–105 / 106+) to check L-invariance: Du joint p=0.318, Dminus 0.164, Dd 0.441; no rejection of equal slopes. Only the 43–105 group has an individually significant $X^-$ (0.00974, t 2.04). This is an exploratory specification (four coarse groups plus group dummies, not the pre-registered kink×8 Lbin), and the main text does not rely on it.
+
+---
+
+## Appendix. Extensive C-kink with the consensus-weight adjustment
+
+*Corresponds to §§7–9 above · $c=0.4221$ · full-sample LPM · 1,216 fixing dates*
+
+This appendix repeats the same S0–S3 menu, the within-band symmetry tests, and the bandwidth sensitivity, in the order of §§7–9. The revision direction and the lagged-level control use the consensus-weight-adjusted forecast, $b=(f-cF)/(1-c)$, with $c=0.4221$. Du is a cleaned upward revision, Dd is a cleaned downward revision, and Dminus $=Du-Dd$. A raw upward revision that becomes a cleaned downward revision is coded as downward, and the reverse is coded as upward. Rows that flip stay in the full sample.
+
+The band, the spline knots (10/30/70/150), the fixed effects, and date clustering are unchanged. The band remains the symmetric LRV band from the main text; it is not re-estimated from the cleaned forecasts. The analysis sample has 231,446 rows. Of the 232,178 rows in the main text, 732 have no cleaned prior and are out of this appendix. There are 1,746 cleaned upward revisions and 2,640 cleaned downward revisions. Direction changes on 260 revisions: 95 from up to down, and 165 from down to up. S0 matches the saved cleaned linear extensive M2, with a maximum absolute coefficient difference of $2.4\times10^{-15}$. These coefficients are probabilities and are not rescaled by $1/(1-c)$.
+
+### 7. Results
+
+#### 7.1 S3 main regression
+
+| Spec | outcome | $W^-$ (within) | $X^-$ (extra beyond) | Two-sided p |
+|---|---|---:|---:|---:|
+| S3 | Du | 0.000215 (0.19) | 0.001963 (1.15) | 0.252 |
+| S3 | Dd | −0.000759 (−0.54) | 0.001661 (1.09) | 0.276 |
+| S3 | Dminus | 0.000974 (0.57) | 0.000302 (0.14) | 0.889 |
+
+Kink test: S3 Du p=0.494; S3 Dminus p=0.847.
+
+The within-band slope is close to zero (about +0.021pp per 100bp, t=0.19). The extra beyond-band slope is positive, about +0.20pp per 100bp (t=1.15, two-sided p=0.252). The kink test p=0.494, so a straight line still stands. The cleaned linear benchmark itself is S0's $Z^-=0.000884$ (t=1.62). The beyond-band term does not return to the marginal two-sided p≈0.05 in the main text.
+
+#### 7.2 S0–S2 comparison
+
+S0 reproduces the cleaned linear extensive M2, not the raw M2 in the main text. After S1 replaces the duration bins with the spline, Du on $Z^-$ is 0.000915 (t=1.44) and Dminus on $Z^-$ is 0.000744 (t=0.88). The negative-side linear term does not remain significant. S2 keeps the duration bins and adds only the kink: Du's beyond-band coefficient is 0.001821, against 0.001963 in S3. The two are close, so the kink split is not an artifact of replacing the bins with the spline.
+
+#### 7.3 Positive side and Dd
+
+$X^+>0$ has 470 rows and 21 dates. The top five dates account for 57.9% of the $X^+$ mass. The positive side is descriptive only, with no directional conclusion. Dd is insignificant on both negative-side pieces: within-band t=−0.54, beyond-band t=1.09. Dd's positive-side $X^+$ is −0.121 (t=−4.15, p=$3.61\times10^{-5}$). That coefficient is statistically sharp, and it is still carried by those few dates. This appendix does not treat it as a positive-side threshold.
+
+#### 7.4 Within-band symmetry (secondary)
+
+Both sides of $W$ are in the same S3 equation. The null is equal within-band slopes, $\beta_1^+=\beta_1^-$. The Wald test uses the S3 clustered covariance. All three outcomes are reported, with Holm-adjusted p-values.
+
+| outcome | $\Delta W=\beta_1^+-\beta_1^-$ | SE | p | Holm p |
+|---|---:|---:|---:|---:|
+| Du | −0.00074 | 0.00220 | 0.738 | 0.742 |
+| Dd | +0.00341 | 0.00313 | 0.276 | 0.742 |
+| Dminus | −0.00415 | 0.00359 | 0.247 | 0.742 |
+
+None of the three outcomes rejects equal slopes. The smallest p is 0.247, and every Holm-adjusted p is 0.742. This is only “no clear asymmetry.” Beyond-band $X$ symmetry is descriptive: Dd has a nominal p of $2.43\times10^{-5}$, Du has p=0.638, and Dminus has p=0.024. $X^+$ has only 470 rows / 21 dates, so there is no formal conclusion.
+
+### 8. Robustness: 1.96 is not special
+
+#### 8.1 Bandwidth sensitivity
+
+Replace $k$ in $c(k)=k\cdot(\sigma_{LR}/100)\cdot\sqrt{m}$, rebuild $W/X$, and re-estimate S3. The table is the negative side for the cleaned upward revision. The institution's true band is unknown, so $c$ remains a sensitivity parameter.
+
+| $k$ | Outside rows (of 231,446) | $\beta_2^-$ | p | Kink test p |
+|---:|---:|---:|---:|---:|
+| 1.00 | 42,399 (18.32%) | 0.001275 | 0.1661 | 0.558 |
+| 1.50 | 22,427 (9.69%) | 0.001275 | 0.3115 | 0.715 |
+| **1.96** | **13,773 (5.95%)** | **0.001963** | **0.2520** | **0.494** |
+| 2.58 | 8,987 (3.88%) | 0.003221 | 0.2480 | 0.376 |
+| 3.00 | 6,273 (2.71%) | 0.004856 | 0.2522 | 0.332 |
+
+The last column is the kink test. The null is $\beta_1^-=\beta_2^-$. All five $\beta_2^-$ estimates are positive, and they rise from 0.0013 to 0.0049. The five p-values lie between 0.1661 and 0.3115; none is below 0.05. The p-value at $k=1.96$ is 0.2520. It is not a special point in this grid, and it is not a rejection. All five kink-test p-values are above 0.33.
+
+#### 8.2 Multiple testing
+
+The menu matches the main text: 48 kink tests, 36 key coefficients, and 15 bandwidth p-values. Bonferroni is still read at $0.05/200\approx0.00025$. The negative-side extra-slope p-values are all above 0.17, as are the five bandwidth p-values. Those results do not clear this bar.
+
+After Holm adjustment of the 48 kink tests, the six p-values below 0.05 are all positive-side extra-slope tests for Dd. The smallest is S2 `pos_extra_zero` (p=$8.31\times10^{-6}$, Holm $3.99\times10^{-4}$). They are the coefficient in §7.3, identified from 470 rows and 21 dates. Multiple testing does not remove that coefficient, and it does not turn it into a positive-side threshold.
+
+### 9. Main conclusions and boundaries
+
+| Main conclusion | Boundary |
+|---|---|
+| After cleaning, negative cumulative deviation and the upward-revision probability still have the same sign. S0's $Z^-$ is 0.000884 (t=1.62); S3's extra beyond-band term is 0.001963 (t=1.15) | Treating 1.96 as the unique hard threshold, or reading the weaker association as a rejection of raw M2 |
+| Within-band slope close to 0. Extra beyond-band slope positive, two-sided p=0.252. Kink test p=0.494 | Reading “fail to reject a zero within-band slope” as “no response inside the band,” or reading p=0.25 as marginal significance |
+| Within-band slopes do not reject equality. Smallest p=0.247; Holm-adjusted p=0.742 | Reading “fail to reject” as “symmetry holds” |
+| $\beta_2^-$ is positive at all five bandwidths, with p-values from 0.166 to 0.311; 1.96 is not special | Reading Dd's sharp positive-side $X^+$ as a positive-side threshold. That side has 470 rows and 21 dates, and the top five dates hold 57.9% of the mass |
+| This appendix rechecks the main-text diagnostic on cleaned revision directions | Reading this appendix as structural identification or a causal conclusion |
+
+**Final positioning:** Raw M2 remains the main extensive-margin result. After cleaning, the negative-side kink test does not reject a straight line, and the beyond-band slope does not return to the marginal significance in the main text. The positive-side downward extra coefficient is still carried by a few dates, and this appendix draws no directional conclusion from it.

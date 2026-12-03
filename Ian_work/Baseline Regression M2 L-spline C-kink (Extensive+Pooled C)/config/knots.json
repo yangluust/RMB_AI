@@ -1,0 +1,26 @@
+{
+  "daily_fd_sample": [
+    "2017-01-04",
+    "2021-12-31"
+  ],
+  "daily_fd": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+  "lrv_bartlett_bandwidth": 21,
+  "sigma_daily_bp": 6.223228933058918,
+  "lrv_multiplier": 3.5318853716326366,
+  "sigma_lr_bp": 11.69550765678913,
+  "primary_knot_multiplier": 1.96,
+  "knot_sensitivity_multipliers": [
+    1.5,
+    2.0,
+    2.58
+  ],
+  "spline_internal_knots": [
+    10,
+    30,
+    70,
+    150
+  ],
+  "spline_type": "natural cubic (patsy cr); internal knots fixed, not data-driven",
+  "units": "Z in 100 bp; knot c_band = 1.96 * sigma_lr_bp/100 * sqrt(L-1)",
+  "band_role": "fixing-deviation noise band; independent of the consensus weight 0.4221"
+}

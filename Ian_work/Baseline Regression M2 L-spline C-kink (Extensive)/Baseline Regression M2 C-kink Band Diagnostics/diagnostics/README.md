@@ -13,7 +13,7 @@ This folder makes the descriptive/coverage numbers in the C-kink logic-flow note
 ## Reproduce
 
 ```bash
-cd "Baseline Regression M2 C-kink Band Diagnostics/diagnostics"
+cd "Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics"
 /usr/local/bin/python3.13 code/01_diagnostics.py
 ```
 

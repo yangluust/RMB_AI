@@ -88,17 +88,17 @@ Baseline Regression 21d rolling/output/coverage.json,1268,0d118f8243d7daafd90b17
 Baseline Regression 21d rolling/output/results.json,41868,a9f17c21c2849aeff67701254f1c0279ee6b0f0fd7d3f9f52e0121541810b571
 Baseline Regression 21d rolling/output/run_metadata.json,365,cdd9154296deaf9766492f978fd75726f97b4eb13b2717f19aa6a2547f72fe0b
 Baseline Regression 21d rolling/output/window_sensitivity.csv,1559,a98f69fc326f03f0d1e2279e6b2a0fcaa4e4fcc688157b8d315b892ff343aff3
-Baseline Regression M2 C-kink Band Diagnostics/C-kink_band_diagnostics_CN.pdf,911094,a64cfcd64e67011742e03bd5465f1c1c2cda20b1c107ca6bc61f0dbe6c6190ff
-Baseline Regression M2 C-kink Band Diagnostics/C-kink_band_diagnostics_EN.md,19477,c5b321715607ad71186ed6b748e421ca7ec834584a36ce8e7aa69fa22885bfba
-Baseline Regression M2 C-kink Band Diagnostics/README.md,1534,15d249d20438ac50d7c49be04fe07297ef4c977a1c1e000ed1e0b5e3f055674d
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/README.md,1698,57ce99d86b9a45995c442e39c89990aa9b3407f672ef45f55977f1553dd590c8
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/code/01_diagnostics.py,12649,bd6781eb6032bdc5ee34367534fb808fa5fd601c44df0b6629470b085b29fb5e
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/band_calibration.csv,918,70e2c7785fb06af27e3816caf8545c015f9fae7a581ffbc4b5b740de88baa419
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/by_lbin.csv,3724,839a93d9a3b943d0fd588f66b34f4ee587f0c7d29919f040b7ab0e8fb9e13812
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/diagnostics.json,16081,589254b6859c36550c7ef2dc894ce598e654610fff058e64b8a6341560987004
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/z_by_lbin.csv,896,f462f4a56514c1736ecb9d3d44b2036ddd60e5517b947cbebffc4f8c7e27e960
-Baseline Regression M2 C-kink Band Diagnostics/diagnostics/symmetry_support.csv,1941,f9455a436f04e9330df89ddc79c373c191dd30476fb4c076490476d00027e2bf
 Baseline Regression M2 L-spline C-kink (Extensive)/AGENTS.md,759,214d7699d3010e3aa33eb1678db9442d9c190156779acc59b8493e56e21bcb5b
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/C-kink_band_diagnostics_CN.pdf,993106,a642c9fa6eb5a62230c422d4e375541e2011da47453de4a747177fa7dd49aca8
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/C-kink_band_diagnostics_EN.md,26878,dd94c175ad557f1795f52aa36a7858aed42f89ba60ca6149da9d8e8e033edfc5
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/README.md,1534,15d249d20438ac50d7c49be04fe07297ef4c977a1c1e000ed1e0b5e3f055674d
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/README.md,1749,3e306d4f36e1a7cc2230c8a618e8a9b648935e26ba52d28d484b5987838ec214
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/code/01_diagnostics.py,12649,bd6781eb6032bdc5ee34367534fb808fa5fd601c44df0b6629470b085b29fb5e
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/band_calibration.csv,918,70e2c7785fb06af27e3816caf8545c015f9fae7a581ffbc4b5b740de88baa419
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/by_lbin.csv,3724,839a93d9a3b943d0fd588f66b34f4ee587f0c7d29919f040b7ab0e8fb9e13812
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/diagnostics.json,16081,589254b6859c36550c7ef2dc894ce598e654610fff058e64b8a6341560987004
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/output/z_by_lbin.csv,896,f462f4a56514c1736ecb9d3d44b2036ddd60e5517b947cbebffc4f8c7e27e960
+Baseline Regression M2 L-spline C-kink (Extensive)/Baseline Regression M2 C-kink Band Diagnostics/diagnostics/symmetry_support.csv,1941,f9455a436f04e9330df89ddc79c373c191dd30476fb4c076490476d00027e2bf
 Baseline Regression M2 L-spline C-kink (Extensive)/README.md,2566,911a203079f9fede78d3e3e5dbb5ee881c722912036a93978dabc3a83de30fe2
 Baseline Regression M2 L-spline C-kink (Extensive)/REGRESSION_SPECIFICATION.md,7859,6e2ab9c2c55738bac355c4417a7582ec77e34208829f4eee607ec542a4e3687d
 Baseline Regression M2 L-spline C-kink (Extensive)/RESULTS.md,8378,6928a764051d47ba8f9fed27106d64c67d3bc4c9ae9216a346c40136374c433b
@@ -151,6 +151,56 @@ Baseline Regression M2 L-spline C-kink (Extensive)/robustness check/output/band_
 Baseline Regression M2 L-spline C-kink (Extensive)/robustness check/output/binned_profile.csv,3296,2dd923078ea56adca7abe6a7fcf77c7f51319b537502dfa8235d5e0827ca2e3b
 Baseline Regression M2 L-spline C-kink (Extensive)/robustness check/output/figures/fig_band_sensitivity.png,132965,be968551c7fbfd17105b54f0e832bb6989d41415eb719f9c34d4ae4684ae4806
 Baseline Regression M2 L-spline C-kink (Extensive)/robustness check/output/figures/fig_binned_profile.png,135227,a339447fc55ad076e24f0a58f671db221fb8b6902b481464addbf3ca6fc04224
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/AGENTS.md,812,a43e0133ce68f8e59ae51137207e17f354386a70a8e703e256492d2f95248e7b
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/README.md,1001,d229acc9da3af4c4de89a8f56c646e5c639d0f5b15596c51af72eb06b32c6a79
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/REGRESSION_SPECIFICATION.md,5018,f38f0d6e56444c6670b3b08f6436150ce96e7673634a8e2a3c1fab8979013f0e
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/RESULTS.md,6696,40b85972a24bf01bf295991fe101862e3e85247677e9e006388d5c3c2612dfb9
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/SYMMETRY_RESULTS.md,2127,548d96efdf9c900b010c59ec1e59030c0b8f23f187d2508fb581c414e4029f9f
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/build_cn_appendix.py,16244,44ce2493b73ff89a3ef40779762ff3d1394acd87f7648cbd0652d872e6951d6d
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/build_regressors.py,9285,f8a16957215a77180155147b3c5dfac5822ae4d779491e8641770181e4a45c55
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/make_figures.py,3295,ef13fed21006663e2568312d5a05002f4bda6ac7c46962f2cb7e6a6f30e076bb
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/make_s4_figure.py,1514,f4900f4249481f4befef0ffbbb4c7e1b82ca386802081533dfd698cdce73ba7f
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/run_all.py,1104,489f22310fa6cb04529a37dc307457288454523314f701adce66b5943415ce50
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/run_models.py,12252,4ad271411c4b1c77151a7afccb25a27ad3e72bfcdd2f828062d417be45c10e9b
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/run_s4_l_invariance.py,4335,b3185a28b87d1bbadb3b07c0fb42026e67167b5a5b31f677e8a9cbbc6cd58d9c
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/run_symmetry_tests.py,9231,95bc2b6a15f79fc2ecab334cb4f107bb877cc585376833ce247c6a980f2ea3a7
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/code/write_results.py,5026,67f72edc30beedc28ebee76596cc7629a2489eae75e39dd8f4ad3b5e2fa5188e
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/config/knots.json,737,136902c8becb691b4b8a78f1fedd578f57874c1db0d07322927a7708aea5e6fc
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/config/specs.json,2333,1d4c6908fee6ed30ade64740a749fd863f2030388b94f9f68bc21d477dab3a3a
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/config/symmetry_tests.json,451,3456f9db3617bd592ea4b430e81658981351431b330d4200ffa6057617df0e77
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/appendix/cleaned_extensive_appendix.html,9083,a9fd0b273b295eb58de61dd0e0149e34556ee3f044907d5dc96753e9313b096b
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/appendix/cleaned_extensive_appendix.pdf,422238,1bc0ee141c8c59637fe6bb31d68e3e82c2ac0f3667f2d09e774514aa2b28675e
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/figures/fig_kink_coefficients.png,113789,198e4b42b5398828f08efecc8b18d8b894e98ed306bbd5c977a6ac1808192cc2
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/figures/fig_kink_curve_negative.png,92990,8a5b3a58daaca3f0caf616c320366f46f100426ad9d57039af610c996fb7d8fa
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/figures/fig_s4_group_slopes.png,124047,a724cd47696a32947c17b6497191b54be43ac65f360f0924c890dd12138e17cc
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/regressors/kink_by_lbin.csv,724,ac927843e381f83009583fc350f18258c7bfeacea542ffd176853feda90bace7
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/regressors/regressor_audit.json,1492,e17dbbfaa4c097686d2c20b9215f99841ce60541f908feb5753b1d5b28550c29
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/regressors/spline_basis_audit.csv,1641,232f2fa5e407e2296e5cdacd10fe43c4543ea1dceca51bf13775d5a614995800
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S0_cleaned_replication/results.json,10514,a4c526176319e1985b40f712f303e41671388aa0d3bd960b74139cdb695d8f3f
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S1_lspline_only/results.json,9315,9f74fc0b2de94123c61f30d17ca71a943cdab94868e7d8b8bc51afce35255d7c
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S2_kinkC_only/results.json,11340,a529ea846dc3fa0d4b31a2ffdd355f0f27be6193b95cd0b6e72071470ca56132
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S3_both/results.json,10146,7bc8727bab27a0a7ab2006a23ad7e1a9e7828e5f0b0e83b38d9a63f45b0447a1
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S4_l_invariance/group_estimates.csv,2484,377e2e97bf17d344e3ade7816d80b8bc2f3d7dd9a8fc4d22979160c51b895dd4
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S4_l_invariance/group_support.csv,253,1eaafe2a8c2daf853e5963c98be163cb8c5cf0f95a073728fc6869ec196780d4
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S4_l_invariance/results.json,14480,7a55bf7e485c698ff7f9a61d789c5288a36e53163163226f9a86fae4812bda23
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/S4_l_invariance/tests.csv,2414,603a9d1e73c5a3def0ab25486f01fbc78473e54a2bc37501f1eab35f3c5570ef
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/coefficients_all.csv,32601,4be4f4ad01993cc5801cf754c1fdbf297143523d864c7fb4dd7344d812c20710
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/key_coefficients.csv,4128,4a30da19ca637d53e3152cb3dc48d0ad8f47dbade03ec519aed714a9432ad0d1
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/kink_tests.csv,5668,d1f3c12656ae2d1248c321b3022feb56f28cbe1c8a3676d08de98248b1e5608a
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/run_metadata.json,2659,c8700c84637b63c42b9a6c2b516d31fc49e3138300a15fdce43bd3a737242bb5
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/s0_validation.json,785,aafaedeb351a4cdacab6456b6d3823e7b1d516caf661de2a2f9734481e19b5d9
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/symmetry_k_sensitivity.csv,8179,a83d61d1ff59b2c59f883866d6064f6664ded56101648c52e60bbfa34f7cc127
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/symmetry_run.json,705,c97c7245aa4f961f7121aa34f2d8e5a5e663c6633241bd88b79d566c6abb30ec
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/symmetry_support.csv,1938,565ff0cafbb2c200532abe16ff5df634aa5d3afc1aa592416a24dd063d93ff57
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/output/results/symmetry_tests.csv,1480,3d383606bc93a211958883a03828483f29c7545c64672001bb8d78cd35199433
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/code/make_figures.py,2834,4617d1388c65da104b0a7275171155ca5f9bf35f51e59bb90639e2b8db7c7caf
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/code/run_band_sensitivity.py,2790,641963c16634c7a7c26def645e407093acd673fe9851ce3d2375c9307b16fc09
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/code/run_binned_profile.py,2392,ab2b11b131c0e43b26b1acb63e1e6d2dff72e48fc54e97df8d12d95c31488916
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/config/robustness.json,537,c7d82ec04859f1eea6573291479df4b50b16f4eeae58b098e8ac303e2c7aec1d
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/output/band_sensitivity.csv,5723,3f9a2c7e8546ab0e38479c32418ee904bbd21c6b17f83df557bf2cf481787e88
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/output/binned_profile.csv,3449,6527ac286c6e1ae0fdec4ab59b11926f5f10948f7b8c8509d444d26bdbab5ca1
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/output/figures/fig_band_sensitivity.png,137215,62a624279b59c3ffbc279979bb8ae072c2056e2df8d9654b722600243b795ead
+Baseline Regression M2 L-spline C-kink (Extensive+Pooled C)/robustness check/output/figures/fig_binned_profile.png,153850,24dc36c0050dbb33b12181981166f20a22cd836b3be7a2425f798c56bcad7995
 Baseline Regression M2 intensive margin/AGENTS.md,971,8343c7cc04da65ecf22b7f9508b23cb39c8114392fecbe55f776f727db9e97cc
 Baseline Regression M2 intensive margin/Absolute Revision Size/README.md,125,3a13eb5024fe0864dbc12ef9158e619eacc2981a0297e059cca2ae923109d0fb
 Baseline Regression M2 intensive margin/Absolute Revision Size/REGRESSION_SPECIFICATION.md,1967,657f4939abf9e522ac2650d632ced1e7a5a0d66eb7d0e2584ae3b1869c4bef41
@@ -277,7 +327,7 @@ Baseline Regression extensive margin/output/no_controls_archive/M4_results.json,
 Baseline Regression extensive margin/output/no_controls_archive/manifest.json,2449,dfe8ae52773e55d16b82428bc5cf63c156b76fb78bf0ba1a60ed6d106ad02ab0
 Baseline Regression extensive margin/output/no_controls_archive/r2_comparison_before_rerun.csv,779,5c0400e8044cb426aff2e4048e57c9f3e6956b183bc7838fd9c4bb8967fceb9d
 Baseline Regression extensive margin/output/r2_comparison.csv,779,5c0400e8044cb426aff2e4048e57c9f3e6956b183bc7838fd9c4bb8967fceb9d
-EXPLAINER_2026-11-26_C-kink_and_intensive-state.md,56086,958e2ab01fa95ea7a9485abc588494e12599ef38406e2f578dad53850640c114
+EXPLAINER_2026-11-26_C-kink_and_intensive-state.md,56866,70488ff9462ae5ae809b1bc3181ba9f8483cba22392573b1c405aeae1d78aa1c
 "Fixed Effects - institution, quarter and horizon/README.md",943,aebb5aa4b16f2963a3ecdca87479135ebb3d74caec7d8400b1b72a4c86c5e4d9
 "Fixed Effects - institution, quarter and horizon/SOURCE_MANIFEST.csv",1278,820b01078f61e2670bc7ad5b72ce4f3dfaa19e8f008d78b18f103e2f4e224953
 "Fixed Effects - institution, quarter and horizon/code/build_behavior_fe_panel.py",11851,bbea0bc133019f2f7b6f3caea13af6ae36a816cf27124fe6580923c8043e0e41
@@ -286,7 +336,7 @@ EXPLAINER_2026-11-26_C-kink_and_intensive-state.md,56086,958e2ab01fa95ea7a9485ab
 "Fixed Effects - institution, quarter and horizon/output/behavior_fe_diagnostics_h252.json",3928,e8dc39999941494cd1f0ef4bef111d54c0ab2dc50dbc4c560d4cab76475aaa2d
 "Fixed Effects - institution, quarter and horizon/output/behavior_fe_level_support_h252.csv",111640,a90112eaa1165c85cd2bbeb9a88f8dbd812276e50f69c90353121ae4c57aee45
 LICENSE,1603,d27dfa79dc5f1d58d50053cd607cd634fa301e4f1f16711649b77f2eb377bcbb
-README.md,3805,293eb9d1f28c064c478fc39687553e82f871204cc9bb9953ff20bff753375e9e
+README.md,3990,41e0830273f4faf6615b2fb0ff8159a2340cb88bc66d7a409ee40a3ee8f81c2a
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py,18399,9d7d7679c108363e240a4bd28b7466d8d0faf660fb3248e105109d7656bc6831
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/code/corrected_revision_definition.py,1895,d6d79042845bfcddf82c9801646cf0516394ca8246d33e2167cf33fa9c3997a4
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/config/step1.json,573,70405b08b0174bd54fe79eaa037d62d71159cc6a4db06c556d26b39ee559c716
@@ -364,6 +414,12 @@ docs/SNAPSHOT_2026-11-28.md,4103,a32fec70f4557bf5adc099a1172cfdf6a7af864ca0f54f8
 docs/agent_instructions.md,3687,753215748fa8c405b9b1ceee021456ec39202e0df47024d762b641cde67a7ac9
 docs/baseline_specification.md,6172,332c3f436e0ac5f9c4feb97efef474525436f11a2514ea3b7d55285a61ae45a9
 docs/data_lineage.md,4589,064d519cfd3e2171f5f34473c6badc4f5be53bfa5449a6034c60eb1a61e87361
+docs/handoff_2026-12-02_absolute_direction.md,916,05bd17d495c80a11bf7bb9a30176328d29df214942ea8535b907eef06bab9c70
+docs/handoff_2026-12-02_drop_intensive_i3.md,915,aa8a8c13361156f350905ab1f1a0f1fa64b5ff0fd90879349dbdaee003adc6cb
+docs/handoff_2026-12-02_intensive_state_drop_vol_z.md,2878,b2eadc086227432cb020924c36df88ff42701e624f36f0cbe65d84968f2a8784
+docs/handoff_2026-12-02_intensive_state_min_qtd.md,1677,5833fd1bafa82e8da996ea8ed5f0f6c95f991d445ee698479eff4e731d60b6b1
+docs/handoff_2026-12-02_intensive_state_spline_l.md,3005,e27a010c5bdf2d5e048dc219b3a8882af42383de43ece729f545ff6aec5ad60e
+docs/handoff_2026-12-03_intensive_state_note_alignment.md,3301,610f0de26aaeb71d2f9483a652c67e52e9f40d612f9b4a390fd5d4ac4ec177cd
 docs/legacy/AGENTS_old.md,74125,f435b237f055679ad2dfeaac6a139d1eaa0a7d1a77af70a8a7e6bf91e27b384f
 docs/legacy/KNOWN_ISSUES_old.md,5337,e15e7b749e3242d5fbe896f156f763b933ae7b58dce431e272ea07f87e9b2660
 docs/legacy/README_old.md,9845,d031ef276b1b57773fd6cffcd2cae1ffa33e75e233ec58c2ed7cb3f190323e62
@@ -717,90 +773,90 @@ state comparision table HMM （market return volatility）/output/hmm_fit_diagno
 state comparision table HMM （market return volatility）/output/hmm_quarterly_state.csv,765,0137a2c6b65ac2feca3abe028848aca914e986ac433593fae3f5da63e843a5ee
 state comparision table HMM （market return volatility）/output/hmm_state_daily.csv,94147,ca276ab440cbdf2cc30626e54b0d2f25395b1ef4458b51020f7ab951a5ac28b6
 state comparision table HMM （market return volatility）/output/metadata.json,1108,1fb0ebcad5e6aee79ff80f65d2a8009e5664ae38c47a4288f6ed9323670c0b1f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/AGENTS.md,3086,41b5462904a773a95bdfb09ede3f3b6c92c38d671d63b37f8bde0d85f3fb8419
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/README.md,2529,a033e100b7b10ad68046597217cc4aa350d1034e63fc7c763aad75c71f46250f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/SOURCE_MANIFEST.csv,24457,072992fc7f6a1e5ccf56a1d6404519f8a99048f19d1b90ae2b83cac0fb31e75b
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/config/state_replication.json,2456,c15a4a076723abae309aff49a41239550492ae36240dbbd80600b64aff50fe2f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/docs/specification.md,9511,f421788e2d48b6a9a2fa2fa812c609c6bf3c39e6574872ac1972cf86efd3378f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/AGENTS.md,3166,e93de806b6d4c2d98bd4cf79a7abe11ee845af1da181c423cf1f6fe60c9ab09c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/README.md,2185,4e4261277840c7ab16e126bfe6d3601fcfd8a654725dc0b9dc3b549f53e5ccb3
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/SOURCE_MANIFEST.csv,22334,94fd3498bd5b5f734971be7e51a6a96e6a07b08288f0e1483c7791bc3486a430
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/config/state_replication.json,2406,ba7c9a83e3f1a0059e5252aec8774d4a132ff65df2404b7b3c74212dafe45722
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/docs/specification.md,9463,efe20973d9983bd0b060e21d062cd7266b6aff978956eb330f26f59e5be282d5
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/README.md,862,1d14767c03dd0d9179e9891fa84133d1d165adf8c4acc8fa6c62acefaf3d374c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/SOURCE_MANIFEST.csv,17786,aeb12f74e40e12440f1748b857a3e329ea89f8710a78f6e8f98fcb0a4006914f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py,30545,d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/config/consensus_alignment.json,1520,40e95b7c3db3d33444abeaf16c6d962d5b8ab665834b8ed02fe94552d2539620
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/docs/build_consensus_alignment.md,1534,cf50597df76cf60d45ebc94c1e6be27d476e23ca9c61b14ef571a3629461dd51
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_metadata.json,3329,0ea605c90fa6bedb9c0d7198ff0147fca4a16c8027f684062683a0bbf761a1e4
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/README.md,1490,a601531eab3dc68718998c2b2128497fc3446b6ddbc9f80c7ea0424352761ab0
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/SOURCE_MANIFEST.csv,3048,e86956b1d43430bb4bf74ae350c5da1687ae232646289d39b228bcd5ffecbe1b
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/code/build_forecast_accuracy.py,16529,9400a6c0718086fa7ad239e4d7a2aebb385af1b23bcfce51c5f2b282a94a25bd
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/config/forecast_accuracy.json,2075,3d0c5ca17644334cdf7eb66e47a53285dd7ba040fd0e958d44184cc8712bb375
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/README.md,2166,3c4ca120c7a4edc1f724772ef6fc2d707836695b3559556eac3108f31f270946
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/SOURCE_MANIFEST.csv,10656,e03f21ba066f57b223c49be792ff6ed7cf8682dca0c1169b10c439bf1b7674f2
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/README.md,392,827655ee730b02982f5d95c9a5fed8ca1c85f4b24f6edd852b4566cb65e0cdaf
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.json,1792,5a432192669796d42bacfe08c562791c0326378307cbe036e47f9ffcc7a87b72
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.py,3378,e4969ac14e5c1c649ffbf55b3baf8a7e02682430873c336d0db76f88927f042c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_cells.csv,829004,e97edcf192dd118ac898b8af47d3319386dd2e2b5fe3594cc4caa00f783d3404
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_current_quarters.csv,3738,190255d865c0ce44f8117f4ca3121ec7bc84da8e56813158fb5f02fe74c88897
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_lag_quarters.csv,3737,a0627d205724f7ff8306ac8387755f343a7e3d15da73b3a702fbc95c5b687977
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_all_quarters.csv,3738,b7d04fb5bb7abb876a1f51325c04717cff80f9f82fbc287060a446e2804951dd
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_target_covered_quarters.csv,3737,a0627d205724f7ff8306ac8387755f343a7e3d15da73b3a702fbc95c5b687977
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/initial_render_attempt/diagnostic_report.html,35824,52b2114c90bccbe07801cb3b254b934b30f696e4796c4bcd9eead08776f1a15a
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/build_report.py,21996,92f920b60d0c0fec493e9aa7fc3b89d86c67acf21269036663824396dbef0652
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/inspect_report.mjs,2494,a6871911cf35f101fb98a3fe37d39c9b6b39a0f5cc360831ba0d047672f2b086
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/run_diagnostics.py,27270,9c66f0a4404493be77aa9c25208ab201bc8078efb886871ea38d03816180cc89
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/verify_diagnostics.py,4387,22c36444980f2b99aec9ab94ea961767a3a978ec129af2a9cb13096a7b7f8ac0
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/config/diagnostics.json,2835,84c2a83e817d61b28ee820b7d45ea8f301a49d09c8f51f772d5b9acbe31727e1
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/docs/specification.md,6559,6c3881d8807feeedaba21d03678667f6fc5ea68afa1011c5fef77843314ec6fd
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/README.md,1420,e878b425d2e6ea7fa677c5ae25bd4c6576d789438037074ddc62352cc67df2f4
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/SOURCE_MANIFEST.csv,7131,2054fbcf0150765fa307ad1e14c74845271d304b76f63b564b4bdf97e602af58
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/build_forecast_disagreement.py,22092,c267ae69056032fddf678adf08cfbc2dfbcb2a35e60424cddfddfe6f3f47db8d
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/fe_standardization.py,3600,2c3fa62a6aac0040176939ea5c77e834e4e7d8d06cb85682cec9e1d8afcbbbc1
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/inspect_fe_documents.mjs,1801,c2bb90011ad0b32b420859d59e23757bf697f8b4338ebfb8ed342b7f60f095ac
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/protection_audit.py,2809,1e21119e0264bf8d1a39bb6f96215fc8c981ca9ccb8e6def4eed916a0d9f5cb3
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/refresh_fe_inventory.py,1119,adb1db29a66b847a39832a90e8ba56110ca56636bf164aaa1be3656affaae552
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/sync_document_inventories.py,3085,7c08fb63f0331933108ce94871e763a90c8545a206d0e7f47da7c5a0ab82b3e2
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/update_fe_documents.py,8379,1a1cb3be0f2d30464e4ec838210c0822cb6972888ba7fdc5f624cc95f018c910
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/code/validate_forecast_disagreement.py,5492,29d75c36998f3dc6ab1e331b6e42258105ee73f2efe2ef3a611bca0cb1c9224c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/config/forecast_disagreement.json,2100,5974d122074942de7c7cd564d9ef9fbf1370c017dfd53ec14aae40af5dd2f2ff
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/docs/build_forecast_disagreement.md,6020,8b38c91658ac66cd5f7e321ddc909660e3f232230f3471b25704ac6790f063f8
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/tests/test_fe_standardization.py,1785,36c2ff38484097f84486071385043294e7cf58bfac4630c0a349931bfacfd337
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Frequency/README.md,2815,f047ae3e95e696170bb84ecf19c7af674193b1f0f7ccd64d7d24029bd9b0005c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Frequency/SOURCE_MANIFEST.csv,3253,25c563060c79dd52ba655520b8e70bc46912f60402c80b96447a4cde664806ca
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Frequency/code/build_revision_frequency.py,20315,87e06f8f821efcfa510d05a43eabea45c78e2b81de1e998d428fb28dd4422f08
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Frequency/config/revision_frequency.json,2556,41d4cfbacb287f28748ca602960300e0868d954c7e7d08fd2ae0e893eb49729a
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/README.md,2778,6aef869d28010284b5ab5cbaea9adf7d8959cad36db200ee962c89a044c619ef
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/SOURCE_MANIFEST.csv,3101,e1e9eb4d05db16a2c41ea509b156f9eb1468ba988368649467f2f0e908b216d4
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/code/build_revision_size.py,18802,63761254814662e0875f0c51d9aaa732f3de38f592ff4c3855523ac6c039b374
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Revision Size/config/revision_size.json,2608,c41569a6746b97c1219052a2a4c80bdaafe0749d7acdcc4ee95bfaae824e0337
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/AGENTS.md,2419,c7cbbf605a3c21e7a75cdd66397055ec95492126dd2eb1f824dac45ac57c17f3
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/AGENTS.md,1976,6a85fa7bc0dd838ede1bc0d0d81df511144ae5c49057e773cc80f940b4577a35
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/README.md,2913,5fac3e1ae253785da2676694c18e75ed604f4bcb3cc6c7b8acef79b534adcf60
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/SOURCE_MANIFEST.csv,1843,33395c49ab633a06ba1f8591f5819da1fcba15462dd0d32f5e4f856dd2d12480
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/code/build_figure.py,19390,9cd81acdfa701703a93f88388a991127781d46b705e790c70c754a00b91a7f1b
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/code/verify_figure.py,7963,eedf0974e944b3fb7372439d76a5c76a80b48fa9146cc013ca95c8d352b123ee
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/config/figure.json,1838,858664db89582ebb5d9707b443f2f49bc2c47a9ef625fbf841204cfa3d2bd767
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/docs/handoff.md,654,2d2820989b27cdae22da31504ab62a2e6cdc2310b7cf21f7515206204842cbe6
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/docs/specification.md,4553,aa86737e4240423379e1be7cc68a2b0f5351f14f26e28576daf75e456e735ea4
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/Fixed-Horizon Forecast Distributions vs Realizations/fixed_horizon_forecasts_vs_realizations.png,484304,d924f493d628b3bef3259d351895347e8ec3374e00a3eb442ca88f0ddb180c5a
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/README.md,3999,ff711c3519f6ed742f1eaf99c9170428d60db380fdcf48f39460bc5b4d9b28eb
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/SOURCE_MANIFEST.csv,4770,37cd5ce10cf80dc4ea1b2703204e2cc9ff2c9b78bb0d2ecd0012c3e8e825d4a9
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/code/build_presentation.py,28841,4f509f96262fefd0a8cf6fff8cd6f3c3bb830a8fe0db778c20bc8c6078c4537d
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/code/verify_presentation.py,7397,d866d2ef0d264d97d018b8563e08e0da3607a6c941a6bfe1b3b7fe4ca0d25f1a
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/config/presentation.json,1171,7579f923a5e1c14e42fa4e9d406fed3a4b730a7cd5a9ee6bfc032e6cb0b5b329
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/docs/fixed_horizon_support_handoff.md,1817,3ea36cc4d0225dc4255ecf2111b05107c57761c6f8308a1365db694d1a116727
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/docs/handoff.md,1376,4087ca406bb2017eeb768ed571d5c5c8b60f6aeee96af69d7e3078ad75e4512b
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/docs/specification.md,5636,2ff3fffcb8651cb1605ced9448f29993e2e4232aeb23518ba84daa408d408023
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/quarterly_disagreement_vs_accuracy.png,372898,79de27f6e10f9fd3678fe8a8cb83ba73ff4d74df80a5c2a73aff56969e284b41
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/three_target_cases.png,296674,e626c2be3fff209138fccbbe5cee60ad455a1a39daaec151069eb99ca2cbb9b9
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/AGENTS.md,3086,41b5462904a773a95bdfb09ede3f3b6c92c38d671d63b37f8bde0d85f3fb8419
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/README.md,2529,a033e100b7b10ad68046597217cc4aa350d1034e63fc7c763aad75c71f46250f
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/SOURCE_MANIFEST.csv,24457,072992fc7f6a1e5ccf56a1d6404519f8a99048f19d1b90ae2b83cac0fb31e75b
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/config/state_replication.json,2456,c15a4a076723abae309aff49a41239550492ae36240dbbd80600b64aff50fe2f
+state comparison table 20 day rolling/Replica of Issac 2.5-market return/docs/specification.md,9511,f421788e2d48b6a9a2fa2fa812c609c6bf3c39e6574872ac1972cf86efd3378f
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/AGENTS.md,3166,e93de806b6d4c2d98bd4cf79a7abe11ee845af1da181c423cf1f6fe60c9ab09c
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/README.md,2185,4e4261277840c7ab16e126bfe6d3601fcfd8a654725dc0b9dc3b549f53e5ccb3
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/SOURCE_MANIFEST.csv,22334,94fd3498bd5b5f734971be7e51a6a96e6a07b08288f0e1483c7791bc3486a430
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/config/state_replication.json,2406,ba7c9a83e3f1a0059e5252aec8774d4a132ff65df2404b7b3c74212dafe45722
+state comparison table 20 day rolling/Replica of Issac 2.5-net FD change/docs/specification.md,9463,efe20973d9983bd0b060e21d062cd7266b6aff978956eb330f26f59e5be282d5
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/README.md,862,1d14767c03dd0d9179e9891fa84133d1d165adf8c4acc8fa6c62acefaf3d374c
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/SOURCE_MANIFEST.csv,17786,aeb12f74e40e12440f1748b857a3e329ea89f8710a78f6e8f98fcb0a4006914f
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/code/build_consensus_alignment.py,30545,d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/config/consensus_alignment.json,1520,40e95b7c3db3d33444abeaf16c6d962d5b8ab665834b8ed02fe94552d2539620
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/docs/build_consensus_alignment.md,1534,cf50597df76cf60d45ebc94c1e6be27d476e23ca9c61b14ef571a3629461dd51
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Consensus Alignment/output/consensus_alignment_metadata.json,3329,0ea605c90fa6bedb9c0d7198ff0147fca4a16c8027f684062683a0bbf761a1e4
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/AGENTS.md,2419,c7cbbf605a3c21e7a75cdd66397055ec95492126dd2eb1f824dac45ac57c17f3
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/AGENTS.md,1976,6a85fa7bc0dd838ede1bc0d0d81df511144ae5c49057e773cc80f940b4577a35
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/README.md,2913,5fac3e1ae253785da2676694c18e75ed604f4bcb3cc6c7b8acef79b534adcf60
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/SOURCE_MANIFEST.csv,1843,33395c49ab633a06ba1f8591f5819da1fcba15462dd0d32f5e4f856dd2d12480
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/code/build_figure.py,19390,9cd81acdfa701703a93f88388a991127781d46b705e790c70c754a00b91a7f1b
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/code/verify_figure.py,7963,eedf0974e944b3fb7372439d76a5c76a80b48fa9146cc013ca95c8d352b123ee
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/config/figure.json,1838,858664db89582ebb5d9707b443f2f49bc2c47a9ef625fbf841204cfa3d2bd767
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/docs/handoff.md,654,2d2820989b27cdae22da31504ab62a2e6cdc2310b7cf21f7515206204842cbe6
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/docs/specification.md,4553,aa86737e4240423379e1be7cc68a2b0f5351f14f26e28576daf75e456e735ea4
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/Fixed-Horizon Forecast Distributions vs Realizations/fixed_horizon_forecasts_vs_realizations.png,484304,d924f493d628b3bef3259d351895347e8ec3374e00a3eb442ca88f0ddb180c5a
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/README.md,3999,ff711c3519f6ed742f1eaf99c9170428d60db380fdcf48f39460bc5b4d9b28eb
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/SOURCE_MANIFEST.csv,4770,37cd5ce10cf80dc4ea1b2703204e2cc9ff2c9b78bb0d2ecd0012c3e8e825d4a9
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/code/build_presentation.py,28841,4f509f96262fefd0a8cf6fff8cd6f3c3bb830a8fe0db778c20bc8c6078c4537d
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/code/verify_presentation.py,7397,d866d2ef0d264d97d018b8563e08e0da3607a6c941a6bfe1b3b7fe4ca0d25f1a
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/config/presentation.json,1171,7579f923a5e1c14e42fa4e9d406fed3a4b730a7cd5a9ee6bfc032e6cb0b5b329
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/docs/fixed_horizon_support_handoff.md,1817,3ea36cc4d0225dc4255ecf2111b05107c57761c6f8308a1365db694d1a116727
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/docs/handoff.md,1376,4087ca406bb2017eeb768ed571d5c5c8b60f6aeee96af69d7e3078ad75e4512b
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/docs/specification.md,5636,2ff3fffcb8651cb1605ced9448f29993e2e4232aeb23518ba84daa408d408023
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/quarterly_disagreement_vs_accuracy.png,372898,79de27f6e10f9fd3678fe8a8cb83ba73ff4d74df80a5c2a73aff56969e284b41
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Discrepancy_disagreement_vs_accuracy/three_target_cases.png,296674,e626c2be3fff209138fccbbe5cee60ad455a1a39daaec151069eb99ca2cbb9b9
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Accuracy/README.md,1490,a601531eab3dc68718998c2b2128497fc3446b6ddbc9f80c7ea0424352761ab0
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Accuracy/SOURCE_MANIFEST.csv,3048,e86956b1d43430bb4bf74ae350c5da1687ae232646289d39b228bcd5ffecbe1b
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Accuracy/code/build_forecast_accuracy.py,16529,9400a6c0718086fa7ad239e4d7a2aebb385af1b23bcfce51c5f2b282a94a25bd
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Accuracy/config/forecast_accuracy.json,2075,3d0c5ca17644334cdf7eb66e47a53285dd7ba040fd0e958d44184cc8712bb375
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/README.md,2166,3c4ca120c7a4edc1f724772ef6fc2d707836695b3559556eac3108f31f270946
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/SOURCE_MANIFEST.csv,10656,e03f21ba066f57b223c49be792ff6ed7cf8682dca0c1169b10c439bf1b7674f2
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/README.md,392,827655ee730b02982f5d95c9a5fed8ca1c85f4b24f6edd852b4566cb65e0cdaf
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.json,1792,5a432192669796d42bacfe08c562791c0326378307cbe036e47f9ffcc7a87b72
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe.py,3378,e4969ac14e5c1c649ffbf55b3baf8a7e02682430873c336d0db76f88927f042c
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_cells.csv,829004,e97edcf192dd118ac898b8af47d3319386dd2e2b5fe3594cc4caa00f783d3404
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_current_quarters.csv,3738,190255d865c0ce44f8117f4ca3121ec7bc84da8e56813158fb5f02fe74c88897
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_common_lag_quarters.csv,3737,a0627d205724f7ff8306ac8387755f343a7e3d15da73b3a702fbc95c5b687977
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_all_quarters.csv,3738,b7d04fb5bb7abb876a1f51325c04717cff80f9f82fbc287060a446e2804951dd
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/exploratory_probe_20261008/probe_lag_target_covered_quarters.csv,3737,a0627d205724f7ff8306ac8387755f343a7e3d15da73b3a702fbc95c5b687977
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/archive/initial_render_attempt/diagnostic_report.html,35824,52b2114c90bccbe07801cb3b254b934b30f696e4796c4bcd9eead08776f1a15a
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/build_report.py,21996,92f920b60d0c0fec493e9aa7fc3b89d86c67acf21269036663824396dbef0652
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/inspect_report.mjs,2494,a6871911cf35f101fb98a3fe37d39c9b6b39a0f5cc360831ba0d047672f2b086
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/run_diagnostics.py,27270,9c66f0a4404493be77aa9c25208ab201bc8078efb886871ea38d03816180cc89
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/code/verify_diagnostics.py,4387,22c36444980f2b99aec9ab94ea961767a3a978ec129af2a9cb13096a7b7f8ac0
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/config/diagnostics.json,2835,84c2a83e817d61b28ee820b7d45ea8f301a49d09c8f51f772d5b9acbe31727e1
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/Accuracy Volatility Diagnostics/docs/specification.md,6559,6c3881d8807feeedaba21d03678667f6fc5ea68afa1011c5fef77843314ec6fd
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/README.md,1420,e878b425d2e6ea7fa677c5ae25bd4c6576d789438037074ddc62352cc67df2f4
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/SOURCE_MANIFEST.csv,7131,2054fbcf0150765fa307ad1e14c74845271d304b76f63b564b4bdf97e602af58
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/build_forecast_disagreement.py,22092,c267ae69056032fddf678adf08cfbc2dfbcb2a35e60424cddfddfe6f3f47db8d
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/fe_standardization.py,3600,2c3fa62a6aac0040176939ea5c77e834e4e7d8d06cb85682cec9e1d8afcbbbc1
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/inspect_fe_documents.mjs,1801,c2bb90011ad0b32b420859d59e23757bf697f8b4338ebfb8ed342b7f60f095ac
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/protection_audit.py,2809,1e21119e0264bf8d1a39bb6f96215fc8c981ca9ccb8e6def4eed916a0d9f5cb3
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/refresh_fe_inventory.py,1119,adb1db29a66b847a39832a90e8ba56110ca56636bf164aaa1be3656affaae552
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/sync_document_inventories.py,3085,7c08fb63f0331933108ce94871e763a90c8545a206d0e7f47da7c5a0ab82b3e2
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/update_fe_documents.py,8379,1a1cb3be0f2d30464e4ec838210c0822cb6972888ba7fdc5f624cc95f018c910
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/code/validate_forecast_disagreement.py,5492,29d75c36998f3dc6ab1e331b6e42258105ee73f2efe2ef3a611bca0cb1c9224c
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/config/forecast_disagreement.json,2100,5974d122074942de7c7cd564d9ef9fbf1370c017dfd53ec14aae40af5dd2f2ff
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/docs/build_forecast_disagreement.md,6020,8b38c91658ac66cd5f7e321ddc909660e3f232230f3471b25704ac6790f063f8
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Forecast Disagreement/tests/test_fe_standardization.py,1785,36c2ff38484097f84486071385043294e7cf58bfac4630c0a349931bfacfd337
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Frequency/README.md,2815,f047ae3e95e696170bb84ecf19c7af674193b1f0f7ccd64d7d24029bd9b0005c
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Frequency/SOURCE_MANIFEST.csv,3253,25c563060c79dd52ba655520b8e70bc46912f60402c80b96447a4cde664806ca
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Frequency/code/build_revision_frequency.py,20315,87e06f8f821efcfa510d05a43eabea45c78e2b81de1e998d428fb28dd4422f08
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Frequency/config/revision_frequency.json,2556,41d4cfbacb287f28748ca602960300e0868d954c7e7d08fd2ae0e893eb49729a
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Size/README.md,2778,6aef869d28010284b5ab5cbaea9adf7d8959cad36db200ee962c89a044c619ef
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Size/SOURCE_MANIFEST.csv,3101,e1e9eb4d05db16a2c41ea509b156f9eb1468ba988368649467f2f0e908b216d4
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Size/code/build_revision_size.py,18802,63761254814662e0875f0c51d9aaa732f3de38f592ff4c3855523ac6c039b374
+state comparison table 20 day rolling/Replica of Issac 2.5-volatility/Revision Size/config/revision_size.json,2608,c41569a6746b97c1219052a2a4c80bdaafe0749d7acdcc4ee95bfaae824e0337
 state comparison table HMM （daily FD）/README.md,7790,9e03704055bc59038412ca811d8d93e676c98f93b3913844daf84ad92bc3aefc
 state comparison table HMM （daily FD）/SOURCE_MANIFEST.csv,2644,d8415d565cd40fc7be8daeffd4cc7e77d15de87727be3e0a6db58e2b35039af4
 state comparison table HMM （daily FD）/code/build_fdhmm_comparison.py,13873,69733388084dae5bac49d731113c5181c954fc08cd57637df00fea7eb9b4fddf

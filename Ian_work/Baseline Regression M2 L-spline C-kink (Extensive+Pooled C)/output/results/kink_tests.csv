@@ -1,0 +1,49 @@
+spec,outcome,test,stat,df,p,primary,note
+S2_kinkC_only,Du_clean,neg_within_zero,0.09871232610850315,1,0.7533803993351486,True,"primary: within-band slope is zero, negative side"
+S2_kinkC_only,Du_clean,neg_extra_zero,1.13278205905089,1,0.28718269776401734,True,"primary: extra beyond-band slope is zero, negative side"
+S2_kinkC_only,Du_clean,neg_no_kink,0.3668418940490523,1,0.5447307590626972,True,"primary: no kink, negative side"
+S2_kinkC_only,Du_clean,pos_within_zero,1.160443331854415e-05,1,0.997281989124114,False,descriptive: positive side
+S2_kinkC_only,Du_clean,pos_extra_zero,0.21376215408164495,1,0.6438345117120858,False,descriptive: positive side
+S2_kinkC_only,Du_clean,pos_no_kink,0.21134095728730376,1,0.6457183996494176,False,descriptive: positive side
+S2_kinkC_only,Du_clean,joint_within_zero,0.11002761379663681,2,0.9464720800195002,False,both sides; descriptive
+S2_kinkC_only,Du_clean,joint_extra_zero,1.4016243567718758,2,0.4961821516787729,False,both sides; descriptive
+S2_kinkC_only,Dd_clean,neg_within_zero,0.0010977554901770552,1,0.9735690107529843,True,"primary: within-band slope is zero, negative side"
+S2_kinkC_only,Dd_clean,neg_extra_zero,0.9189087330677623,1,0.3377616665466028,True,"primary: extra beyond-band slope is zero, negative side"
+S2_kinkC_only,Dd_clean,neg_no_kink,0.3236234185153916,1,0.5694381968361841,True,"primary: no kink, negative side"
+S2_kinkC_only,Dd_clean,pos_within_zero,1.3060833177843563,1,0.2531050182635879,False,descriptive: positive side
+S2_kinkC_only,Dd_clean,pos_extra_zero,19.866182393808952,1,8.305665007560601e-06,False,descriptive: positive side
+S2_kinkC_only,Dd_clean,pos_no_kink,17.957422662932018,1,2.2590175782322585e-05,False,descriptive: positive side
+S2_kinkC_only,Dd_clean,joint_within_zero,1.43109547661842,2,0.4889242359057784,False,both sides; descriptive
+S2_kinkC_only,Dd_clean,joint_extra_zero,21.931677130241066,2,1.7282112254291354e-05,False,both sides; descriptive
+S2_kinkC_only,Dminus_clean,neg_within_zero,0.034863641717116985,1,0.8518816789428447,True,"primary: within-band slope is zero, negative side"
+S2_kinkC_only,Dminus_clean,neg_extra_zero,0.03244578600869933,1,0.8570527576463917,True,"primary: extra beyond-band slope is zero, negative side"
+S2_kinkC_only,Dminus_clean,neg_no_kink,0.0010847730112763594,1,0.9737257102795783,True,"primary: no kink, negative side"
+S2_kinkC_only,Dminus_clean,pos_within_zero,1.0024072716155992,1,0.31672871886820564,False,descriptive: positive side
+S2_kinkC_only,Dminus_clean,pos_extra_zero,5.277936544884959,1,0.021597328928978653,False,descriptive: positive side
+S2_kinkC_only,Dminus_clean,pos_no_kink,5.3430735793854724,1,0.02080475993743633,False,descriptive: positive side
+S2_kinkC_only,Dminus_clean,joint_within_zero,1.2836141425702206,2,0.5263404294647993,False,both sides; descriptive
+S2_kinkC_only,Dminus_clean,joint_extra_zero,5.324596807330781,2,0.0697876371102589,False,both sides; descriptive
+S3_both,Du_clean,neg_within_zero,0.0347558417029784,1,0.8521082058404137,True,"primary: within-band slope is zero, negative side"
+S3_both,Du_clean,neg_extra_zero,1.3121726141647512,1,0.25200166821095143,True,"primary: extra beyond-band slope is zero, negative side"
+S3_both,Du_clean,neg_no_kink,0.4686078052702125,1,0.4936283413393905,True,"primary: no kink, negative side"
+S3_both,Du_clean,pos_within_zero,0.05118204287188762,1,0.8210190495121694,False,descriptive: positive side
+S3_both,Du_clean,pos_extra_zero,0.2578160780352657,1,0.6116245238891255,False,descriptive: positive side
+S3_both,Du_clean,pos_no_kink,0.26414267896325566,1,0.6072882570130009,False,descriptive: positive side
+S3_both,Du_clean,joint_within_zero,0.12967087989499268,2,0.9372216799369708,False,both sides; descriptive
+S3_both,Du_clean,joint_extra_zero,1.6376176519800902,2,0.44095659783336205,False,both sides; descriptive
+S3_both,Dd_clean,neg_within_zero,0.2966593687288861,1,0.5859843156709041,True,"primary: within-band slope is zero, negative side"
+S3_both,Dd_clean,neg_extra_zero,1.1888623726751655,1,0.27555914934271336,True,"primary: extra beyond-band slope is zero, negative side"
+S3_both,Dd_clean,neg_no_kink,0.8469136509786209,1,0.35742691968596807,True,"primary: no kink, negative side"
+S3_both,Dd_clean,pos_within_zero,0.6257167926679714,1,0.4289307890948123,False,descriptive: positive side
+S3_both,Dd_clean,pos_extra_zero,17.196090898361703,1,3.371293635155314e-05,False,descriptive: positive side
+S3_both,Dd_clean,pos_no_kink,15.390906145398068,1,8.740793894176029e-05,False,descriptive: positive side
+S3_both,Dd_clean,joint_within_zero,1.4195643816497925,2,0.49175129374091153,False,both sides; descriptive
+S3_both,Dd_clean,joint_extra_zero,19.531037223294543,2,5.7396994786383724e-05,False,both sides; descriptive
+S3_both,Dminus_clean,neg_within_zero,0.3291574534158464,1,0.5661556316899086,True,"primary: within-band slope is zero, negative side"
+S3_both,Dminus_clean,neg_extra_zero,0.019472105327128893,1,0.8890214855606496,True,"primary: extra beyond-band slope is zero, negative side"
+S3_both,Dminus_clean,neg_no_kink,0.03744866393178775,1,0.8465544281780519,True,"primary: no kink, negative side"
+S3_both,Dminus_clean,pos_within_zero,0.6957225453891762,1,0.4042247245261026,False,descriptive: positive side
+S3_both,Dminus_clean,pos_extra_zero,5.116620060075386,1,0.023697730244839524,False,descriptive: positive side
+S3_both,Dminus_clean,pos_no_kink,5.1416386227892295,1,0.02335859059260442,False,descriptive: positive side
+S3_both,Dminus_clean,joint_within_zero,1.5459353815340557,2,0.46164102560960274,False,both sides; descriptive
+S3_both,Dminus_clean,joint_extra_zero,5.144457185357706,2,0.07636516878828556,False,both sides; descriptive
