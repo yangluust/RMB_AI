@@ -21,7 +21,7 @@ def main() -> None:
 
     # independent A-T from the packaged FE panel
     fe = pd.read_csv(
-        ROOT / "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+        ROOT / "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
         usecols=["date", "company", "target_id", "forecast_level", "forecast_level_lag1",
                  "revision_level_panel", "horizon_fixing_days"],
     )

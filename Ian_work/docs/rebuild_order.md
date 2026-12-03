@@ -79,11 +79,11 @@ Run from the project root:
 
 ```sh
 # FD20
-cd "Replica of Issac‘s 2.5——Prediction influenced by net FD change "
+cd "Replica of Issac‘s 2.5——Prediction influenced by net FD change"
 /usr/local/bin/python3.13 code/build_state_replication.py
 cd "../"
 /usr/local/bin/python3.13 report/code/verify_state_replication.py \
-  --config "Replica of Issac‘s 2.5——Prediction influenced by net FD change /config/state_replication.json"
+  --config "Replica of Issac‘s 2.5——Prediction influenced by net FD change/config/state_replication.json"
 
 # Trend20
 cd "Replica of Issac‘s 2.5——Prediction influenced by market return"

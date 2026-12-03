@@ -1,6 +1,6 @@
 {
   "spec_id": "step1_zero_nonzero_distribution",
-  "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "input_panel": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
   "event_loader": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py",
   "baseline_config": "Baseline Regression/config/baseline_common.json",
   "output_dir": "output",

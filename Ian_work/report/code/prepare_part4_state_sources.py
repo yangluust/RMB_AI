@@ -3,7 +3,7 @@ import pandas as pd, json, hashlib, math
 root=Path(__file__).resolve().parents[2]
 record=root/'report/output/presentation_master/part4_states'
 record.mkdir(parents=True,exist_ok=True)
-modules={'Trend20':'Replica of Issac‘s 2.5——Prediction influenced by market return','FD20':'Replica of Issac‘s 2.5——Prediction influenced by net FD change ','Volatility':'Replica of Issac‘s 2.5——Prediction influenced by volatility'}
+modules={'Trend20':'Replica of Issac‘s 2.5——Prediction influenced by market return','FD20':'Replica of Issac‘s 2.5——Prediction influenced by net FD change','Volatility':'Replica of Issac‘s 2.5——Prediction influenced by volatility'}
 metrics=[('Revision Frequency','revision_frequency','revision_frequency','Revision frequency'),('Revision Size','revision_size','revision_size_fe_bp','Absolute revision size'),('Forecast Accuracy','forecast_accuracy','rmse_fe_bp','Forecast error (RMSE)'),('Forecast Disagreement','forecast_disagreement','forecast_disagreement_fe_bp','Forecast disagreement')]
 hashes={}; correlations=[]; charts=[]
 def read(rel):

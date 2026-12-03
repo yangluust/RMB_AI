@@ -68,7 +68,7 @@ path,bytes,sha256
 .gitignore,382,8ea25819fdb518085534c2669e328f228c17f46d77b73856b83f45d77b6c8170
 A-T replication/README.md,1010,0707840bfa7be98694861fc8fc5ee9eab471c63d4a35f21297f07781e309a447
 A-T replication/code/at_extensive/build_at_extensive.py,9166,cebfa262fbcd3e8abbe707892205b472f9b86bff2126b66ad82cc4772516cd09
-A-T replication/code/at_extensive/verify_at_extensive.py,5928,a3f3ac752b830a041d7f92b423c95352d72c22cbd469d5f29202d4d9f775d5c9
+A-T replication/code/at_extensive/verify_at_extensive.py,5929,26c33df351d4389430d6838d9552c4a60bce58ff36e2d35185d75e0276662db2
 A-T replication/output/at_extensive/RESULTS.md,4359,65a2eeae9d2eaa10f76801a05858ac185483bc608a191f516cbf171d67e1aca0
 A-T replication/output/at_extensive/coefficients.csv,5996,64d6855df213ff742fb035f396cbeed4bf973763722cd175cd84a25cdbcd9f46
 A-T replication/output/at_extensive/daily_at_panel.csv,170920,f5070fae73435004a4b56a0cd4b1f7941f9a18de67b78f248405e46924abcabb
@@ -80,7 +80,7 @@ Baseline Regression 21d rolling/AGENTS.md,1285,4b7a447a8267a6471a5114db0bcec55f0
 Baseline Regression 21d rolling/REGRESSION_SPECIFICATION.md,3806,ea84dc5a49ba05305f5a6a8d2a5ce7e73c3df4ef970a66208305f2890fc15226
 Baseline Regression 21d rolling/code/build_parent.py,9593,eeaae45f64cbc04402c191770775e69a73aa5736c458ebafa3ad9ad20261ec75
 Baseline Regression 21d rolling/code/run_models.py,6549,2d6bf382daa61c0c6d9df12aa4f86462fa2ca7fc463851b24fcdbda5c49a28a9
-Baseline Regression 21d rolling/config/parent.json,667,cec718a11ee310c4ac31a24f5d98a035cc877f48846f5faf104bd1c92c0a316a
+Baseline Regression 21d rolling/config/parent.json,668,b1a8335ca51291cc731b115c82d97b6a690a02fc3313940a8070ebab7168228d
 Baseline Regression 21d rolling/output/RESULTS.md,3530,7ad834b662b7fe5376843aa218e8075e509ded720d94477297f390014317a8fe
 Baseline Regression 21d rolling/output/codebook.json,1007,590a30ce11114a9c9e391cbdfb191eb35ee0d8211e368fd98ece1e6bfc6016e0
 Baseline Regression 21d rolling/output/coefficients.csv,24630,cd0d18f7d13fbcc84f886989977854cd26e8d51e28927572aa361c91ef897028
@@ -277,19 +277,19 @@ Baseline Regression extensive margin/output/no_controls_archive/M4_results.json,
 Baseline Regression extensive margin/output/no_controls_archive/manifest.json,2449,dfe8ae52773e55d16b82428bc5cf63c156b76fb78bf0ba1a60ed6d106ad02ab0
 Baseline Regression extensive margin/output/no_controls_archive/r2_comparison_before_rerun.csv,779,5c0400e8044cb426aff2e4048e57c9f3e6956b183bc7838fd9c4bb8967fceb9d
 Baseline Regression extensive margin/output/r2_comparison.csv,779,5c0400e8044cb426aff2e4048e57c9f3e6956b183bc7838fd9c4bb8967fceb9d
-EXPLAINER_2026-11-26_C-kink_and_intensive-state.md,56087,c872386ba57de96d64b8828bee70182c8595449d1eeb47c9acc14186a6d7b94c
-"Fixed Effects: institution, quarter and horizon/README.md",943,aebb5aa4b16f2963a3ecdca87479135ebb3d74caec7d8400b1b72a4c86c5e4d9
-"Fixed Effects: institution, quarter and horizon/SOURCE_MANIFEST.csv",1278,820b01078f61e2670bc7ad5b72ce4f3dfaa19e8f008d78b18f103e2f4e224953
-"Fixed Effects: institution, quarter and horizon/code/build_behavior_fe_panel.py",11851,bbea0bc133019f2f7b6f3caea13af6ae36a816cf27124fe6580923c8043e0e41
-"Fixed Effects: institution, quarter and horizon/config/behavior_fe.json",812,3e621e71f0498a1e5a47e059d673abe845a90518224be60ca206ccba48853ff5
-"Fixed Effects: institution, quarter and horizon/docs/build_behavior_fe_panel.md",1675,c5ea7d0f0b6de1484f712f262e65240933354655a992e34ba6744b3fddf4bc28
-"Fixed Effects: institution, quarter and horizon/output/behavior_fe_diagnostics_h252.json",3928,e8dc39999941494cd1f0ef4bef111d54c0ab2dc50dbc4c560d4cab76475aaa2d
-"Fixed Effects: institution, quarter and horizon/output/behavior_fe_level_support_h252.csv",111640,a90112eaa1165c85cd2bbeb9a88f8dbd812276e50f69c90353121ae4c57aee45
+EXPLAINER_2026-11-26_C-kink_and_intensive-state.md,56086,958e2ab01fa95ea7a9485abc588494e12599ef38406e2f578dad53850640c114
+"Fixed Effects - institution, quarter and horizon/README.md",943,aebb5aa4b16f2963a3ecdca87479135ebb3d74caec7d8400b1b72a4c86c5e4d9
+"Fixed Effects - institution, quarter and horizon/SOURCE_MANIFEST.csv",1278,820b01078f61e2670bc7ad5b72ce4f3dfaa19e8f008d78b18f103e2f4e224953
+"Fixed Effects - institution, quarter and horizon/code/build_behavior_fe_panel.py",11851,bbea0bc133019f2f7b6f3caea13af6ae36a816cf27124fe6580923c8043e0e41
+"Fixed Effects - institution, quarter and horizon/config/behavior_fe.json",812,3e621e71f0498a1e5a47e059d673abe845a90518224be60ca206ccba48853ff5
+"Fixed Effects - institution, quarter and horizon/docs/build_behavior_fe_panel.md",1675,c5ea7d0f0b6de1484f712f262e65240933354655a992e34ba6744b3fddf4bc28
+"Fixed Effects - institution, quarter and horizon/output/behavior_fe_diagnostics_h252.json",3928,e8dc39999941494cd1f0ef4bef111d54c0ab2dc50dbc4c560d4cab76475aaa2d
+"Fixed Effects - institution, quarter and horizon/output/behavior_fe_level_support_h252.csv",111640,a90112eaa1165c85cd2bbeb9a88f8dbd812276e50f69c90353121ae4c57aee45
 LICENSE,1603,d27dfa79dc5f1d58d50053cd607cd634fa301e4f1f16711649b77f2eb377bcbb
 README.md,3805,293eb9d1f28c064c478fc39687553e82f871204cc9bb9953ff20bff753375e9e
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/analyze_step1.py,18399,9d7d7679c108363e240a4bd28b7466d8d0faf660fb3248e105109d7656bc6831
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/code/corrected_revision_definition.py,1895,d6d79042845bfcddf82c9801646cf0516394ca8246d33e2167cf33fa9c3997a4
-Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/config/step1.json,572,a2595b5cc1d71734da1deb60f67f7d4803c7fb0f90b8b9876c793bf6e0f936aa
+Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/config/step1.json,573,70405b08b0174bd54fe79eaa037d62d71159cc6a4db06c556d26b39ee559c716
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/docs/README.md,889,969f1fe56a00d1c4fb571cc12f5464b8279e4265bf50002f4d72c961db5b7d2e
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/docs/specification.md,1459,88aaa1f8feea6d5de2c76d5cf1a692f2a62cdc2c7c497bce3b6c667643394aad
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/codebook.csv,5167,cbecb03da9dd20841dda598a620a1e00efc3a6c1065184c390818e9b691f7b88
@@ -348,8 +348,8 @@ Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/ste
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/zero_nonzero_distribution.png,34300,04075cc711629d41aeef36be658da35a8b9a70788948de97e8241a6a5aa2fc89
 Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/tests/test_step1.py,850,62720dd4dcbf0dc2d67b106515ea5f85242fff6a177ef6164aa4a55f88b1ca4c
 cleaned/README.md,1420,7987f517176aad993c4c4f7a537e1da778adf1f405ef0072aa3e3dca7a78ae80
-cleaned/code/build_canonical_cleaned_layer.py,10096,20eff775cb80eef29a1f842f742d43f7628d9dcf090d4dda327be307db777c2c
-cleaned/data/canonical_cleaned_layer_metadata.json,2693,4e6426bd50a25d011f344ebf88402d387194c3dfe77578509bdefec6349fd4a4
+cleaned/code/build_canonical_cleaned_layer.py,10097,a30da40a06ea96ec1993f374f7d4bcfa1d4a81f57d5664e67fad8b035a3c6a7d
+cleaned/data/canonical_cleaned_layer_metadata.json,2694,e06437049c3e4c31b66c47c8d9d7fe6da5e07c31798cbe59a12e05da29637156
 cleaned/data/codebook.csv,11327,8a60644ee854b2591ed7b9e0b99a3f93f52a575b89ae548aa144d85b581bfb66
 cleaned/data/forecast_observation_fact_h252.csv.gz,6274232,8f64b57d6e47633deb71c9d0791bad9a507a4fbc3b03be8bbb13af824bdc4fae
 cleaned/data/horizon_dimension.csv,838,ae88fa3191cdb30d7013e5260878a9d7a13d126d53bab8fbb9dfdb2bee194968
@@ -363,14 +363,14 @@ config/at_extensive.json,640,f5d20fa99b2ae3e3d28799ae12cc5cf7c1d3242b7125ef6eb42
 docs/SNAPSHOT_2026-11-28.md,4103,a32fec70f4557bf5adc099a1172cfdf6a7af864ca0f54f8b0bb2d8e10ff8d596
 docs/agent_instructions.md,3687,753215748fa8c405b9b1ceee021456ec39202e0df47024d762b641cde67a7ac9
 docs/baseline_specification.md,6172,332c3f436e0ac5f9c4feb97efef474525436f11a2514ea3b7d55285a61ae45a9
-docs/data_lineage.md,4588,ada9656cfd77cc873437e82a5f5912f031a3e73ec049f3c07221297e6f77ccf4
-docs/legacy/AGENTS_old.md,74092,4a05cd06a505d533a70061ddd60e1ecfc44788a143ca4b5c7bc264f739d82cff
+docs/data_lineage.md,4589,064d519cfd3e2171f5f34473c6badc4f5be53bfa5449a6034c60eb1a61e87361
+docs/legacy/AGENTS_old.md,74125,f435b237f055679ad2dfeaac6a139d1eaa0a7d1a77af70a8a7e6bf91e27b384f
 docs/legacy/KNOWN_ISSUES_old.md,5337,e15e7b749e3242d5fbe896f156f763b933ae7b58dce431e272ea07f87e9b2660
 docs/legacy/README_old.md,9845,d031ef276b1b57773fd6cffcd2cae1ffa33e75e233ec58c2ed7cb3f190323e62
 docs/legacy/baseline_common.json,1994,482ae3d27f4cbda3173539c87a308d6095d83b315ca295892cadd63194c6d49f
 docs/migration_manifest.csv,2472,3ffe4539eb8fcf26895ba4fcbb58a99b76bc2ee346419407c330167811020f17
 docs/probability_model_review.md,8671,22097b8fcb899b5de9799093a60a7ffa39d0d8b325f3f8f5e3b7f450b430af5b
-docs/rebuild_order.md,4613,9e3b13168f732fcbf3edfcbfdf35d340fdd9d5e75719a2159e540dce561f957d
+docs/rebuild_order.md,4611,682e3a4005d44dca8fae1c03ed151314e0913ffe99ff897b3c31df31d7ed235f
 docs/snapshot_2026-11-28_files.csv,121778,1811024ec4c032fc19dd0c9585b5f09820dc6c586560fb94d69e6dcb0de94631
 input/SOURCE_MANIFEST.csv,35297,c721ed3425848e7abad0d318fad525f97cca5700e204ac03511d4c497c3dbd4e
 input/SOURCE_MANIFEST_download.json,48140,4503fddee9b12a68571d251055fd0e3141694ba8f4114ec7d44500d99760d88c
@@ -686,7 +686,7 @@ report/code/merge_fd_presentations.mjs,6596,2e89f2698c2a163cafed5a69b9620f9a4d3b
 report/code/package_presentation_pdf.py,1781,9e4b64f25bafc8add940ed3b498f58ba34a1e39f8f26380f57565f226f353f4d
 report/code/prepare_cleaned_forecast_update.py,3476,251bd675803ccc1fd578cee7f2f302034180f09e8fcdd9d34c0a274e04f42305
 report/code/prepare_methods_update_13slides.py,8939,a9986c5ac83bca8339783f5e45eedf46c6d1b3cc9539a208e5b8a41a133baa3d
-report/code/prepare_part4_state_sources.py,3900,a8274898850564f66b1f315eae71584d3a592fc06c66eccf78fa53579652b030
+report/code/prepare_part4_state_sources.py,3899,f6415f445c5ae5f43943986d16085dcf81a6a6806f176e6baf1df11157035430
 report/code/preserve_embedded_presentation_charts.py,2159,fe2518f540056ea122f03f519f1868f52af1b607040cf5751048c7bb5bdc3817
 report/code/refresh_artifact_manifests.py,5580,7c6ce14fa0fbc8fc51a78e49b5b2843a915b2dd2feef12c5b69d20b51ea5d4b7
 report/code/refresh_result_presentations.py,12439,6a4fd09958e3744b323f2ec15ef8576af104f22d669110caac7a618c63cf83cb
@@ -706,33 +706,33 @@ report/code/verify_part4_state_slides.py,5005,9b55dd90c5ea5280736f4d8ff513823acf
 report/code/verify_part5_reading_plan.py,3073,55047c178c3e0e13e0f901e5a7561a6a216311873e1f218267d8af45615adc9c
 report/code/verify_state_replication.py,8405,7aa148cd92e92f01ba4dc34fc0e1da664a4747905f3c393192e165a9c2aa6998
 runtime_manifest.json,457,fb7888f46e14caa22679bb435f37e6afa0c7e9dc5fdcfd06d0c56ea68163eb09
-state comparision table HMM （market return volatility） /README.md,9482,a99928450a209ab91eec169dd28f0b706c32f316495a741205c050e83c3f0c34
-state comparision table HMM （market return volatility） /SOURCE_MANIFEST.csv,1948,7e18936d9b0272916408ab3194b5889c9a602223e6a2379aaffba8f1f2b88ca7
-state comparision table HMM （market return volatility） /code/build_hmm_comparison.py,13049,01d7712cf23593c39e27f524fea37110cfb6badb7f5c7e5e09ae53b6eaf2e47a
-state comparision table HMM （market return volatility） /code/make_hmm_figure.py,2301,f8905fea2c6453d928f78ccee9af8f6cf8221393eccb193bf500471a141d24fd
-state comparision table HMM （market return volatility） /comparison_table_hmm.md,2868,6547ea3995c3d2ae49a2e2f11f60b10dd5a9e4c2f27cec06bb525cdb2c42a49a
-state comparision table HMM （market return volatility） /output/comparison_table_hmm_long.csv,5223,25a4b5e3a32c3119ac99e2354e65a366c6eebc3390b1afec1c30f4fda49348ff
-state comparision table HMM （market return volatility） /output/fig_hmm_state.png,510544,ce1f6060f0f96868e4038f4c4f60fc2c07d0701e82776751b4592ed97ad105d8
-state comparision table HMM （market return volatility） /output/hmm_fit_diagnostics.json,1829,dfd8f5fb210c0c9de6a40d9fde76bb2b50c74f77e17d66f1c907f16d4bed793c
-state comparision table HMM （market return volatility） /output/hmm_quarterly_state.csv,765,0137a2c6b65ac2feca3abe028848aca914e986ac433593fae3f5da63e843a5ee
-state comparision table HMM （market return volatility） /output/hmm_state_daily.csv,94147,ca276ab440cbdf2cc30626e54b0d2f25395b1ef4458b51020f7ab951a5ac28b6
-state comparision table HMM （market return volatility） /output/metadata.json,1108,1fb0ebcad5e6aee79ff80f65d2a8009e5664ae38c47a4288f6ed9323670c0b1f
+state comparision table HMM （market return volatility）/README.md,9482,a99928450a209ab91eec169dd28f0b706c32f316495a741205c050e83c3f0c34
+state comparision table HMM （market return volatility）/SOURCE_MANIFEST.csv,1948,7e18936d9b0272916408ab3194b5889c9a602223e6a2379aaffba8f1f2b88ca7
+state comparision table HMM （market return volatility）/code/build_hmm_comparison.py,13049,01d7712cf23593c39e27f524fea37110cfb6badb7f5c7e5e09ae53b6eaf2e47a
+state comparision table HMM （market return volatility）/code/make_hmm_figure.py,2301,f8905fea2c6453d928f78ccee9af8f6cf8221393eccb193bf500471a141d24fd
+state comparision table HMM （market return volatility）/comparison_table_hmm.md,2868,6547ea3995c3d2ae49a2e2f11f60b10dd5a9e4c2f27cec06bb525cdb2c42a49a
+state comparision table HMM （market return volatility）/output/comparison_table_hmm_long.csv,5223,25a4b5e3a32c3119ac99e2354e65a366c6eebc3390b1afec1c30f4fda49348ff
+state comparision table HMM （market return volatility）/output/fig_hmm_state.png,510544,ce1f6060f0f96868e4038f4c4f60fc2c07d0701e82776751b4592ed97ad105d8
+state comparision table HMM （market return volatility）/output/hmm_fit_diagnostics.json,1829,dfd8f5fb210c0c9de6a40d9fde76bb2b50c74f77e17d66f1c907f16d4bed793c
+state comparision table HMM （market return volatility）/output/hmm_quarterly_state.csv,765,0137a2c6b65ac2feca3abe028848aca914e986ac433593fae3f5da63e843a5ee
+state comparision table HMM （market return volatility）/output/hmm_state_daily.csv,94147,ca276ab440cbdf2cc30626e54b0d2f25395b1ef4458b51020f7ab951a5ac28b6
+state comparision table HMM （market return volatility）/output/metadata.json,1108,1fb0ebcad5e6aee79ff80f65d2a8009e5664ae38c47a4288f6ed9323670c0b1f
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/AGENTS.md,3086,41b5462904a773a95bdfb09ede3f3b6c92c38d671d63b37f8bde0d85f3fb8419
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/README.md,2529,a033e100b7b10ad68046597217cc4aa350d1034e63fc7c763aad75c71f46250f
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/SOURCE_MANIFEST.csv,24457,072992fc7f6a1e5ccf56a1d6404519f8a99048f19d1b90ae2b83cac0fb31e75b
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/config/state_replication.json,2457,5c3171bc5a203381d7184598325c993e70cfcd71735d12775a92535e4888d3b0
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/config/state_replication.json,2456,c15a4a076723abae309aff49a41239550492ae36240dbbd80600b64aff50fe2f
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by market return/docs/specification.md,9511,f421788e2d48b6a9a2fa2fa812c609c6bf3c39e6574872ac1972cf86efd3378f
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /AGENTS.md,3166,e93de806b6d4c2d98bd4cf79a7abe11ee845af1da181c423cf1f6fe60c9ab09c
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /README.md,2185,4e4261277840c7ab16e126bfe6d3601fcfd8a654725dc0b9dc3b549f53e5ccb3
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /SOURCE_MANIFEST.csv,22424,379e0ccfaa8b5e6d5ce1fa01f87f355f0d3125b319c72043f94f6244591e89ba
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /config/state_replication.json,2407,ec4d4401024cca6f99b08abe31145f0f410258bdc202e16df0597dafab0d2c6b
-state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change /docs/specification.md,9463,efe20973d9983bd0b060e21d062cd7266b6aff978956eb330f26f59e5be282d5
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/AGENTS.md,3166,e93de806b6d4c2d98bd4cf79a7abe11ee845af1da181c423cf1f6fe60c9ab09c
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/README.md,2185,4e4261277840c7ab16e126bfe6d3601fcfd8a654725dc0b9dc3b549f53e5ccb3
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/SOURCE_MANIFEST.csv,22334,94fd3498bd5b5f734971be7e51a6a96e6a07b08288f0e1483c7791bc3486a430
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/code/build_state_replication.py,360,2d3b69de5a94e79d4f1bc2d4e1f0b59f37cbcb6b11a87037d4673b354a2167c2
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/code/verify_state_replication.py,531,3b7a8254422c8f040a95349d27365ea32751a9b334bb576db92985c28effb3ab
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/config/requirements-observed.txt,182,33fb8a32da27073dc514d4284163a2757c095443419ba14bb987b1c4e01f8996
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/config/state_replication.json,2406,ba7c9a83e3f1a0059e5252aec8774d4a132ff65df2404b7b3c74212dafe45722
+state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by net FD change/docs/specification.md,9463,efe20973d9983bd0b060e21d062cd7266b6aff978956eb330f26f59e5be282d5
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/README.md,862,1d14767c03dd0d9179e9891fa84133d1d165adf8c4acc8fa6c62acefaf3d374c
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/SOURCE_MANIFEST.csv,17786,aeb12f74e40e12440f1748b857a3e329ea89f8710a78f6e8f98fcb0a4006914f
 state comparison table 20 day rolling/Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py,30545,d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51

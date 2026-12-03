@@ -1,7 +1,7 @@
 {
   "generated_at_utc": "2026-10-05T02:53:23.244011+00:00",
   "input": {
-    "path": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "path": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
     "sha256": "e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b",
     "role": "processed active FE panel; not upstream raw source"
   },

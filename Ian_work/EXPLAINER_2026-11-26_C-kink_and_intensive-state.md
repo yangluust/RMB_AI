@@ -651,7 +651,7 @@ B 的问题：**市场波动状态（state）会不会改变修订行为？** �
 | 文件夹 | 看什么 |
 |---|---|
 | `state comparison table quaterly volatility/README.md` + `comparison_table.md` | 主状态定义、五事实、real-time/lag、lag-20 benchmark |
-| `state comparision table HMM （market return volatility） /comparison_table_hmm.md` | HMM 诊断、filtered/smoothed/top30%/季度聚合 |
+| `state comparision table HMM （market return volatility）/comparison_table_hmm.md` | HMM 诊断、filtered/smoothed/top30%/季度聚合 |
 | `state comparison table HMM （daily FD）/comparison_table_fdhmm.md` | FD-HMM 诊断 + **五状态共同样本对照表**（B 部分） |
 | `state comparison table 20 day rolling/` | Isaac 2.5 复刻模块（对照表的数据来源），不是对照表本身 |
 

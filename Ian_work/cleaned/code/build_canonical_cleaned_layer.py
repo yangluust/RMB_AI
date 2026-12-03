@@ -19,7 +19,7 @@ import pandas as pd
 
 
 PROJECT = Path(__file__).resolve().parents[2]
-INPUT = PROJECT / "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz"
+INPUT = PROJECT / "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz"
 OUTPUT = PROJECT / "cleaned/data"
 CODE = Path(__file__).resolve()
 

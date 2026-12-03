@@ -1,6 +1,6 @@
 {
   "source_root": "Replica of Issac‘s 2.5——Prediction influenced by volatility",
-  "fe_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "fe_panel": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
   "consensus_panel": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz",
   "corrected_revision_audit": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
   "daily_selection": "(preset)Cumulative Fixing Deviation between two adjustments/config/daily_fd_version_selection.json",
@@ -43,10 +43,10 @@
     "Missing-state dates are excluded; new quarterly curves can differ from original because coverage changes.",
     "No resolved environment lock or root Git repository; exact runtime versions and SHA-256 source identities are recorded."
   ],
-  "protection_manifest": "Replica of Issac‘s 2.5——Prediction influenced by net FD change /output/audit/protection_before.json",
+  "protection_manifest": "Replica of Issac‘s 2.5——Prediction influenced by net FD change/output/audit/protection_before.json",
   "randomness": "none",
   "indicator": "fd20",
   "indicator_label": "FD20",
-  "module_root": "Replica of Issac‘s 2.5——Prediction influenced by net FD change ",
+  "module_root": "Replica of Issac‘s 2.5——Prediction influenced by net FD change",
   "formula": "sum(FD[t-j], j=1..20)"
 }
