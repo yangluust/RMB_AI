@@ -141,9 +141,10 @@ The baseline within-period sequence is:
    Current prices do not change current policy.
 3. **Observation and filtering.** After markets clear, the policymaker
    observes $(S_t,E_t)$. Given the known $\lambda_t$, the basis reveals
-   $x_t$ and hence $D_t=M_t/x_t$. The two prices do not reveal the three
-   innovations or the contemporaneous decomposition into household,
-   foreign-investor, and noise-trader deposits.
+   $x_t$ and hence $D_t=M_t/x_t$. Given common-information expectations, (5) identifies
+   $d^f_t$ from the two prices. The prices do not reveal the three
+   innovations or the split of remaining deposits between households
+   and noise traders.
 4. **Policy updating.** The policymaker adds $(S_t,E_t)$ to
    $\mathcal I_t^P$, forms a posterior over the date-$t$ shocks, and sets
    $M_{t+1}=\bar xD_t$,
@@ -332,38 +333,41 @@ Because $c_t^*$ enters linearly in dollars, $\gamma$ is a dollar-valued
 liquidity coefficient rather than a unit-free weight. This is a cardinal
 normalization of utility and has no independent economic content.
 
-One CNH deposit costs $E_t/S_t$ dollars at $t$ and pays $R_t^dE_{t+1}/S_{t+1}$
-dollars at $t+1$. Its first-order condition equates the marginal liquidity
-service $\gamma/d^f_t$ to the expected dollar-return shortfall. Multiplying
-this condition by $R^{\$}S_t/E_t$ and using the expected basis peg gives, to
-first order,
+One CNH deposit costs $E_t/S_t$ dollars at $t$ and pays
+$R_t^dE_{t+1}/S_{t+1}$ dollars at $t+1$. Its exact first-order
+condition equates the marginal liquidity service to the expected
+dollar-return shortfall:
 
 $$
-R^{\$}\mathbb E_t^P
-\left[\frac{S_{t+1}}{S_t}\right]
--R(1-\psi_t)
-=\frac{\Gamma_t}{d^f_t},
-\qquad
-\Gamma_t\equiv\gamma R^{\$}\frac{S_t}{E_t}.
+\frac{E_t}{S_t}
+-\frac{R_t^d}{R^{\$}}\mathbb E_t^P
+ \left[\frac{E_{t+1}}{S_{t+1}}\right]
+=\frac{\gamma}{d_t^f}.
 $$
 
-The first term is the expected CNY return on a dollar bond. The second is the
-expected CNY return on a CNH deposit. Liquidity services allow the deposit to
-pay the return gap on the right. Using $S_t=\iota y_{NT}/c_{T,t}$ and
-$R=1/\beta$, and dividing by $R$, gives
+Multiplying by $R^{\$}S_t/E_t$ gives
+$R^{\$}-(R_t^d/E_t)\mathbb E_t^P[E_{t+1}S_t/S_{t+1}]
+=\Gamma_t/d_t^f$, where
+$\Gamma_t\equiv\gamma R^{\$}S_t/E_t$.
+Under the expected-basis peg, $R_t^d/E_t=R(1-\psi_t)$.
+Equation (2) gives $S_t/S_{t+1}=c_{T,t+1}/c_{T,t}$.
+Thus, dividing by $R=1/\beta$ yields the exact
+consumption form under that peg:
 
 $$
-\beta R^{\$}\mathbb E_t^P
-\left[\frac{c_{T,t}}{c_{T,t+1}}\right]-1
-=\frac{\Gamma_t}{R d^f_t}-\psi_t. \tag{5}
+\beta R^{\$}
+-\frac{1-\psi_t}{c_{T,t}}\,
+ \mathbb E_t^P\!\left[E_{t+1}c_{T,t+1}\right]
+=\frac{\Gamma_t}{R d_t^f}. \tag{5}
 $$
 
-Equation (5) is liquidity-adjusted UIP expressed through tradable consumption.
-The foreign liquidity premium $\Gamma_t/(R d^f_t)$ permits the CNH deposit to
-pay less than a dollar bond, while the bank intermediation cost $\psi_t$
-further lowers its return. All terms are unit-free. Unlike the primitive
-preference weight $\gamma$, $\Gamma_t$ moves with the dollar price of a
-CNH.
+Equation (5) is liquidity-adjusted UIP. The foreign liquidity weight
+$\Gamma_t$ changes with the dollar price of a CNH. The expectation
+retains the future basis and consumption together; replacing it with
+an expected inverse exchange-rate change or dropping the product of the
+steady-state return gap and expected appreciation changes the
+first-order response. Linearizing the exact condition around the
+expected-basis steady state gives (5') below.
 
 Noise-trader deposits $n_t$ are an exogenous, dollar-funded demand for CNH
 deposits.
@@ -431,8 +435,9 @@ shocks in (1). After clearing, the policymaker observes $(S_t,E_t)$ and knows
 its own settings. Inverting (3) recovers $x_t$, and therefore
 $D_t=M_t/x_t$, exactly.
 
-What remains hidden is the decomposition of that aggregate deposit stock and
-the three innovations behind it. The basis supplies one signal through
+Given the common-information expectation in (5), foreign-investor deposits
+are determined by the two prices. The household/noise split of the
+remaining deposits and the three innovations behind it remain hidden. The basis supplies one signal through
 offshore liquidity, while the onshore rate supplies a second through the
 balance of payments. These two prices cannot identify three simultaneous
 innovations. Section 3 characterizes this rank deficiency; Section 5 traces
@@ -479,7 +484,7 @@ stabilize the exchange rate.
 **Foreign deposit response.** Hold $x$, and hence $\psi$ and the deposit
 return $R^d$, fixed; then $E_t=1$ by (3). Full-information consumption is a
 martingale to first order, so
-$\mathbb E_t^{FI}[c_{T,t}/c_{T,t+1}]=1$. Equation (5), together with
+$\mathbb E_t^{FI}[c_{T,t+1}]/c_{T,t}=1$ to that order. Equation (5), together with
 $R=1/\beta$ and $R^d=R(1-\psi)$, then implies
 
 $$
@@ -1080,7 +1085,7 @@ channel out of the FX-leg derivation without changing its conclusion. Only
 the unanticipated deposit component remains in the basis:
 
 $$
-\widehat E_t\;\propto\;-\bigl(D_t-\mathbb E^P_{t-1}[D_t]\bigr),
+\widehat E_t\;\propto\;+\bigl(D_t-\mathbb E^P_{t-1}[D_t]\bigr),
 $$
 
 which by (3) is a CNH premium when $D_t$ exceeds its posterior mean. Under an

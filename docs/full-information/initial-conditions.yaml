@@ -1,0 +1,7 @@
+# Date -1 values; B and n may have either sign.
+B_dollar_minus_1: null
+S_minus_1: null
+d_foreign_minus_1: null
+n_minus_1: null
+R_deposit_minus_1: null
+M_minus_1: null           # needed only to report Delta M at date 0
