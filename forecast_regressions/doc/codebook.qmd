@@ -1,0 +1,855 @@
+---
+title: "Codebook: forecast regressions"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    toc-expand: 2
+    include-in-header:
+      text: |
+        <style>
+        #TOC ul.collapse { display: block !important; }
+        </style>
+---
+
+Raw files are in `raw_data`. Built files are in `cleaned_data`. Summary statistics below are computed from those files when this document is rendered.
+
+A row in a panel is an institution × target × fixing date, except where a table says otherwise. USD/CNY levels are RMB per USD. A basis point is $10000$ times a log difference.
+
+```{python}
+#| echo: false
+import pandas as pd
+from pathlib import Path
+
+RAW = Path("../raw_data")
+CLEAN = Path("../cleaned_data")
+
+
+def load_table(path):
+    return pd.read_csv(path, low_memory=False)
+
+
+def compute_summary(df):
+    rows = []
+    for col in df.columns:
+        series = df[col]
+        stats = {
+            "Variable": f"`{col}`",
+            "N": len(df),
+            "Missing": int(series.isna().sum()),
+            "Unique": int(series.nunique(dropna=True)),
+        }
+        numeric = pd.api.types.is_numeric_dtype(series) or pd.api.types.is_bool_dtype(series)
+        if numeric:
+            values = series.astype(float)
+            stats["Mean"] = f"{values.mean():.4g}"
+            stats["Std"] = f"{values.std():.4g}"
+            stats["Min"] = f"{values.min():.4g}"
+            stats["Max"] = f"{values.max():.4g}"
+        else:
+            stats["Mean"] = "-"
+            stats["Std"] = "-"
+            stats["Min"] = "-"
+            stats["Max"] = "-"
+        rows.append(stats)
+    return pd.DataFrame(rows)
+
+
+def show_dictionary(config, path):
+    print("\n### Keys\n")
+    print(f"- **Primary key:** {', '.join(f'`{k}`' for k in config['primary_key'])}")
+    if config.get("foreign_keys"):
+        print("- **Foreign keys:**")
+        for column, ref in config["foreign_keys"].items():
+            print(f"  - `{column}` → `{ref}`")
+    else:
+        print("- **Foreign keys:** none")
+    print("\n### Variables\n")
+    print("| Variable | Type | Unit | Description |")
+    print("|----------|------|------|-------------|")
+    for name, meta in config["variables"].items():
+        print(f"| `{name}` | {meta['type']} | {meta['unit']} | {meta['desc']} |")
+    print("\n### Summary statistics\n")
+    if path.exists():
+        frame = load_table(path)
+        print(compute_summary(frame).to_markdown(index=False))
+    else:
+        print("*The file is not in the folder.*")
+    print("\n---\n")
+```
+
+# Raw data
+
+## Overview
+
+```{python}
+#| echo: false
+overview = [
+    ("`bloomberg/*.csv`", "114 institution files, one schema", "one source row", len(list((RAW / "bloomberg").glob("*.csv")))),
+    ("`daily_fixing_event_panel_exposure_20bp.csv.gz`", "Packaged institution-target-day panel", "`date`, `company`, `target_id`", "file"),
+    ("`daily_fd_primary.csv`", "Daily fixing residual", "`fixing_date`", "file"),
+    ("`daily_controls.csv`", "Daily market and basket changes", "`date`", "file"),
+    ("`report_availability.csv.gz`", "Report levels and reference consensus", "`report_id`", "file"),
+    ("`daily_availability.csv.gz`", "Day-to-report map", "`date`, `company`, `target_id`", "file"),
+    ("`config/spline_basis_audit.csv`", "Recorded spline basis on an $L$ grid", "`L`", "file"),
+    ("`config/*.json`", "Four settings files", "—", 4),
+]
+rows = []
+for label, desc, key, kind in overview:
+    if kind == "file":
+        name = label.strip("`")
+        frame = load_table(RAW / name)
+        n = len(frame)
+    elif kind == 4:
+        n = 4
+    else:
+        n = kind
+    rows.append({"File": label, "Contents": desc, "Key": key, "Rows or files": n})
+pd.DataFrame(rows)
+```
+
+## `bloomberg/*.csv` {#bloomberg}
+
+One file per institution. Each file has the same five columns. A raw file can repeat a change date; [02_build_audited_panel.py](../code/clean/02_build_audited_panel.py) keeps one canonical row per institution, target, and change date.
+
+`ABNAmro.csv`, `AFEX.csv`, `AccionesyValores.csv`, `AdvancedCurrencyMarkets.csv`, `Ageas.csv`, `AusbilInvestmentManagementLimited.csv`, `AustraliaNewZealandBankingGroup.csv`, `BMOCapitalMarkets.csv`, `BMetzlerseelSohnCo.csv`, `BNPParibas.csv`, `BOCOMInternational.csv`, `BancoBilbaoVizcayaArgentaria.csv`, `BancoSantander.csv`, `BankJuliusBaer.csv`, `BankofAmericaMerrillLynch.csv`, `BankofNewYorkMellon.csv`, `BankofNewZealand.csv`, `Barclays.csv`, `BayerischeLandesbank.csv`, `BrownBrothersHarriman.csv`, `CIBBank.csv`, `CICC.csv`, `CIMB.csv`, `CambridgeGlobalPayments.csv`, `CanadianImperialBankofCommerce.csv`, `ChinaCITICBankInternational.csv`, `ChinaConstructionBankAsia.csv`, `ChinaMerchantsBank.csv`, `Cinkciarzpl.csv`, `Citigroup.csv`, `Commerzbank.csv`, `CommonwealthBankofAustralia.csv`, `CreditAgricoleCIB.csv`, `CreditSuisseGroup.csv`, `DNB.csv`, `DZBank.csv`, `DaiwaCapitalMarketsHongKongLtd.csv`, `DanskeBank.csv`, `DeutscheBank.csv`, `DomMaklerskiAFSSpzoo.csv`, `Ebury.csv`, `EmiratesNBD.csv`, `ErsteGroupBank.csv`, `EurobankCyprus.csv`, `ExmoorPartners.csv`, `GoldmanSachsGroup.csv`, `HBOS.csv`, `HIFXPLC.csv`, `HLBankSingapore.csv`, `HSBCHoldings.csv`, `Handelsbanken.csv`, `HongLeongBankBhd.csv`, `ICICIBank.csv`, `IDEAglobal.csv`, `INGFinancialMarkets.csv`, `IntesaSanpaolo.csv`, `Investec.csv`, `JPMorganChase.csv`, `JyskeBank.csv`, `KasikornBank.csv`, `KlarityFX.csv`, `KrungThaiBankPCL.csv`, `LGTBankSingaporeLtd.csv`, `LandesbankBadenWuerttemberg.csv`, `LloydsBankCommercialBanking.csv`, `MPSCapitalServices.csv`, `MUFG.csv`, `MacquarieBank.csv`, `MaybankSingapore.csv`, `MizuhoBank.csv`, `MonexEuropeLtd.csv`, `MonexUSACorp.csv`, `MorganStanley.csv`, `MouvementDesjardins.csv`, `NABBNZ.csv`, `NationalBankFinancial.csv`, `Natixis.csv`, `NatwestMarkets.csv`, `NomuraBankInternational.csv`, `NorddeutscheLandesbank.csv`, `NordeaBank.csv`, `OverseaChineseBankingCorp.csv`, `PKOBankPolski.csv`, `PNCFinancial.csv`, `ParadigmWealthManagement.csv`, `PrestigeEconomicsLLC.csv`, `RBCCapitalMarkets.csv`, `RHBBank.csv`, `RHBOSKSecurities.csv`, `Rabobank.csv`, `Raiffeisen.csv`, `RandMerchantBank.csv`, `ReelKapitalSecurities.csv`, `SCBSecurities.csv`, `SJSMarkets.csv`, `Scotiabank.csv`, `SiliconValleyBank.csv`, `SkandinaviskaEnskildaBanken.csv`, `SocieteGenerale.csv`, `StGeorgeBank.csv`, `StandardBankGroup.csv`, `StandardChartered.csv`, `Swedbank.csv`, `SwissquoteBank.csv`, `TDSecurities.csv`, `TMSBrokers.csv`, `ThaiMilitaryBank.csv`, `ThePrivateBank.csv`, `UBS.csv`, `UniCredit.csv`, `UnitedOverseasBank.csv`, `VTBCapital.csv`, `WellsFargo.csv`, `WestpacBanking.csv`.
+
+```{python}
+#| echo: false
+#| output: asis
+frames = [pd.read_csv(path) for path in sorted((RAW / "bloomberg").glob("*.csv"))]
+bloomberg = pd.concat(frames, ignore_index=True)
+config = {
+    "primary_key": ["company", "period", "change_date", "file"],
+    "foreign_keys": {},
+    "variables": {
+        "period": {"type": "string", "unit": "-", "desc": "Target label, `Q[1-4]-yy` or `yyyy`."},
+        "change_date": {"type": "date", "unit": "-", "desc": "Date of the forecast change."},
+        "change": {"type": "float", "unit": "RMB per USD", "desc": "Forecast level after the change."},
+        "file": {"type": "string", "unit": "-", "desc": "Snapshot date, stored as `mm-dd-yyyy`."},
+        "company": {"type": "string", "unit": "-", "desc": "Institution name."},
+    },
+}
+show_dictionary(config, RAW / "bloomberg" / "ABNAmro.csv")
+print("\nThe summary above is `ABNAmro.csv`, the same schema as the other 113 files. Stacked rows across 114 files:", len(bloomberg), ".\n")
+```
+
+## `daily_fixing_event_panel_exposure_20bp.csv.gz` {#event-panel}
+
+Packaged panel. This folder does not rebuild it. The fixing residual used later is not taken from the exposure columns at the bottom of this file.
+
+```{python}
+#| echo: false
+#| output: asis
+event_vars = {
+    "date": ("date", "-", "Fixing date of the row."),
+    "fixing_day_index": ("integer", "index", "Position of `date` on the packaged fixing calendar."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "event_panel_date": ("date", "-", "Panel date stored with the row."),
+    "forecast_level": ("float", "RMB per USD", "Institution forecast level."),
+    "forecast_log": ("float", "log", "Log forecast level."),
+    "canonical_source_period": ("string", "-", "Period label kept for this institution and target."),
+    "source_periods": ("string", "-", "Period labels that map to this target."),
+    "source_period_count": ("integer", "count", "How many of those labels there are."),
+    "cross_series_value_conflict": ("boolean", "-", "The labels disagree on the forecast value."),
+    "target_event_type": ("string", "-", "Whether the target is a quarter or a year."),
+    "target_year": ("integer", "year", "Year of the target."),
+    "target_quarter": ("integer", "quarter", "Quarter of the target, when the target is a quarter."),
+    "target_calendar_end": ("date", "-", "Calendar end of the target period."),
+    "target_fixing_date": ("date", "-", "Fixing date attached to the target."),
+    "target_fixing_day_index": ("integer", "index", "Calendar index of `target_fixing_date`."),
+    "pair_first_snapshot_date": ("date", "-", "First snapshot date for this institution and target."),
+    "pair_last_snapshot_date": ("date", "-", "Last snapshot date for this institution and target."),
+    "snapshot_on_or_after_target": ("boolean", "-", "A snapshot falls on or after the target date."),
+    "forecast_value_outlier_flag": ("boolean", "-", "Packaged outlier flag."),
+    "database_events_on_panel_day": ("integer", "count", "Database events on this panel day."),
+    "numerical_events_on_panel_day": ("integer", "count", "Numerical events on this panel day."),
+    "same_value_events_on_panel_day": ("integer", "count", "Same-value events on this panel day."),
+    "any_same_day_timing_ambiguous": ("boolean", "-", "Same-day events have ambiguous timing."),
+    "sample_entry_with_preexisting_forecast": ("boolean", "-", "The spell enters with a forecast already in place."),
+    "first_event_calendar_date": ("date", "-", "First event date in the spell."),
+    "last_event_calendar_date": ("date", "-", "Last event date in the spell."),
+    "any_vintage_conflict": ("boolean", "-", "Vintages disagree."),
+    "last_database_event_date": ("date", "-", "Date of the last database event."),
+    "forecast_level_lag1": ("float", "RMB per USD", "Forecast level on the previous panel day. Missing at entry."),
+    "forecast_log_lag1": ("float", "log", "Log forecast on the previous panel day."),
+    "first_report_on_panel_day": ("boolean", "-", "First report of the spell. These rows are not eligible revisions."),
+    "numerical_revision_today": ("boolean", "-", "The forecast level changed on this day."),
+    "inaction_today": ("boolean", "-", "The row is recorded as inaction."),
+    "revision_level_panel": ("float", "RMB per USD", "Change in the forecast level relative to the stored lag."),
+    "revision_log_panel": ("float", "log", "Change in the log forecast relative to the stored lag."),
+    "calendar_days_since_database_event": ("integer", "days", "Calendar days since the last database event."),
+    "horizon_fixing_days": ("integer", "fixing days", "Fixing days from the observation date to the target."),
+    "horizon_calendar_days": ("integer", "days", "Calendar days from the observation date to the target."),
+    "risk_set_observed": ("boolean", "-", "The row is in the observed risk set."),
+    "central_parity_usdcny": ("float", "RMB per USD", "Official USD/CNY fixing."),
+    "central_parity_log": ("float", "log", "Log official fixing."),
+    "central_parity_log_change": ("float", "log", "Daily change in the log official fixing."),
+    "central_parity_volatility_20d": ("float", "log", "20-day volatility of the official fixing."),
+    "close_label_date": ("date", "-", "Label date of the daily close."),
+    "px_close_1d": ("float", "RMB per USD", "Daily close."),
+    "px_close_1d_log": ("float", "log", "Log daily close."),
+    "px_close_1d_log_change": ("float", "log", "Daily change in the log close."),
+    "fixing_gap_log_vs_px_close_1d": ("float", "log", "Log gap between the fixing and the daily close."),
+    "px_close_1d_volatility_20d": ("float", "log", "20-day volatility of the close."),
+    "consensus_n": ("integer", "count", "Number of forecasts in the consensus."),
+    "consensus_level": ("float", "RMB per USD", "Consensus forecast level."),
+    "consensus_log_mean": ("float", "log", "Mean log consensus forecast."),
+    "loo_consensus_level": ("float", "RMB per USD", "Leave-one-out consensus level."),
+    "loo_consensus_log_mean": ("float", "log", "Leave-one-out mean log consensus."),
+    "loo_consensus_level_lag1": ("float", "RMB per USD", "Previous day's leave-one-out consensus level."),
+    "loo_consensus_log_mean_lag1": ("float", "log", "Previous day's leave-one-out mean log consensus."),
+    "pre_revision_consensus_gap_level": ("float", "RMB per USD", "Gap between the forecast and the pre-revision consensus, in levels."),
+    "pre_revision_consensus_gap_log": ("float", "log", "Same gap in logs. This becomes $G$ on the parent."),
+    "abs_pre_revision_consensus_gap_log": ("float", "log", "Absolute log gap."),
+    "central_parity_usdcny_lag1_fixing_day": ("float", "RMB per USD", "Official fixing on the previous fixing day."),
+    "central_parity_log_change_lag1_fixing_day": ("float", "log", "Lagged daily change in the log official fixing."),
+    "central_parity_volatility_20d_lag1_fixing_day": ("float", "log", "Lagged 20-day fixing volatility."),
+    "px_close_1d_lag1_fixing_day": ("float", "RMB per USD", "Close on the previous fixing day."),
+    "px_close_1d_log_change_lag1_fixing_day": ("float", "log", "Lagged daily log change in the close."),
+    "px_close_1d_volatility_20d_lag1_fixing_day": ("float", "log", "Lagged 20-day close volatility. This becomes `vol_z`."),
+    "fixing_gap_log_vs_px_close_1d_lag1_fixing_day": ("float", "log", "Lagged log gap between the fixing and the close."),
+    "fixing_change_bp": ("float", "bp", "Change in the fixing."),
+    "material_fixing_adjustment_20bp": ("integer", "0/1", "1 when the fixing move is material at the 20 bp threshold."),
+    "material_fixing_component_log_20bp": ("float", "log", "Signed log piece counted at that threshold."),
+    "previous_forecast_reset_fixing_day_index": ("integer", "index", "Calendar index of the previous forecast reset. This is $r$ in the cumulative sum."),
+    "previous_forecast_reset_date": ("date", "-", "Date of that reset."),
+    "exposure_interval_observed": ("integer", "0/1", "1 when the packaged exposure interval is observed."),
+    "exposure_interval_left_censored": ("integer", "0/1", "1 when that interval is left-censored."),
+    "fixing_days_since_previous_forecast_reset": ("integer", "fixing days", "Spell length. This becomes $L$."),
+    "cum_material_fixing_exposure_20bp_log_tm2": ("float", "log", "Packaged signed exposure through $t-2$. Not used to build `cumulative_fd`."),
+    "cum_material_fixing_exposure_20bp_bp_tm2": ("float", "bp", "Same exposure in bp, through $t-2$."),
+    "cum_abs_material_fixing_exposure_20bp_log_tm2": ("float", "log", "Absolute exposure through $t-2$."),
+    "cum_material_fixing_count_20bp_tm2": ("integer", "count", "Count of material moves through $t-2$."),
+    "cum_material_fixing_exposure_20bp_log_tm1": ("float", "log", "Signed exposure through $t-1$."),
+    "cum_material_fixing_exposure_20bp_bp_tm1": ("float", "bp", "Signed exposure in bp through $t-1$."),
+    "cum_abs_material_fixing_exposure_20bp_log_tm1": ("float", "log", "Absolute exposure through $t-1$."),
+    "cum_material_fixing_count_20bp_tm1": ("integer", "count", "Count of material moves through $t-1$."),
+    "cum_material_fixing_exposure_20bp_log_t0": ("float", "log", "Signed exposure through $t$."),
+    "cum_material_fixing_exposure_20bp_bp_t0": ("float", "bp", "Signed exposure in bp through $t$."),
+    "cum_abs_material_fixing_exposure_20bp_log_t0": ("float", "log", "Absolute exposure through $t$."),
+    "cum_material_fixing_count_20bp_t0": ("integer", "count", "Count of material moves through $t$."),
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in event_vars.items()},
+}, RAW / "daily_fixing_event_panel_exposure_20bp.csv.gz")
+```
+
+## `daily_fd_primary.csv` {#daily-fd}
+
+One row per fixing date. The primary residual is actual log fixing minus model-implied log fixing.
+
+$$
+\mathrm{daily\_fd\_log}=\log(\text{actual fixing})-\log(\text{model-implied fixing}),\qquad
+\mathrm{daily\_fd\_bp}=10000\times\mathrm{daily\_fd\_log}.
+$$
+
+The `_base` columns are the residual before the fill that produces the primary. Short-segment fills and interpolated dates are marked on the row. Those fills use information that is not available in real time.
+
+```{python}
+#| echo: false
+#| output: asis
+fd_vars = {
+    "fixing_date": ("date", "-", "Fixing date."),
+    "actual_fixing_usdcny": ("float", "RMB per USD", "Official USD/CNY fixing."),
+    "previous_fixing_date": ("date", "-", "Previous fixing date."),
+    "previous_fixing_usdcny": ("float", "RMB per USD", "Official fixing on that date."),
+    "regime": ("string", "-", "Fixing regime of the date."),
+    "regime_segment_id": ("string", "-", "Segment within the regime."),
+    "predicted_fixing_usdcny_base": ("float", "RMB per USD", "Model-implied fixing before the primary fill."),
+    "predicted_fixing_usdcny": ("float", "RMB per USD", "Model-implied fixing used in the primary residual."),
+    "daily_fd_log_base": ("float", "log", "Log residual before the primary fill."),
+    "daily_fd_bp_base": ("float", "bp", "That residual in bp."),
+    "daily_fd_log": ("float", "log", "Primary log residual."),
+    "daily_fd_bp": ("float", "bp", "Primary residual in bp."),
+    "is_interpolated": ("boolean", "-", "The primary value is interpolated."),
+    "fd_origin": ("string", "-", "Which construction supplied the primary value."),
+    "base_information_available_fixing_date": ("date", "-", "Information date of the base residual."),
+    "information_available_fixing_date": ("date", "-", "Information date of the primary residual."),
+    "uses_future_anchor": ("boolean", "-", "The fill uses a later anchor."),
+    "case_id": ("string", "-", "Fill case."),
+    "missing_reason_before": ("string", "-", "Why the value was missing before the fill."),
+    "anchor_left_date": ("date", "-", "Left anchor date."),
+    "anchor_right_date": ("date", "-", "Right anchor date."),
+    "anchor_left_information_date": ("date", "-", "Information date of the left anchor."),
+    "anchor_right_information_date": ("date", "-", "Information date of the right anchor."),
+    "anchor_left_prediction_usdcny": ("float", "RMB per USD", "Predicted fixing at the left anchor."),
+    "anchor_right_prediction_usdcny": ("float", "RMB per USD", "Predicted fixing at the right anchor."),
+    "weight_right": ("float", "-", "Weight on the right anchor."),
+    "anchor_span_calendar_days": ("integer", "days", "Calendar days between the anchors."),
+    "anchor_left_origin": ("string", "-", "Origin of the left anchor."),
+    "anchor_right_origin": ("string", "-", "Origin of the right anchor."),
+    "is_short_segment_fill": ("boolean", "-", "The value is a short-segment fill."),
+}
+show_dictionary({
+    "primary_key": ["fixing_date"],
+    "foreign_keys": {},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in fd_vars.items()},
+}, RAW / "daily_fd_primary.csv")
+```
+
+## `daily_controls.csv` {#daily-controls}
+
+One row per date. The parent uses `market_daily_log_change` and `basket_log_change`. The other columns are lags and source dates stored with those series.
+
+```{python}
+#| echo: false
+#| output: asis
+ctl_vars = {
+    "date": ("date", "-", "Fixing date."),
+    "fixing_day_index": ("integer", "index", "Position on the controls calendar."),
+    "px_close_1d": ("float", "RMB per USD", "Daily close."),
+    "close_label_date": ("date", "-", "Label date of the close."),
+    "px_close_1d_log_change": ("float", "log", "Log change in the close."),
+    "basket_log_change": ("float", "log", "Log change in the basket. Missing days are set to 0 inside $B_{21}$."),
+    "basket_source_predictor_date": ("date", "-", "Predictor date of the basket change."),
+    "daily_fd_log": ("float", "log", "Daily fixing residual copied onto this file."),
+    "fd_origin": ("string", "-", "Origin of that residual."),
+    "information_available_fixing_date": ("date", "-", "Information date of that residual."),
+    "is_interpolated": ("boolean", "-", "The residual is interpolated."),
+    "is_short_segment_fill": ("boolean", "-", "The residual is a short-segment fill."),
+    "uses_future_anchor": ("boolean", "-", "The residual uses a later anchor."),
+    "previous_fixing_date": ("date", "-", "Previous fixing date."),
+    "second_previous_fixing_date": ("date", "-", "Fixing date before that."),
+    "market_daily_log_change": ("float", "log", "Market log change $r^{\\mathrm{mkt}}$ used in $R_{21}$."),
+    "fd_previous_log": ("float", "log", "Lagged daily fixing residual."),
+    "market_previous_log_change": ("float", "log", "Lagged market log change."),
+    "basket_previous_log_change": ("float", "log", "Lagged basket log change."),
+    "fd_previous_fd_origin": ("string", "-", "Origin of the lagged residual."),
+    "fd_previous_information_available_fixing_date": ("date", "-", "Information date of the lagged residual."),
+    "fd_previous_is_interpolated": ("boolean", "-", "The lagged residual is interpolated."),
+    "fd_previous_is_short_segment_fill": ("boolean", "-", "The lagged residual is a short-segment fill."),
+    "fd_previous_uses_future_anchor": ("boolean", "-", "The lagged residual uses a later anchor."),
+    "basket_previous_source_predictor_date": ("date", "-", "Predictor date of the lagged basket change."),
+    "market_previous_source_label_date": ("date", "-", "Label date of the lagged market change."),
+    "market_second_previous_source_label_date": ("date", "-", "Label date two market changes back."),
+    "fd_source_date": ("date", "-", "Source date of the fixing residual."),
+    "market_source_end_date": ("date", "-", "End date of the market source."),
+    "basket_source_end_date": ("date", "-", "End date of the basket source."),
+    "fd_uses_information_after_signal_date": ("boolean", "-", "The residual uses information after the signal date."),
+    "fd_uses_information_after_observation_date": ("boolean", "-", "The residual uses information after the observation date."),
+}
+show_dictionary({
+    "primary_key": ["date"],
+    "foreign_keys": {},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in ctl_vars.items()},
+}, RAW / "daily_controls.csv")
+```
+
+## `report_availability.csv.gz` {#report-availability}
+
+One row per report. The cleaned parent reads `raw_report_level`, `reference_consensus`, and `report_id`. It does not read the stored `c` or the stored `cleaned_forecast_level`.
+
+```{python}
+#| echo: false
+#| output: asis
+rep_vars = {
+    "date": ("date", "-", "Report date."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "raw_report_level": ("float", "RMB per USD", "Raw report level $f$."),
+    "database_events_on_panel_day": ("integer", "count", "Database events on the panel day."),
+    "numerical_events_on_panel_day": ("integer", "count", "Numerical events on the panel day."),
+    "sample_entry_with_preexisting_forecast": ("boolean", "-", "The spell enters with a forecast already in place."),
+    "first_event_calendar_date": ("date", "-", "First event date."),
+    "last_event_calendar_date": ("date", "-", "Last event date."),
+    "last_database_event_date": ("date", "-", "Last database-event date."),
+    "first_report_on_panel_day": ("boolean", "-", "First report of the spell."),
+    "horizon_fixing_days": ("integer", "fixing days", "Horizon of the report."),
+    "source_panel_row_id": ("integer", "-", "Row id on the source panel."),
+    "raw_net_state_change": ("float", "-", "Stored net change in the raw state."),
+    "report_id": ("string", "-", "Report identifier."),
+    "previous_report_id": ("string", "-", "Previous report identifier."),
+    "conversion_requested": ("boolean", "-", "A cleaned conversion was requested."),
+    "conversion_report_cutoff_date": ("date", "-", "Cutoff date of that conversion."),
+    "report_cutoff_origin": ("string", "-", "Origin of the cutoff."),
+    "reference_date": ("date", "-", "Date of the reference consensus."),
+    "reference_consensus": ("float", "RMB per USD", "Reference consensus $F$."),
+    "reference_n": ("integer", "count", "Forecasts in the reference consensus."),
+    "reference_origin": ("string", "-", "Origin of the reference consensus."),
+    "c_anchor_date": ("date", "-", "Anchor date of the stored weight estimate."),
+    "c_window_start": ("date", "-", "Start of the stored estimation window."),
+    "c_window_end_exclusive": ("date", "-", "End of that window, exclusive."),
+    "c_history_complete": ("boolean", "-", "The stored window has a complete history."),
+    "c_window_updates": ("integer", "count", "Updates inside the stored window."),
+    "c_estimation_status": ("string", "-", "Status of the stored weight estimate."),
+    "c": ("float", "-", "Consensus weight stored on this file. The build uses $0.4221$ instead."),
+    "c_last_training_observation_date": ("date", "-", "Last training date of the stored estimate."),
+    "c_ci95_lower": ("float", "-", "Lower end of the stored 95 percent interval."),
+    "c_ci95_upper": ("float", "-", "Upper end of that interval."),
+    "c_standard_error": ("float", "-", "Standard error of the stored weight."),
+    "c_clusters": ("integer", "count", "Clusters in the stored estimate."),
+    "c_anchor_updates": ("integer", "count", "Updates at the stored anchor."),
+    "c_future_updates": ("integer", "count", "Updates after the stored anchor."),
+    "horizon_extrapolation": ("boolean", "-", "The horizon was extrapolated."),
+    "missing_c": ("boolean", "-", "The stored weight is missing."),
+    "missing_reference": ("boolean", "-", "The reference consensus is missing."),
+    "timing_valid": ("boolean", "-", "The stored timing check passed."),
+    "c_uses_future_observations": ("boolean", "-", "The stored estimate uses later observations."),
+    "c_uses_anchor_observations": ("boolean", "-", "The stored estimate uses the anchor observations."),
+    "conversion_status": ("string", "-", "Status of the stored conversion."),
+    "cleaned_forecast_level": ("float", "RMB per USD", "Cleaned level stored on this file. The build recomputes $b$ and does not read this column."),
+    "adjustment_level": ("float", "RMB per USD", "Stored adjustment. The build does not read this column."),
+}
+show_dictionary({
+    "primary_key": ["report_id"],
+    "foreign_keys": {},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in rep_vars.items()},
+}, RAW / "report_availability.csv.gz")
+```
+
+`date`, `company`, and `target_id` are also unique on this file.
+
+## `daily_availability.csv.gz` {#daily-availability}
+
+One row per institution, target, and fixing date. It attaches the held report to the day. `report_id` repeats across days.
+
+```{python}
+#| echo: false
+#| output: asis
+day_vars = {
+    "date": ("date", "-", "Fixing date."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "source_panel_row_id": ("integer", "-", "Row id on the source panel."),
+    "report_id": ("string", "-", "Report held on this day."),
+    "report_date": ("date", "-", "Date of that report."),
+    "horizon_fixing_days": ("integer", "fixing days", "Horizon on this day."),
+    "eligible": ("boolean", "-", "The day is eligible in the availability file."),
+    "revision_event_audited": ("integer", "0/1", "Audited revision indicator stored on this file."),
+    "level_available": ("boolean", "-", "A report level is available."),
+    "conversion_status": ("string", "-", "Status of the stored conversion."),
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {"report_id": "report_availability.csv.gz"},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in day_vars.items()},
+}, RAW / "daily_availability.csv.gz")
+```
+
+## `config`
+
+| File | What it supplies |
+|---|---|
+| [behavior_fe.json](../raw_data/config/behavior_fe.json) | Horizon cap $252$, the risk-set rule, quarter fixed effects from `date`, and horizon bins of $21$ and $5$ fixing days. |
+| [baseline_common.json](../raw_data/config/baseline_common.json) | Packaged sample labels. The audited-panel build checks only that the horizon cap is $252$. |
+| [knots.json](../raw_data/config/knots.json) | Bartlett bandwidth $21$, the recorded long-run variance, the primary multiplier $1.96$, sensitivity multipliers $1.5$, $2.0$, $2.58$, and spline knots $10,30,70,150$. |
+| [diagnostics.json](../raw_data/config/diagnostics.json) | Original paths and the parent window 2017-01-04 to 2021-12-31. The build scripts do not read it. |
+| [spline_basis_audit.csv](../raw_data/config/spline_basis_audit.csv) | An $L$ grid and the five recorded basis columns. |
+
+```{python}
+#| echo: false
+#| output: asis
+show_dictionary({
+    "primary_key": ["L"],
+    "foreign_keys": {},
+    "variables": {
+        "L": {"type": "float", "unit": "fixing days", "desc": "Spell length on the audit grid."},
+        "L_spline_1": {"type": "float", "unit": "-", "desc": "First recorded natural-cubic column."},
+        "L_spline_2": {"type": "float", "unit": "-", "desc": "Second column."},
+        "L_spline_3": {"type": "float", "unit": "-", "desc": "Third column."},
+        "L_spline_4": {"type": "float", "unit": "-", "desc": "Fourth column."},
+        "L_spline_5": {"type": "float", "unit": "-", "desc": "Fifth column."},
+    },
+}, RAW / "config" / "spline_basis_audit.csv")
+```
+
+# Cleaned data
+
+The build order is the fixed-effects panel, the audited panel, the cumulative fixing deviation, the M2 parent, the cleaned parent, then the two regressor files.
+
+## `behavior_fe_panel_h252.csv.gz` {#behavior-fe}
+
+**Input.** `daily_fixing_event_panel_exposure_20bp.csv.gz` and [behavior_fe.json](../raw_data/config/behavior_fe.json).
+
+**Procedure.** Keep rows with horizon $h\le 252$ and `risk_set_observed`.
+
+$$
+\mathrm{revision\_event}=1\{\text{numerical revision today}\}.
+$$
+
+$$
+\mathrm{horizon\_month\_21d}=\lceil h/21\rceil,\qquad \mathrm{horizon\_week\_5d}=\lceil h/5\rceil.
+$$
+
+`decision_quarter` is the calendar quarter of `date`, and `decision_year` is its year. The four id columns are codes $0,1,\ldots$ of the sorted values of institution, quarter, and the two horizon bins.
+
+**Output.** `cleaned_data/behavior_fe_panel_h252.csv.gz`. Every event-panel column is kept. The columns below are added.
+
+**Script.** [01_build_fe_panel.py](../code/clean/01_build_fe_panel.py).
+
+```{python}
+#| echo: false
+#| output: asis
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {"date, company, target_id": "daily_fixing_event_panel_exposure_20bp.csv.gz"},
+    "variables": {
+        "revision_event": {"type": "integer", "unit": "0/1", "desc": "1 on a numerical revision day."},
+        "decision_year": {"type": "integer", "unit": "year", "desc": "Calendar year of `date`."},
+        "decision_quarter": {"type": "string", "unit": "-", "desc": "Calendar quarter of `date`, such as `2017Q1`."},
+        "horizon_month_21d": {"type": "integer", "unit": "bin", "desc": "$\\lceil h/21\\rceil$."},
+        "horizon_week_5d": {"type": "integer", "unit": "bin", "desc": "$\\lceil h/5\\rceil$."},
+        "institution_fe_id": {"type": "integer", "unit": "-", "desc": "Code of `company`."},
+        "time_fe_quarter_id": {"type": "integer", "unit": "-", "desc": "Code of `decision_quarter`."},
+        "horizon_month_21d_fe_id": {"type": "integer", "unit": "-", "desc": "Code of the 21-day horizon bin."},
+        "horizon_week_5d_fe_id": {"type": "integer", "unit": "-", "desc": "Code of the 5-day horizon bin."},
+    },
+}, CLEAN / "behavior_fe_panel_h252.csv.gz")
+```
+
+The summary covers the inherited event-panel columns as well.
+
+## `audited_distribution_panel.csv.gz` {#audited-panel}
+
+**Input.** The fixed-effects panel and `bloomberg/*.csv`. [baseline_common.json](../raw_data/config/baseline_common.json) is checked for a horizon cap of $252$ and is not otherwise applied.
+
+**Procedure.** A quarterly label `Q[1-4]-yy` maps to the quarter-end date, and a year `yyyy` maps to 31 December of that year. Within an institution and period, the last snapshot on a change date is kept. If a quarter label and a year label share a target date, the quarter label is kept.
+
+On the first panel date, a row with no stored lag, a preexisting forecast, and not a first report takes the last Bloomberg forecast for that institution and target before that date. Call that level $F^{\mathrm{warmup}}$.
+
+$$
+F^{a}_{t-1}=
+\begin{cases}
+F^{\mathrm{warmup}} & \text{when the lag is recovered},\\
+F_{t-1} & \text{when the lag is already stored}.
+\end{cases}
+$$
+
+When both the current level and $F^{a}_{t-1}$ exist,
+
+$$
+\mathrm{revision\_bp\_audited}=10000\left(\log F_t-\log F^{a}_{t-1}\right).
+$$
+
+First reports stay ineligible.
+
+**Output.** `cleaned_data/audited_distribution_panel.csv.gz`.
+
+**Script.** [02_build_audited_panel.py](../code/clean/02_build_audited_panel.py).
+
+```{python}
+#| echo: false
+#| output: asis
+aud_vars = {
+    "date": ("date", "-", "Fixing date."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "forecast_level": ("float", "RMB per USD", "Current forecast level $F_t$."),
+    "database_events_on_panel_day": ("integer", "count", "Database events on this day."),
+    "numerical_events_on_panel_day": ("integer", "count", "Numerical events on this day."),
+    "same_value_events_on_panel_day": ("integer", "count", "Same-value events on this day."),
+    "any_same_day_timing_ambiguous": ("boolean", "-", "Same-day timing is ambiguous."),
+    "sample_entry_with_preexisting_forecast": ("boolean", "-", "Entry with a forecast already in place."),
+    "forecast_level_lag1": ("float", "RMB per USD", "Stored lag, before the warmup fill."),
+    "forecast_log_lag1": ("float", "log", "Log of that stored lag."),
+    "first_report_on_panel_day": ("boolean", "-", "First report. Not eligible."),
+    "revision_level_panel": ("float", "RMB per USD", "Level change against the stored lag."),
+    "revision_log_panel": ("float", "log", "Log change against the stored lag."),
+    "horizon_fixing_days": ("integer", "fixing days", "Horizon $h$."),
+    "risk_set_observed": ("boolean", "-", "Risk set observed."),
+    "revision_event": ("integer", "0/1", "Numerical revision indicator from the fixed-effects panel."),
+    "decision_quarter": ("string", "-", "Calendar quarter of `date`."),
+    "horizon_month_21d": ("integer", "bin", "$\\lceil h/21\\rceil$."),
+    "warmup_prior_level": ("float", "RMB per USD", "Last pre-sample Bloomberg level, when used."),
+    "warmup_prior_date": ("date", "-", "Date of that Bloomberg level."),
+    "forecast_level_prior_audited": ("float", "RMB per USD", "$F^{a}_{t-1}$."),
+    "lag_recovered": ("boolean", "-", "The prior was filled from Bloomberg."),
+    "eligible": ("boolean", "-", "Both the current level and the audited prior exist."),
+    "revision_event_audited": ("integer", "0/1", "1 when the two levels differ. Missing if ineligible."),
+    "revision_level_audited": ("float", "RMB per USD", "$F_t-F^{a}_{t-1}$. Missing if ineligible."),
+    "revision_bp_audited": ("float", "bp", "$10000(\\log F_t-\\log F^{a}_{t-1})$."),
+    "event_changed_by_audit": ("boolean", "-", "An eligible row whose revision indicator changed."),
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {"date, company, target_id": "behavior_fe_panel_h252.csv.gz"},
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in aud_vars.items()},
+}, CLEAN / "audited_distribution_panel.csv.gz")
+```
+
+## `cumulative_fd_panel.csv.gz` {#cumulative-fd}
+
+**Input.** From the event panel: `date`, `company`, `target_id`, `horizon_fixing_days`, `fixing_day_index`, `previous_forecast_reset_fixing_day_index`. From `daily_fd_primary.csv`: `daily_fd_log`.
+
+**Procedure.** Keep $h\le 252$. Let $r$ be the reset index and $t$ the observation index.
+
+$$
+\mathrm{cumulative\_fd\_log}=\sum_{r<\tau\le t-1}\mathrm{daily\_fd\_log}_{\tau},\qquad
+\mathrm{cumulative\_fd\_bp}=10000\times\mathrm{cumulative\_fd\_log}.
+$$
+
+The sum is missing if there is no reset, or if any day in the interval is missing. A missing day is not filled with zero.
+
+**Output.** `cleaned_data/cumulative_fd_panel.csv.gz`.
+
+**Script.** [03_build_cumulative_fd.py](../code/clean/03_build_cumulative_fd.py).
+
+```{python}
+#| echo: false
+#| output: asis
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {
+        "date, company, target_id": "daily_fixing_event_panel_exposure_20bp.csv.gz",
+        "date": "daily_fd_primary.csv",
+    },
+    "variables": {
+        "date": {"type": "date", "unit": "-", "desc": "Fixing date."},
+        "company": {"type": "string", "unit": "-", "desc": "Institution."},
+        "target_id": {"type": "date", "unit": "-", "desc": "Forecast target date."},
+        "cumulative_fd_log": {"type": "float", "unit": "log", "desc": "Net sum of daily log residuals since the reset, through $t-1$."},
+        "cumulative_fd_bp": {"type": "float", "unit": "bp", "desc": "$10000$ times the log sum."},
+    },
+}, CLEAN / "cumulative_fd_panel.csv.gz")
+```
+
+## `parent_diagnostics.csv.gz` {#parent}
+
+**Input.** The audited panel, the fixed-effects panel, the cumulative panel, `daily_fd_bp` from `daily_fd_primary.csv`, and `market_daily_log_change` and `basket_log_change` from `daily_controls.csv`.
+
+**Procedure.** Keep 2017-01-04 through 2021-12-31, $h\le 252$, and rows whose current and audited prior levels are both positive.
+
+$$
+Y=10000\left(\log F_t-\log F^{a}_{t-1}\right),\quad
+Du=1\{Y>0\},\quad Dd=1\{Y<0\},\quad D=1\{|Y|>10^{-12}\}.
+$$
+
+$$
+Z=\mathrm{cumulative\_fd\_bp}/100,\quad Z^{+}=\max(Z,0),\quad Z^{-}=\max(-Z,0).
+$$
+
+$$
+Z^{\mathrm{daily}}_{t}=\mathrm{daily\_fd\_bp}_{t-1}/100.
+$$
+
+$$
+G=100\times\mathrm{pre\_revision\_consensus\_gap\_log}.
+$$
+
+With a 21-day sum that ends at $t-1$, and a missing basket day set to $0$ before its sum,
+
+$$
+R_{21,t}=100\sum_{j=1}^{21} r^{\mathrm{mkt}}_{t-j},\qquad
+B_{21,t}=100\sum_{j=1}^{21} r^{\mathrm{bsk}}_{t-j}.
+$$
+
+Positive and negative parts are $\max(\cdot,0)$ and $\max(-\cdot,0)$. Lagged 20-day close volatility $v_{t-1}$ is standardized across distinct fixing dates, with divisor $n$:
+
+$$
+\mathrm{vol\_z}=(v_{t-1}-\bar v)/s_v,\qquad \mathrm{prior\_log}=\log F^{a}_{t-1}.
+$$
+
+$L$ is fixing days since the previous reset. Its bins are right-closed at $0,10,15,21,42,63,105,147,\infty$, labeled `1-10` through `148+`. `base_sample` requires $Z$, $G$, `prior_log`, `vol_z`, $R_{21}$, and $B_{21}$. `common_sample` also requires a bin and $Z^{\mathrm{daily}}$.
+
+**Output.** `cleaned_data/parent_diagnostics.csv.gz`. The check file is `parent_audit.json`.
+
+**Script.** [04_build_m2_parent.py](../code/clean/04_build_m2_parent.py).
+
+```{python}
+#| echo: false
+#| output: asis
+parent_vars = {
+    "date": ("date", "-", "Fixing date."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "decision_quarter": ("string", "-", "Calendar quarter of `date`."),
+    "horizon_bin": ("integer", "bin", "$\\lceil h/21\\rceil$."),
+    "horizon_fixing_days": ("integer", "fixing days", "Horizon $h$."),
+    "Y": ("float", "bp", "Raw log revision."),
+    "D": ("integer", "0/1", "1 when $|Y|>10^{-12}$."),
+    "Du": ("integer", "0/1", "1 when $Y>0$."),
+    "Dd": ("integer", "0/1", "1 when $Y<0$."),
+    "prior_log": ("float", "log", "$\\log F^{a}_{t-1}$."),
+    "Zcum": ("float", "100 bp", "$Z$."),
+    "Zcumplus": ("float", "100 bp", "$Z^{+}$."),
+    "Zcumminus": ("float", "100 bp", "$Z^{-}$."),
+    "Zdaily": ("float", "100 bp", "$Z^{\\mathrm{daily}}$."),
+    "Zdailyplus": ("float", "100 bp", "Positive part of $Z^{\\mathrm{daily}}$."),
+    "Zdailyminus": ("float", "100 bp", "Negative part of $Z^{\\mathrm{daily}}$."),
+    "L": ("float", "fixing days", "Spell length."),
+    "Lbin": ("string", "-", "Bin of $L$."),
+    "G": ("float", "100 x log", "$100$ times the pre-revision consensus gap."),
+    "Gplus": ("float", "100 x log", "Positive part of $G$."),
+    "Gminus": ("float", "100 x log", "Negative part of $G$."),
+    "R21": ("float", "100 x log", "Lagged 21-day market log change."),
+    "Rplus": ("float", "100 x log", "Positive part of $R_{21}$."),
+    "Rminus": ("float", "100 x log", "Negative part of $R_{21}$."),
+    "B21": ("float", "100 x log", "Lagged 21-day basket log change."),
+    "Bplus": ("float", "100 x log", "Positive part of $B_{21}$."),
+    "Bminus": ("float", "100 x log", "Negative part of $B_{21}$."),
+    "vol_z": ("float", "-", "Standardized lagged close volatility."),
+    "basket_zero_filled": ("boolean", "-", "The 21-day basket window contains a missing day."),
+    "bsk_missing_days": ("float", "days", "Missing basket days in that window."),
+    "mkt_missing_days": ("float", "days", "Missing market days in that window."),
+    "fd_missing_days": ("float", "days", "Missing fixing-residual days in that window."),
+    "base_sample": ("boolean", "-", "$Z$, $G$, prior, volatility, $R_{21}$, and $B_{21}$ are all present."),
+    "lbin_ok": ("boolean", "-", "$L$ falls in a bin."),
+    "zdaily_ok": ("boolean", "-", "$Z^{\\mathrm{daily}}$ is present."),
+    "common_sample": ("boolean", "-", "`base_sample`, `lbin_ok`, and `zdaily_ok`."),
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {
+        "date, company, target_id": "audited_distribution_panel.csv.gz",
+        "date": "daily_fd_primary.csv",
+    },
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in parent_vars.items()},
+}, CLEAN / "parent_diagnostics.csv.gz")
+```
+
+## `cleaned_m2_parent.csv.gz` {#cleaned-parent}
+
+**Input.** `parent_diagnostics.csv.gz`, `raw_report_level` and `reference_consensus` from `report_availability.csv.gz`, and the day-to-report map in `daily_availability.csv.gz`.
+
+**Procedure.** With weight $c=0.4221$,
+
+$$
+b=\frac{f-cF}{1-c}.
+$$
+
+$b$ is missing when $F$ is missing. Inside an institution-target spell, $b_{t-1}$ is the previous fixing day's cleaned level.
+
+$$
+Y^{\mathrm{clean}}=10000\left(\log b_t-\log b_{t-1}\right),\qquad
+\mathrm{cleaned\_prior\_log}=\log b_{t-1}.
+$$
+
+$$
+Du_{\mathrm{clean}}=1\{Y^{\mathrm{clean}}>0\},\qquad Dd_{\mathrm{clean}}=1\{Y^{\mathrm{clean}}<0\},
+$$
+
+defined when both cleaned levels exist. On a raw revision, `direction_changed` is $1$ when $Y$ and $Y^{\mathrm{clean}}$ have different signs.
+
+**Output.** `cleaned_data/cleaned_m2_parent.csv.gz`. Parent columns are unchanged. The check file is `cleaned_parent_audit.json`.
+
+**Script.** [05_build_cleaned_parent.py](../code/clean/05_build_cleaned_parent.py).
+
+```{python}
+#| echo: false
+#| output: asis
+clean_vars = {
+    "report_id": ("string", "-", "Report held on this day."),
+    "cleaned_report_level": ("float", "RMB per USD", "Cleaned level $b_t$."),
+    "cleaned_prior_level": ("float", "RMB per USD", "Previous day's cleaned level $b_{t-1}$."),
+    "raw_report_level": ("float", "RMB per USD", "Raw report level $f_t$."),
+    "raw_prior_level": ("float", "RMB per USD", "Previous day's raw report level."),
+    "cleaned_forecast_level": ("float", "RMB per USD", "Same value as `cleaned_report_level`."),
+    "cleaned_prior_log": ("float", "log", "$\\log b_{t-1}$."),
+    "cleaned_revision_bp": ("float", "bp", "$Y^{\\mathrm{clean}}$."),
+    "raw_revision_check_bp": ("float", "bp", "$10000(\\log f_t-\\log f_{t-1})$, from the availability file."),
+    "cleaned_available": ("boolean", "-", "Both $b_t$ and $b_{t-1}$ exist."),
+    "Du_clean": ("float", "0/1", "1 when $Y^{\\mathrm{clean}}>0$. Missing when unavailable."),
+    "Dd_clean": ("float", "0/1", "1 when $Y^{\\mathrm{clean}}<0$. Missing when unavailable."),
+    "direction_changed": ("float", "0/1", "1 when a raw revision changes sign after cleaning."),
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {
+        "date, company, target_id": "parent_diagnostics.csv.gz",
+        "report_id": "report_availability.csv.gz",
+    },
+    "variables": {k: {"type": a, "unit": b, "desc": c} for k, (a, b, c) in clean_vars.items()},
+}, CLEAN / "cleaned_m2_parent.csv.gz")
+```
+
+The summary also includes the unchanged parent columns.
+
+## `regressors_raw.csv.gz` and `regressors_cleaned.csv.gz` {#regressors}
+
+**Input.** `parent_diagnostics.csv.gz` or `cleaned_m2_parent.csv.gz`, [knots.json](../raw_data/config/knots.json), [spline_basis_audit.csv](../raw_data/config/spline_basis_audit.csv), and `daily_fd_bp` on 2017-01-04 through 2021-12-31.
+
+**Procedure.** $\hat\sigma_{LR}$ is the square root of the Bartlett long-run variance of `daily_fd_bp`, bandwidth $21$. Let $m=L-1$. The primary band, in the same 100 bp units as $Z$, is
+
+$$
+c=1.96\cdot\frac{\hat\sigma_{LR}}{100}\sqrt{m}.
+$$
+
+$$
+W^{+}=\min(Z^{+},c),\quad X^{+}=\max(Z^{+}-c,0),
+$$
+
+and the same split of $Z^{-}$ gives $W^{-}$ and $X^{-}$. At $L=1$, $c=0$, so $W=X=0$. Sensitivity bands replace $1.96$ with $1.5$, $2.0$, and $2.58$.
+
+The spline is the natural cubic basis in $L$ with interior knots $10,30,70,150$. The intercept column is dropped and the first five remaining columns are kept. `analysis_sample` is `base_sample` and `lbin_ok`. The cleaned file also requires `cleaned_available`. Cleaned forecasts do not enter $\hat\sigma_{LR}$.
+
+**Output.** `regressors_raw.csv.gz` and `regressors_cleaned.csv.gz`. The check file is `regressor_audit.json`.
+
+**Script.** [06_build_regressors.py](../code/clean/06_build_regressors.py).
+
+```{python}
+#| echo: false
+#| output: asis
+reg_vars = {
+    "date": ("date", "-", "Fixing date."),
+    "company": ("string", "-", "Institution."),
+    "target_id": ("date", "-", "Forecast target date."),
+    "base_sample": ("boolean", "-", "Copied from the parent."),
+    "lbin_ok": ("boolean", "-", "Copied from the parent."),
+    "analysis_sample": ("boolean", "-", "`base_sample` and `lbin_ok`. The cleaned file also requires `cleaned_available`."),
+    "L": ("float", "fixing days", "Spell length."),
+    "Lbin": ("string", "-", "Bin of $L$."),
+    "m": ("float", "fixing days", "$L-1$."),
+    "Zcum": ("float", "100 bp", "$Z$."),
+    "Zcumplus": ("float", "100 bp", "$Z^{+}$ from the parent."),
+    "Zcumminus": ("float", "100 bp", "$Z^{-}$ from the parent."),
+    "Zplus": ("float", "100 bp", "$\\max(Z,0)$, rebuilt from `Zcum`."),
+    "Zminus": ("float", "100 bp", "$\\max(-Z,0)$, rebuilt from `Zcum`."),
+    "knot_z": ("float", "100 bp", "Primary band $c$."),
+    "knot_z_150": ("float", "100 bp", "Band at multiplier $1.5$."),
+    "knot_z_200": ("float", "100 bp", "Band at multiplier $2.0$."),
+    "knot_z_258": ("float", "100 bp", "Band at multiplier $2.58$."),
+    "Wplus": ("float", "100 bp", "$W^{+}$."),
+    "Xplus": ("float", "100 bp", "$X^{+}$."),
+    "Wminus": ("float", "100 bp", "$W^{-}$."),
+    "Xminus": ("float", "100 bp", "$X^{-}$."),
+    "cleaned_available": ("boolean", "-", "Present only on `regressors_cleaned.csv.gz`."),
+    "Lbin_1-10": ("integer", "0/1", "Bin dummy. The reference bin in a dummy specification."),
+    "Lbin_11-15": ("integer", "0/1", "Bin dummy."),
+    "Lbin_16-21": ("integer", "0/1", "Bin dummy."),
+    "Lbin_22-42": ("integer", "0/1", "Bin dummy."),
+    "Lbin_43-63": ("integer", "0/1", "Bin dummy."),
+    "Lbin_64-105": ("integer", "0/1", "Bin dummy."),
+    "Lbin_106-147": ("integer", "0/1", "Bin dummy."),
+    "Lbin_148+": ("integer", "0/1", "Bin dummy."),
+    "L_spline_1": ("float", "-", "First spline column."),
+    "L_spline_2": ("float", "-", "Second spline column."),
+    "L_spline_3": ("float", "-", "Third spline column."),
+    "L_spline_4": ("float", "-", "Fourth spline column."),
+    "L_spline_5": ("float", "-", "Fifth spline column."),
+}
+print("\n### `regressors_raw.csv.gz`\n")
+raw_vars = {
+    k: {"type": a, "unit": b, "desc": c}
+    for k, (a, b, c) in reg_vars.items()
+    if k != "cleaned_available"
+}
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {"date, company, target_id": "parent_diagnostics.csv.gz"},
+    "variables": raw_vars,
+}, CLEAN / "regressors_raw.csv.gz")
+print("\n### `regressors_cleaned.csv.gz`\n")
+show_dictionary({
+    "primary_key": ["date", "company", "target_id"],
+    "foreign_keys": {"date, company, target_id": "cleaned_m2_parent.csv.gz"},
+    "variables": {
+        k: {"type": a, "unit": b, "desc": c}
+        for k, (a, b, c) in reg_vars.items()
+    },
+}, CLEAN / "regressors_cleaned.csv.gz")
+```
+
+## Check files
+
+These files record counts from the build. They are not analysis tables.
+
+| File | Script | What it records |
+|---|---|---|
+| `parent_audit.json` | [04_build_m2_parent.py](../code/clean/04_build_m2_parent.py) | Row counts, the volatility mean and standard deviation, and the common-sample distribution of $Z$. |
+| `cleaned_parent_audit.json` | [05_build_cleaned_parent.py](../code/clean/05_build_cleaned_parent.py) | How many base-sample rows have a cleaned level, and the cleaned up, down, and sign-change counts. |
+| `regressor_audit.json` | [06_build_regressors.py](../code/clean/06_build_regressors.py) | The long-run-variance inputs and the analysis-sample support of each regressor file. |

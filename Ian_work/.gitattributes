@@ -1,0 +1,14 @@
+# Never let git rewrite line endings or otherwise alter bytes.
+# A CRLF checkout would change the sha256 of every raw CSV and invalidate the
+# hashes in input/SOURCE_MANIFEST.csv and every *_SOURCE_MANIFEST.csv.
+* -text
+
+# Explicit binary markers (belt and braces).
+*.gz binary
+*.npz binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.pptx binary
+*.woff binary

@@ -1,0 +1,31 @@
+{
+ "c": 0.4221,
+ "formula": "(raw_report_level - c * reference_consensus) / (1 - c)",
+ "m2_rows": 252618,
+ "m2_base_rows": 232178,
+ "m2_d1_rows": 4398,
+ "cleaned_available_base": 231446,
+ "cleaned_available_d1": 4386,
+ "cleaned_missing_base": 732,
+ "d0_artificial_cleaned_revision": 0,
+ "direction_changed": 260,
+ "cleaned_zero_d1": 0,
+ "raw_du_dd": {
+  "du": 1681,
+  "dd": 2717
+ },
+ "cleaned_du_dd": {
+  "du": 1746,
+  "dd": 2640
+ },
+ "raw_revision_check": {
+  "n": 4387,
+  "max_abs_diff_bp": 2.2737367544323206e-13,
+  "n_gt_1e-8": 0
+ },
+ "input_sha256": {
+  "report_availability.csv.gz": "5fbaa6c7e8b843642c8cefaffa5acce90d0652a3e35870eb5661312bc1d89299",
+  "daily_availability.csv.gz": "810244326607ac8f065f8d9e48e56cb331b621b148553ced66aa224260bf8e29",
+  "m2_parent": "179a1bd418ce07e37e40c96e70b6bbfe0e87dc9340d9e553c762711385d3c772"
+ }
+}

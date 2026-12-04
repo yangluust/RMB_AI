@@ -1,0 +1,62 @@
+{
+ "run_at": "2026-12-02T21:40:50",
+ "python": "3.13.12",
+ "command": "code/run_models.py",
+ "sample": "Baseline Regression M2 intensive state/output/intensive_state_sample.csv.gz",
+ "sample_sha256": "050ccfb5d13aea9f3e10219fad6931868b17d984b668b570655ba02a8eab22d8",
+ "sample_n": 4398,
+ "sample_dates": 762,
+ "spline_source": "Baseline Regression M2 L-spline C-kink (Extensive)/output/regressors/parent_with_regressors.csv.gz",
+ "spline_source_sha256": "98fee2a6999d8f539d51e409bf53cd6ece274f9ec3cc2d81880a0468eda24eb8",
+ "spline_internal_knots": [
+  10,
+  30,
+  70,
+  150
+ ],
+ "specs_sha256": "423b845e0418257b91069573f049f22bffbed2fe30cab0810ab1886dad413033",
+ "code_sha256": "ea609de76207ae5e9b00c88a8cb9ac2d4fcf32be76901a702e55f15657aeb845",
+ "ladder_controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus"
+ ],
+ "ladder_duration": "spline",
+ "replication_controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus",
+  "vol_z"
+ ],
+ "replication_duration": "lbin",
+ "i0_validation": {
+  "compared_to": "Baseline Regression M2 intensive margin/Signed Revision/output/coefficients.csv",
+  "compared_model": "main",
+  "outcome": "Y",
+  "n_terms": 18,
+  "max_abs_diff": 0.0,
+  "tolerance": 1e-08,
+  "passed": true,
+  "n": 4398,
+  "controls": [
+   "Gplus",
+   "Gminus",
+   "prior_log",
+   "Rplus",
+   "Rminus",
+   "Bplus",
+   "Bminus",
+   "vol_z"
+  ],
+  "duration": "lbin"
+ },
+ "limitation": "The spline ladder excludes vol_z. I0_intensive_m2 keeps Lbin and vol_z and is the replication check only."
+}

@@ -1,0 +1,14 @@
+# Fill every null before a numerical full-information run.
+beta: null
+iota: null
+y_NT: null
+gamma: null
+R_dollar: null
+x_bar: null
+phi:
+  family: rational_zero_reserve_lambda
+  # phi(x, lambda) = lambda * (1-x)^2 / (1-lambda*x), 0 <= lambda < 1
+solver:
+  absolute_residual_tolerance: null
+  scaled_residual_tolerance: null
+  horizon_convergence_tolerance: null

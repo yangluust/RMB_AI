@@ -1,0 +1,24 @@
+{
+ "tolerance": 1e-08,
+ "max_abs_diff": 2.4424906541753444e-15,
+ "passed": true,
+ "reference": {
+  "Du_clean": "E_clean_dir_Du_clean",
+  "Dd_clean": "E_clean_dir_Dd_clean",
+  "Dminus_clean": "E_clean_dir_Dminus_clean"
+ },
+ "n": 231446,
+ "dates": 1216,
+ "top_diffs": {
+  "Dd_clean:cleaned_prior_log": 2.4424906541753444e-15,
+  "Du_clean:cleaned_prior_log": 1.27675647831893e-15,
+  "Dminus_clean:cleaned_prior_log": 8.881784197001252e-16,
+  "Dd_clean:Lbin_148+": 1.457167719820518e-16,
+  "Dminus_clean:Lbin_148+": 1.1622647289044608e-16,
+  "Dminus_clean:Zcumplus": 6.505213034913027e-17,
+  "Dd_clean:Lbin_106-147": 5.898059818321144e-17,
+  "Dminus_clean:Lbin_106-147": 5.811323644522304e-17,
+  "Dd_clean:Zcumplus": 4.0332320816460765e-17,
+  "Dd_clean:Gplus": 3.8163916471489756e-17
+ }
+}

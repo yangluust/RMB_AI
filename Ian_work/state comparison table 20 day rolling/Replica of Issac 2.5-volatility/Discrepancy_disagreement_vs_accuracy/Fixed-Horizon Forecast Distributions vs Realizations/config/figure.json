@@ -1,0 +1,47 @@
+{
+  "spec_id": "fixed_horizon_forecast_distributions",
+  "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "input_canonical_fact": "cleaned/data/forecast_observation_fact_h252.csv.gz",
+  "input_canonical_metadata": "cleaned/data/canonical_cleaned_layer_metadata.json",
+  "prior_support_csv": "Replica of Issac\u2018s 2.5\u2014\u2014Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/output/fixed_horizon_support_h126.csv",
+  "prior_support_metadata": "Replica of Issac\u2018s 2.5\u2014\u2014Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/output/fixed_horizon_support_h126.json",
+  "shared_presentation_code": "Replica of Issac\u2018s 2.5\u2014\u2014Prediction influenced by volatility/Why there is discreepancy in forecast disagreement and forecast accuracy/code/build_presentation.py",
+  "horizon_fixing_days": 126,
+  "require_risk_set_observed": true,
+  "forecast_basis": "current",
+  "require_observed_realization": true,
+  "minimum_institutions": 2,
+  "box_quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "whisker_iqr_multiplier": 1.5,
+  "quantile_method": "linear",
+  "figure": {
+    "targets_per_row": 11,
+    "size_inches": [
+      18,
+      11.2
+    ],
+    "png_dpi": 240,
+    "preview_dpi": 110,
+    "point_size": 11,
+    "point_alpha": 0.38,
+    "stack_horizontal_step": 0.022,
+    "stack_vertical_gap": 0.012,
+    "box_width": 0.48,
+    "realization_width": 0.72,
+    "vertical_padding": 0.12
+  },
+  "colors": {
+    "forecasts": "#2D6283",
+    "box_fill": "#BBD6E5",
+    "median": "#173D54",
+    "realization": "#B5443C",
+    "text": "#263746",
+    "muted": "#687582",
+    "grid": "#E6EBEF"
+  },
+  "randomness": "none; deterministic point stacking"
+}

@@ -1,0 +1,36 @@
+{
+ "n": 4398,
+ "dates": 762,
+ "du": 1681,
+ "dd": 2717,
+ "first": "2017-01-12",
+ "last": "2021-12-28",
+ "min_qtd": 10,
+ "state_missing_n": 768,
+ "state_missing_dates": 122,
+ "main_state_counts": {
+  "low": 2190,
+  "high": 1440
+ },
+ "lag_state_counts": {
+  "low": 3274,
+  "high": 1124
+ },
+ "exp_state_counts": {
+  "low": 2893,
+  "high": 1505
+ },
+ "hmm_state_counts": {
+  "low": 2888,
+  "high": 1510
+ },
+ "winsor_bounds": {
+  "p1": -742.3109923403449,
+  "p99": 830.4130118241103
+ },
+ "merge_keys": [
+  "date",
+  "company",
+  "target_id"
+ ]
+}

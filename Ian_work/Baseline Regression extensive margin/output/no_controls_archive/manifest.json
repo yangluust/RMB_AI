@@ -1,0 +1,66 @@
+{
+ "archived_at": "2026-11-20T04:45:03",
+ "reason": "M1-M4 code/result inconsistency: run_model.py passed only Z+Lbin to fit(); archive before adding CONTROLS",
+ "code": {
+  "path": "code/run_model.py",
+  "mtime": "2026-11-17T23:33:34",
+  "sha256": "4d1dbebce54a16ba2328e156a898714dc9457265790a8b6ad503a7850d37c29b"
+ },
+ "files": [
+  {
+   "source": "M1 Cumulative Z/output/results.json",
+   "archive": "output/no_controls_archive/M1_results.json",
+   "sha256": "3e0b773a431a8e8503c17f5f1184f9d4fbb993ee913f6755803fb78a6ec24ac1",
+   "bytes": 2621
+  },
+  {
+   "source": "M1 Cumulative Z/output/coefficients.csv",
+   "archive": "output/no_controls_archive/M1_coefficients.csv",
+   "sha256": "000937f925819efaba33934cf6ca339621dfefdcbb3b00d85ebd79e376e0f727",
+   "bytes": 1192
+  },
+  {
+   "source": "M2 Cumulative Z plus L/output/results.json",
+   "archive": "output/no_controls_archive/M2_results.json",
+   "sha256": "7578f82aeaee92b62871b70d865350bd7b0dd4bb09b17019e0be47c75b2619dd",
+   "bytes": 6391
+  },
+  {
+   "source": "M2 Cumulative Z plus L/output/coefficients.csv",
+   "archive": "output/no_controls_archive/M2_coefficients.csv",
+   "sha256": "229b5659d7738175ace9bc8ca18e6334fed6aaaea969e957382593d2cbade03a",
+   "bytes": 3960
+  },
+  {
+   "source": "M3 Daily Z plus L/output/results.json",
+   "archive": "output/no_controls_archive/M3_results.json",
+   "sha256": "15f1f49db286468881844f4b7351471c31e1e1ed4573fd2fba45e4d2ddf40126",
+   "bytes": 6431
+  },
+  {
+   "source": "M3 Daily Z plus L/output/coefficients.csv",
+   "archive": "output/no_controls_archive/M3_coefficients.csv",
+   "sha256": "73dc9fee8637d8bf3562cb80a35da35111765f465acd4989e1bbf22d576b232e",
+   "bytes": 3947
+  },
+  {
+   "source": "M4 L only/output/results.json",
+   "archive": "output/no_controls_archive/M4_results.json",
+   "sha256": "4f38a1d2a284078951ce729b277667bf85662309a471790a9127e9059534a062",
+   "bytes": 5357
+  },
+  {
+   "source": "M4 L only/output/coefficients.csv",
+   "archive": "output/no_controls_archive/M4_coefficients.csv",
+   "sha256": "fcb4ff9009fd31a05898374a84559e8d012dce3204decbf920f61bb7930f9f77",
+   "bytes": 3181
+  },
+  {
+   "source": "output/r2_comparison.csv",
+   "archive": "output/no_controls_archive/r2_comparison_before_rerun.csv",
+   "sha256": "5c0400e8044cb426aff2e4048e57c9f3e6956b183bc7838fd9c4bb8967fceb9d",
+   "bytes": 779,
+   "note": "R2 values match controls-included fits for M2, not the stored no-controls results.json"
+  }
+ ]
+}

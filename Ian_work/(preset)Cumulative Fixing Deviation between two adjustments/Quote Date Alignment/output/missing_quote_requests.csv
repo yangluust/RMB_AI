@@ -1,0 +1,28 @@
+quote_request_id,case_id,date,source_column,local_clock,timezone,unit,purpose,value,source_path,source_sha256,native_quote_timestamp,basket_weights_vintage,basket_rescaling_contract,verification_status
+interval_01_Xt830,interval_01,2017-04-14,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_01_Xt1730,interval_01,2017-04-14,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_01_close,interval_01,2017-04-14,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_02_Xt830,interval_02,2017-12-25,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_02_Xt1730,interval_02,2017-12-25,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_02_close,interval_02,2017-12-25,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_03_Xt830,interval_03,2018-03-30,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_03_Xt1730,interval_03,2018-03-30,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_03_close,interval_03,2018-03-30,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_04_Xt830,interval_04,2018-12-25,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_04_Xt1730,interval_04,2018-12-25,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_04_close,interval_04,2018-12-25,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_05_Xt830,interval_05,2019-04-19,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_05_Xt1730,interval_05,2019-04-19,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_05_close,interval_05,2019-04-19,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_06_Xt830,interval_06,2019-12-25,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_06_Xt1730,interval_06,2019-12-25,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_06_close,interval_06,2019-12-25,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_07_Xt830,interval_07,2020-04-10,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_07_Xt1730,interval_07,2020-04-10,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_07_close,interval_07,2020-04-10,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_08_Xt830,interval_08,2020-12-25,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_08_Xt1730,interval_08,2020-12-25,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_08_close,interval_08,2020-12-25,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied
+interval_09_Xt830,interval_09,2021-04-02,Xt830,08:30:00,Asia/Tokyo,received rescaled basket-index units,First missing daily night component,,,,,,,not_supplied
+interval_09_Xt1730,interval_09,2021-04-02,Xt1730,17:30:00,Asia/Tokyo,received rescaled basket-index units,Intervening day and next daily night components,,,,,,,not_supplied
+interval_09_close,interval_09,2021-04-02,close,17:30:00,Asia/Tokyo,RMB per USD,Intervening predictor close under memo quotation contract,,,,,,,not_supplied

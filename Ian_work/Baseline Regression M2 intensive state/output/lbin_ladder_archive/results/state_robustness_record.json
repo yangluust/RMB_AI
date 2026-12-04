@@ -1,0 +1,12 @@
+{
+ "controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus"
+ ],
+ "note": "Same control list as the state ladder in config/specs.json. vol_z is excluded."
+}

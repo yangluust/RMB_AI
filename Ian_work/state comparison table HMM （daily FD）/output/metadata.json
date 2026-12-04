@@ -1,0 +1,61 @@
+{
+ "fd_hmm": {
+  "k_regimes": 2,
+  "order": 1,
+  "loglik": -3631.463481027122,
+  "bic": 7312.63869385558,
+  "aic": 7276.926962054244,
+  "param_names": [
+   "p[0->0]",
+   "p[1->0]",
+   "const[0]",
+   "const[1]",
+   "sigma2[0]",
+   "sigma2[1]",
+   "ar.L1"
+  ],
+  "params": [
+   0.9382346633583533,
+   0.12074812347569991,
+   0.3695330122805497,
+   -2.832382268583435,
+   8.361296352586713,
+   83.34956589077211,
+   0.24039019742631818
+  ],
+  "sigma2": [
+   8.361296352586713,
+   83.34956589077211
+  ],
+  "sd": [
+   2.8915906267289486,
+   9.129598342247709
+  ],
+  "const": [
+   0.3695330122805497,
+   -2.832382268583435
+  ],
+  "stress_state": 1,
+  "expected_durations": [
+   16.190310850272713,
+   8.281702201369992
+  ],
+  "filtered_stress_mean": 0.3299600932084034,
+  "cut30": 0.4830810828709636
+ },
+ "prior_smoothed_corr": 0.9999999995582981,
+ "panel_rows": 253176,
+ "risk_rows": 252618,
+ "revisions": 4732,
+ "accuracy_rows": 235979,
+ "disagreement_cells": 4639,
+ "consensus_rows": 252618,
+ "sample": "2017-01-04 to 2021-12-31",
+ "limitations": [
+  "FD starts in 2017; common sample is 2017-2021, not 2016-2021.",
+  "FD-HMM is a policy-deviation state, not market volatility; it may be mechanically related to revision behaviour.",
+  "Smoothed probabilities use future information; main uses lagged filtered p>0.5.",
+  "Gaussian emission and full-sample parameter estimation; rolling/expanding estimation is a later robustness.",
+  "Descriptive associations only; no causal interpretation."
+ ]
+}

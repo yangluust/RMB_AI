@@ -1,0 +1,80 @@
+{
+  "source_sample": "Baseline Regression M2 intensive margin/output/signed_revision_sample.csv.gz",
+  "m2_parent": "Baseline Regression extensive margin/output/parent_diagnostics.csv.gz",
+  "quarterly_state": "state comparison table quaterly volatility/output/state_daily.csv",
+  "quarterly_state_quarters": "state comparison table quaterly volatility/output/state_quarters.csv",
+  "hmm_quarterly_state": "state comparision table HMM \uff08market return volatility\uff09 /output/hmm_quarterly_state.csv",
+  "main_state": "rt_state2",
+  "robustness_states": [
+    "lag_state2",
+    "exp_state2",
+    "hmm_q_top30",
+    "state2_lag20"
+  ],
+  "outcomes": [
+    "Y",
+    "absY"
+  ],
+  "control_note": "controls is the state-ladder list and excludes vol_z, because the ladder's object is the volatility state. replication_controls is that list plus vol_z and is used only by I0_intensive_m2, the replication of Signed Revision main.",
+  "replication_model": "I0_intensive_m2",
+  "replication_controls": [
+    "Gplus",
+    "Gminus",
+    "prior_log",
+    "Rplus",
+    "Rminus",
+    "Bplus",
+    "Bminus",
+    "vol_z"
+  ],
+  "models": {
+    "I0_intensive_m2": [
+      "Zcumplus",
+      "Zcumminus"
+    ],
+    "I0_state_baseline": [
+      "Zcumplus",
+      "Zcumminus"
+    ],
+    "I1_state_main": [
+      "Zcumplus",
+      "Zcumminus",
+      "state_high"
+    ],
+    "I2_state_interactions": [
+      "Zcumplus",
+      "Zcumminus",
+      "state_high",
+      "state_x_Zplus",
+      "state_x_Zminus"
+    ]
+  },
+  "fixed_effects": [
+    "company",
+    "decision_quarter",
+    "horizon_bin"
+  ],
+  "controls": [
+    "Gplus",
+    "Gminus",
+    "prior_log",
+    "Rplus",
+    "Rminus",
+    "Bplus",
+    "Bminus"
+  ],
+  "cluster": [
+    "date"
+  ],
+  "validation": {
+    "I0_tolerance": 1e-08
+  },
+  "duration": {
+    "replication": "lbin",
+    "ladder": "spline",
+    "spline_source": "Baseline Regression M2 L-spline C-kink (Extensive)/output/regressors/parent_with_regressors.csv.gz",
+    "spline_columns": ["L_spline_1", "L_spline_2", "L_spline_3", "L_spline_4", "L_spline_5"],
+    "spline_internal_knots": [10, 30, 70, 150],
+    "spline_note": "Natural cubic basis already built for the C-kink module. Merged by date x company x target_id. Not refit on the intensive sample."
+  }
+}

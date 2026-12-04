@@ -1,0 +1,84 @@
+{
+  "generated_at_utc": "2026-10-05T02:53:23.244011+00:00",
+  "input": {
+    "path": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "sha256": "e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b",
+    "role": "processed active FE panel; not upstream raw source"
+  },
+  "tables": {
+    "forecast_observation_fact_h252": {
+      "path": "cleaned/data/forecast_observation_fact_h252.csv.gz",
+      "rows": 314633,
+      "columns": 44,
+      "primary_key": [
+        "date",
+        "company",
+        "target_id"
+      ]
+    },
+    "institution_dimension": {
+      "path": "cleaned/data/institution_dimension.csv",
+      "rows": 97,
+      "primary_key": [
+        "institution_id"
+      ]
+    },
+    "target_dimension": {
+      "path": "cleaned/data/target_dimension.csv",
+      "rows": 28,
+      "primary_key": [
+        "target_dimension_id"
+      ],
+      "natural_key": [
+        "target_id"
+      ]
+    },
+    "horizon_dimension": {
+      "path": "cleaned/data/horizon_dimension.csv",
+      "rows": 57,
+      "primary_key": [
+        "horizon_dimension_id"
+      ],
+      "natural_key": [
+        "horizon_month_21d",
+        "horizon_week_5d",
+        "horizon_month_21d_fe_id",
+        "horizon_week_5d_fe_id"
+      ]
+    }
+  },
+  "foreign_keys": [
+    {
+      "fact": "institution_id",
+      "dimension": "institution_dimension.institution_id"
+    },
+    {
+      "fact": "target_dimension_id",
+      "dimension": "target_dimension.target_dimension_id"
+    },
+    {
+      "fact": "horizon_dimension_id",
+      "dimension": "horizon_dimension.horizon_dimension_id"
+    }
+  ],
+  "validation": {
+    "primary_key_unique": true,
+    "institution_foreign_keys_valid": true,
+    "target_foreign_keys_valid": true,
+    "horizon_foreign_keys_valid": true,
+    "input_hash_unchanged": true,
+    "no_z_or_volatility_columns_promoted": true
+  },
+  "target_label_reconciliation": {
+    "rule": "fill target_quarter NA only when the same target_id has one non-missing target_quarter value",
+    "reconciled_target_ids": 3
+  },
+  "code_sha256": "20eff775cb80eef29a1f842f742d43f7628d9dcf090d4dda327be307db777c2c",
+  "python_version": "3.13.12 (v3.13.12:1cbe4818347, Feb  3 2026, 13:36:53) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "limitations": [
+    "This is a processed-source canonical snapshot promoted from the active FE panel.",
+    "The upstream intraday CFETS basket construction remains unavailable; this layer does not claim upstream raw-data replication.",
+    "Researcher-derived Z, volatility, consensus-gap, and FE analysis variables remain outside this canonical fact layer."
+  ]
+}

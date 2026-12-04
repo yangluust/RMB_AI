@@ -1,0 +1,47 @@
+{
+  "spec_id": "sole_interpolated_primary_fd_three_measures",
+  "daily_primary": {
+    "calendar_dates": 1251,
+    "available_dates": 1250,
+    "remaining_gaps": 1,
+    "interpolated_dates": 18,
+    "short_segment_dates": 28,
+    "start": "2017-01-04",
+    "end": "2022-02-28",
+    "path": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "sha256": "919827cb01711d9cfe2b7b5a78dc27059adc1298b74506062e9025aba3908980"
+  },
+  "cumulative_versions": {
+    "net": {
+      "panel_rows": 314633,
+      "available_rows": 238869,
+      "missing_rows": 75764,
+      "available_inherited_revision_rows": 4511,
+      "value_column": "cumulative_fd_bp",
+      "unit": "log bp",
+      "zero_length_rows": 6630
+    },
+    "daily_absolute": {
+      "panel_rows": 314633,
+      "available_rows": 238869,
+      "missing_rows": 75764,
+      "available_inherited_revision_rows": 4511,
+      "value_column": "cumulative_fd_bp",
+      "unit": "log bp",
+      "zero_length_rows": 6630
+    },
+    "daily_absolute_intensity": {
+      "panel_rows": 314633,
+      "available_rows": 233481,
+      "missing_rows": 81152,
+      "available_inherited_revision_rows": 4504,
+      "value_column": "cumulative_fd_intensity_bp_per_fixing_day",
+      "unit": "log bp per fixing day",
+      "zero_length_rows": 6630
+    }
+  },
+  "interval_rule": "previous_forecast_reset < fixing_date <= observation_previous_fixing_date",
+  "daily_model_refit": false,
+  "regression_refit": false,
+  "independent_validation": "passed"
+}

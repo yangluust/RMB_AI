@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "audited_panel": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
+    "fe_panel": "Fixed Effects - institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "daily_fd": "(preset)Cumulative Fixing Deviation between two adjustments/output/daily_fd_primary.csv",
+    "daily_controls": "reference/rmb_slides_derived/daily_controls.csv"
+  },
+  "sample": {
+    "start": "2017-01-04",
+    "end": "2021-12-31",
+    "max_horizon_fixing_days": 252
+  },
+  "rolling_window_fixing_days": 21,
+  "basket_missing_rule": "zero_contribution",
+  "output": "output/parent_21d.csv.gz"
+}

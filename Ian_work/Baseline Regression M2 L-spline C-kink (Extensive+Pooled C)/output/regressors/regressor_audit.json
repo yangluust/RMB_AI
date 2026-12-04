@@ -1,0 +1,58 @@
+{
+ "parent": "Baseline Regression cleaned M2 (pooled c)/output/cleaned_m2_parent.csv.gz",
+ "parent_sha256": "059897a8a05b5f1a17c0d076b6e323fca26020d85e97997352f6fb48b3fef45b",
+ "parent_rows": 252618,
+ "base_sample_rows": 232178,
+ "cleaned_available_rows": 231446,
+ "analysis_rows": 231446,
+ "analysis_dates": 1216,
+ "analysis_first": "2017-01-04",
+ "analysis_last": "2021-12-31",
+ "L_min": 1.0,
+ "L_max": 827.0,
+ "sigma": {
+  "n": 1215,
+  "start": "2017-01-04",
+  "end": "2021-12-31",
+  "mean_bp": -0.695820423731101,
+  "sd_bp": 6.223228933058918,
+  "lrv_bp2": 136.78489935001318,
+  "lrv_multiplier": 3.5318853716326366,
+  "sigma_lr_bp": 11.69550765678913
+ },
+ "sigma_lr_bp": 11.69550765678913,
+ "knot_multiplier": 1.96,
+ "consensus_c": 0.4221,
+ "knot_formula_max_abs_error": 0.0,
+ "kink_identity_max_abs_error_plus": 0.0,
+ "kink_identity_max_abs_error_minus": 4.440892098500626e-16,
+ "Xplus_gt0_rows": 470,
+ "Xminus_gt0_rows": 13773,
+ "Xplus_nonzero_share_analysis": 0.002030711267423071,
+ "Xminus_nonzero_share_analysis": 0.0595084814600382,
+ "spline_columns": [
+  "L_spline_1",
+  "L_spline_2",
+  "L_spline_3",
+  "L_spline_4",
+  "L_spline_5"
+ ],
+ "spline_rank": 6,
+ "spline_internal_knots": [
+  10,
+  30,
+  70,
+  150
+ ],
+ "lbin_counts_analysis": {
+  "22-42": 55726,
+  "1-10": 52114,
+  "43-63": 28604,
+  "16-21": 26457,
+  "11-15": 24981,
+  "64-105": 23747,
+  "148+": 10826,
+  "106-147": 8991
+ },
+ "base_sample_rule": "base_sample == True and lbin_ok == True and cleaned_available == True"
+}

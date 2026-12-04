@@ -1,0 +1,32 @@
+variable,definition,dtype,rows,missing,unique,grain,layer,mean,sd,min,max
+date,current observation/fixing date,datetime64[us],314633,0,1496,fixing date × institution × target,analysis output,,,,
+company,institution identifier,str,314633,0,97,fixing date × institution × target,analysis output,,,,
+target_id,forecast target identifier,str,314633,0,28,fixing date × institution × target,analysis output,,,,
+forecast_level,"current forecast level, RMB per USD",float64,314633,0,159,fixing date × institution × target,analysis output,6.745738345310249,0.29233414254509077,5.34,7.92
+database_events_on_panel_day,Inherited source or audit field,int64,314633,0,3,fixing date × institution × target,analysis output,0.03947774073285383,0.19546206205249717,0.0,2.0
+numerical_events_on_panel_day,Inherited source or audit field,int64,314633,0,3,fixing date × institution × target,analysis output,0.01905712369649719,0.13677252068021056,0.0,2.0
+same_value_events_on_panel_day,Inherited source or audit field,int64,314633,0,3,fixing date × institution × target,analysis output,0.018281616995038663,0.13427618083722656,0.0,2.0
+any_same_day_timing_ambiguous,Inherited source or audit field,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+sample_entry_with_preexisting_forecast,Inherited source or audit field,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+forecast_level_lag1,Inherited source or audit field,float64,314633,912,158,fixing date × institution × target,analysis output,6.746028675797923,0.2925720514858128,5.7,7.92
+forecast_log_lag1,Inherited source or audit field,float64,314633,912,158,fixing date × institution × target,analysis output,1.908012338405768,0.043419229581946134,1.7404661748405046,2.069391205826334
+first_report_on_panel_day,Inherited source or audit field,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+revision_level_panel,Inherited source or audit field,float64,314633,912,238,fixing date × institution × target,analysis output,-0.00018433385077823905,0.025866420776350124,-1.2000000000000002,1.4000000000000004
+revision_log_panel,Inherited source or audit field,float64,314633,912,2523,fixing date × institution × target,analysis output,-2.5811884568341515e-05,0.00382358118850558,-0.2027115124970038,0.216223108469636
+horizon_fixing_days,Inherited source or audit field,float64,314633,0,234,fixing date × institution × target,analysis output,130.1645504444861,65.50467738601145,19.0,252.0
+risk_set_observed,Inherited source or audit field,bool,314633,0,1,fixing date × institution × target,analysis output,,,,
+revision_event,Inherited source or audit field,int64,314633,0,2,fixing date × institution × target,analysis output,0.01901580571650145,0.13658061406516014,0.0,1.0
+decision_quarter,calendar quarter of current observation date,str,314633,0,25,fixing date × institution × target,analysis output,,,,
+horizon_month_21d,ceil(horizon_fixing_days / 21),int64,314633,0,12,fixing date × institution × target,analysis output,6.676995102230218,3.1157766622686274,1.0,12.0
+warmup_prior_level,Inherited source or audit field,float64,314633,267115,77,fixing date × institution × target,analysis output,6.593473420598509,0.2916259188332714,5.7,7.74
+warmup_prior_date,Inherited source or audit field,datetime64[us],314633,267115,46,fixing date × institution × target,analysis output,,,,
+forecast_level_prior_audited,"previous forecast level, including recovered panel-entry prior",float64,314633,673,158,fixing date × institution × target,analysis output,6.745879418397247,0.292560633988556,5.7,7.92
+lag_recovered,Inherited source or audit field,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+eligible,current and prior forecast are available,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+revision_event_audited,1 iff current forecast differs exactly from prior,float64,314633,673,2,fixing date × institution × target,analysis output,0.019091604025990572,0.13684726643227638,0.0,1.0
+revision_level_audited,current forecast minus prior forecast,float64,314633,673,238,fixing date × institution × target,analysis output,-0.00018260096827621343,0.02585994806113424,-1.2000000000000002,1.4000000000000004
+revision_bp_audited,"10,000 times log revision",float64,314633,673,2525,fixing date × institution × target,analysis output,-0.2554398609820275,38.226762974768015,-2027.115124970038,2162.23108469636
+event_changed_by_audit,Inherited source or audit field,bool,314633,0,2,fixing date × institution × target,analysis output,,,,
+source_revision_bp,Inherited source or audit field,float64,314633,912,2523,fixing date × institution × target,analysis output,-0.25811884568341503,38.2358118850558,-2027.115124970038,2162.23108469636
+source_revision_level,Inherited source or audit field,float64,314633,912,238,fixing date × institution × target,analysis output,-0.00018433385077823905,0.025866420776350124,-1.2000000000000002,1.4000000000000004
+audit_class,"first report undefined, zero, positive, or negative",str,314633,0,4,fixing date × institution × target,analysis output,,,,

@@ -1,0 +1,48 @@
+{
+ "generated_at_utc": "2026-11-16T07:49:51.735487+00:00",
+ "command": "python3.13 code/at_extensive/build_at_extensive.py --config config/at_extensive.json",
+ "config": {
+  "inputs": {
+   "audited_panel": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
+   "level_deviation": "reference/rmb_slides_derived/level_deviation.xlsx",
+   "daily_controls": "reference/rmb_slides_derived/daily_controls.csv"
+  },
+  "sample": {
+   "start": "2017-04-07",
+   "end": "2021-12-10",
+   "max_horizon_fixing_days": 252
+  },
+  "lags": {
+   "deviation_fixing_days": 1,
+   "a_minus_t_fixing_days": 1,
+   "market_fixing_days": 1,
+   "basket_fixing_days": 1
+  },
+  "revision_tolerance": 1e-12,
+  "cov_type": "HC1",
+  "output_dir": "output/at_extensive",
+  "_config_path": "config/at_extensive.json"
+ },
+ "config_sha256": "f5d20fa99b2ae3e3d28799ae12cc5cf7c1d3242b7125ef6eb4216b9a972f1fba",
+ "code_sha256": "cebfa262fbcd3e8abbe707892205b472f9b86bff2126b66ad82cc4772516cd09",
+ "inputs": {
+  "audited_panel": {
+   "path": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
+   "sha256": "4f8018fe4a34aa4c398cad86431b71ca36c862656ebf2823b68da2f42fdb7f70"
+  },
+  "level_deviation": {
+   "path": "reference/rmb_slides_derived/level_deviation.xlsx",
+   "sha256": "cccdea3673a29e14bf3a3b5adab1d852e13344fa50bdae05cc4f7d8c365066b9"
+  },
+  "daily_controls": {
+   "path": "reference/rmb_slides_derived/daily_controls.csv",
+   "sha256": "ae671244b6b0504a2e5615fc521d6996299fb6918572c90764b78f40fdb84507"
+  }
+ },
+ "python": "3.13",
+ "packages": {
+  "pandas": "3.0.6",
+  "numpy": "2.5.3"
+ },
+ "randomness": "none"
+}
