@@ -19,17 +19,26 @@ For the comparison, write the onshore price of a dollar as $S_t$
 under the basis peg. Let $c_t=c_{T,t}$ and
 $V_t=B_t^{\$}-R^{\$}B_{t-1}^{\$}$ denote the reserve purchase net of
 interest on inherited reserves. In Reis, $c_t=\iota y_{NT,t}/S_t$ and
-$R_t^d=R_t(1-\psi(x_t))$. In the full-information model, let
-$K=\iota y_{NT}$, $c_t=K/S_t$, $a=\bar R^d/R^{\$}$, and
+$R_t^d=R_t(1-\psi(x_t))$. In the full-information model,
+$c_t=\iota y_{NT}/S_t$, the deposit return is fixed at $\bar R^d$, and
 $F_t=d_t^f+n_t$.
 
 | Role | Reis (21)–(23) | Full-information model |
 |---|---|---|
 | Policy inputs and unknowns | Given $M_t$ and $B_t^{\$}$, solve for $(S_t,d_t^f,x_t)$. | Given $\bar x$ and the exogenous paths, solve for $(c_t,d_t^f,B_t^{\$})$. |
 | Balance of payments | $V_t=y_{T,t}-c_t+p_t(d_t^f-R_{t-1}^d d_{t-1}^f)$, (21) in dollars. | $V_t=y_{T,t}-c_t+p_t(F_t-R_{t-1}^d F_{t-1})$, (FI-4). |
-| Foreign deposit demand | $d_t^f=\Gamma_t/[R^{\$} S_{t+1}/S_t-R_t^d]$, (22). | $(c_t-a c_{t+1})d_t^f=\gamma K$, (FI-3). |
+| Foreign deposit demand | $d_t^f=\dfrac{\Gamma_t}{R^{\$} S_{t+1}/S_t-R_t^d}$, (22). | $d_t^f=\dfrac{\gamma R^{\$}S_{t+1}}{R^{\$} S_{t+1}/S_t-\bar R^d}$, from (FI-2). |
 | Deposit clearing | $d_t^f=M_t/x_t-d_t^h$, (23). Given $M_t$, this helps determine $x_t$. | $M_t=\bar x(d_t^h+d_t^f+n_t)$, (FI-1). Given $\bar x$, this recovers $M_t$. |
 | Condition selecting the consumption path | Together, (21)–(23) and the boundary conditions determine $S_t$ and hence $c_t$ for the supplied policy paths. | The household welfare problem (FI-6) selects $c_t$. Under the present value and admissibility conditions below, this gives (FI-9). |
+
+**Reading the foreign deposit row.** Both formulas use the same
+exchange rate term $R^{\$}S_{t+1}/S_t$. Reis's deposit return $R_t^d$
+can vary with the reserve ratio and the domestic interest rate. In this
+draft, both are fixed, so the deposit return is $\bar R^d$. Reis takes
+the path of $\Gamma_t$ as given in §2.6. The draft fixes the underlying
+liquidity preference $\gamma$, so its numerator still moves with
+$S_{t+1}$. The two demand equations coincide when
+$R_t^d=\bar R^d$ and $\Gamma_t=\gamma R^{\$}S_{t+1}$.
 
 ### Three equations for three unknowns at each date
 
@@ -114,15 +123,11 @@ under their stated assumptions.
   $R=1/\beta$ and $R_t^d=\bar R^d$.
 - **The external accounts include noise traders.** The inherited foreign
   liability is $F_{t-1}=d_{t-1}^f+n_{t-1}$. Its repayment and the current
-  inflow both use the date-$t$ dollar price of CNH.
-- **The demand equations use different normalizations.** In Reis's
-  exchange rate ratio form, the fixed primitive $\gamma$ used here
-  implies $\Gamma_t=\gamma R^{\$}S_{t+1}$. With that coefficient and
-  $R_t^d=\bar R^d$, his (22) gives (FI-3) after substituting $S_t=K/c_t$.
-  The setup in Reis §2.6 takes a path for $\Gamma_t$ as given. For
-  household demand, the draft's $\mu_t$ corresponds to $y_{NT}$ times
-  Reis's primitive deposit utility coefficient. Both models keep the
+  inflow both use the date-$t$ dollar price of CNH. Both models keep the
   liquidity cost payment within the domestic sector.
+- **The household liquidity coefficients use different units.** The
+  draft's $\mu_t$ corresponds to $y_{NT}$ times Reis's primitive deposit
+  utility coefficient.
 - **The terminal conditions apply to different positions.** Reis (20)
   discounts foreign CNH deposits at their own return and uses the
   resulting condition in (24). The proposed condition in this draft
