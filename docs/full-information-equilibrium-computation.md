@@ -1,145 +1,320 @@
 # Full-information equilibrium: computation draft
 
-**Status:** draft for Yang Lu's review. This comparison accompanies the
+**Status:** draft for Yang Lu's review. This draft accompanies the
 [equilibrium working document](equilibrium-working-document.md).
 
-## 1. The equilibrium systems side by side
+Section 1 states the full-information model in the order of Section 2 of
+Reis. Section 2 solves it. Section 3 compares the solution with the Reis
+benchmark. Section 4 gives the inputs and the algorithm.
 
-Both models have perfect foresight and peg the offshore basis at one.
-Bahaj and Reis supply paths for offshore reserves $M_t$ and dollar
-reserves $B_t^{\$}$. They solve for the dollar exchange rate, foreign
-deposits, and the reserve ratio. In the full-information model here,
-policy fixes the reserve ratio at $\bar x$ and maximizes domestic
-household utility. The solution gives the consumption path, foreign
-deposits, and the dollar reserves needed to implement that path.
-[Reis, April 2026 version, §2.6](../reference/ReisCNYCNH%20-%20main%20body.md)
+## 1. The full-information model
 
-For the comparison, write the onshore price of a dollar as $S_t$
-($E_t^{\$}$ in Reis) and the dollar price of one CNH as $p_t=1/S_t$
-under the basis peg. Let $c_t=c_{T,t}$ and
-$V_t=B_t^{\$}-R^{\$}B_{t-1}^{\$}$ denote the reserve purchase net of
-interest on inherited reserves. In Reis, $c_t=\iota y_{NT,t}/S_t$ and
-$R_t^d=R_t(1-\psi(x_t))$. In the full-information model,
-$c_t=\iota y_{NT}/S_t$, the deposit return is fixed at $\bar R^d$, and
-$F_t=d_t^f+n_t$.
+The equations are those of Sections 1 and 2 of the
+[model source](intervention-incomplete-information-source.md), stated under
+perfect foresight. Source equation numbers are given in the text, and the
+matching equations of
+[Reis, April 2026 version, §2](../reference/ReisCNYCNH%20-%20main%20body.md)
+are noted beside them. Tags (M-n) are local to this draft.
 
-| Role | Reis (21)–(23) | Full-information model |
-|---|---|---|
-| Policy inputs and unknowns | Given $M_t$ and $B_t^{\$}$, solve for $(S_t,d_t^f,x_t)$. | Given $\bar x$ and the exogenous paths, solve for $(c_t,d_t^f,B_t^{\$})$. |
-| Balance of payments | $V_t=y_{T,t}-c_t+p_t(d_t^f-R_{t-1}^d d_{t-1}^f)$, (21) in dollars. | $V_t=y_{T,t}-c_t+p_t(F_t-R_{t-1}^d F_{t-1})$, (FI-4). |
-| Foreign deposit demand | $d_t^f=\dfrac{\Gamma_t}{R^{\$} S_{t+1}/S_t-R_t^d}$, (22). | $d_t^f=\dfrac{\gamma R^{\$}S_{t+1}}{R^{\$} S_{t+1}/S_t-\bar R^d}$, from (FI-2). |
-| Deposit clearing | $d_t^f=M_t/x_t-d_t^h$, (23). Given $M_t$, this helps determine $x_t$. | $M_t=\bar x(d_t^h+d_t^f+n_t)$, (FI-1). Given $\bar x$, this recovers $M_t$. |
-| Condition selecting the consumption path | Together, (21)–(23) and the boundary conditions determine $S_t$ and hence $c_t$ for the supplied policy paths. | The household welfare problem (FI-6) selects $c_t$. Under the present value and admissibility conditions below, this gives (FI-9). |
+There are four agents: domestic households, foreign investors, offshore
+banks, and the government. Foreign noise traders add an exogenous demand
+for deposits. As in Reis, capital controls separate the onshore and
+offshore markets.
 
-**Reading the foreign deposit row.** Both formulas use the same
-exchange rate term $R^{\$}S_{t+1}/S_t$. Reis's deposit return $R_t^d$
-can vary with the reserve ratio and the domestic interest rate. In this
-draft, both are fixed, so the deposit return is $\bar R^d$. Reis takes
-the path of $\Gamma_t$ as given in §2.6. The draft fixes the underlying
-liquidity preference $\gamma$, so its numerator still moves with
-$S_{t+1}$. The two demand equations coincide when
-$R_t^d=\bar R^d$ and $\Gamma_t=\gamma R^{\$}S_{t+1}$.
+- (i) Domestic households cannot invest abroad, but they can hold CNH
+  deposits.
+- (ii) Foreign investors and noise traders cannot invest onshore, but they
+  can hold CNH deposits.
+- (iii) The government supplies CNH reserves, and offshore banks create
+  CNH deposits against them.
 
-### Three equations for three unknowns at each date
+Time is discrete, $t=0,1,2,\dots$ The paths of the tradable endowment
+$y_{T,t}$, the noise position $n_t$, and the household liquidity
+coefficient $\mu_t$ are known to every agent and to the policymaker from
+date zero.
 
-Reis's Proposition 1 solves for three constant quantities on a balanced
-growth path, with deposits expressed relative to output. The system below
-solves for three quantities in levels at each date, given the previous
-date's positions and the full exogenous paths. Future exogenous values
-enter through coefficients computed before solving.
+**Units.** The nontradable good is the numeraire and is identified with
+onshore CNY. The dollar is identified with the tradable good. CNH is the
+offshore currency. $S_t$ is the CNY price of one dollar, so an increase is
+a depreciation. $E_t$ is the CNY price of one CNH, the basis. The dollar
+price of one CNH is $p_t=E_t/S_t$.
 
-**Inputs.** Read $\beta,\iota,y_{NT},\gamma,R^{\$},\bar x$ and the
-paths of $y_{T,t}$, $n_t$, and $\mu_t$ including their continuation.
-Take $B_{-1}^{\$}$, $d_{-1}^f$, $n_{-1}$, and $R_{-1}^d$ as initial
-values. For the configured liquidity cost function, set
-$K=\iota y_{NT}$, $\bar\psi=(1-\sqrt\beta)(1+\bar x\sqrt\beta)$, and
-$\bar R^d=(1-\bar\psi)/\beta$.
+### 1.1 Domestic households
 
-**Known coefficients.** Compute wealth $W$ once and compute the weights
-$w_t$ from the noise path and inherited positions.
+A representative household discounts at $\beta\in(0,1)$. It values
+nontradable consumption, tradable consumption, and the liquidity services
+of its CNH deposits $d^h_t$:
+
+$$
+\sum_{t\geq0}\beta^t
+\left[\log c_{NT,t}+\iota\log c_{T,t}
+      +\frac{\mu_t}{y_{NT}}\log d^h_t\right],
+\qquad \iota>0,\quad \mu_t>0.
+\tag{M-1}
+$$
+
+The household saves in onshore bonds $b^h_t$, which pay $R$ in CNY, and in
+CNH deposits, which pay $R^d_t$ in CNH. It receives the endowments
+$y_{T,t}$ and $y_{NT}$ and a transfer $T_t$ from the government. Its
+budget constraint in CNY is
+
+$$
+S_tc_{T,t}+c_{NT,t}+b^h_t+E_td^h_t
+=S_ty_{T,t}+y_{NT}+Rb^h_{t-1}+E_tR^d_{t-1}d^h_{t-1}+T_t.
+\tag{M-2}
+$$
+
+The source states the preferences but writes no sector budget constraints.
+The constraints in (M-2), (M-6), and (M-9) adapt Reis (2), (10), and (13)
+to the source's notation. Section 1.5 shows that they consolidate to the
+source's balance of payments (7).
+
+Nontradable market clearing gives $c_{NT,t}=y_{NT}$, so the marginal
+utility of one CNY is $1/y_{NT}$ at every date. The household's three
+conditions are
+
+$$
+R=\frac1\beta,\qquad
+S_t=\frac{\iota y_{NT}}{c_{T,t}},\qquad
+d^h_t=\frac{\mu_t}{E_t\psi_t}.
+\tag{M-3}
+$$
+
+The first is the Euler equation for onshore bonds, Reis (4) with constant
+nontradable output. The second is the intratemporal condition, source (2)
+and Reis (6): higher tradable consumption goes with a stronger CNY. The
+third is deposit demand, from Section 1.5 of the source and Reis (5). The
+household holds deposits until the marginal liquidity benefit
+$\mu_t/(y_{NT}d^h_t)$ equals the CNY opportunity cost
+$E_t-\beta R^d_tE_{t+1}$ valued at $1/y_{NT}$. By the deposit rate
+condition (M-8), that cost equals $E_t\psi_t$, where $\psi_t$ is the
+marginal liquidity cost defined in Section 1.3. The household has no
+intertemporal condition in tradables because it cannot hold dollar assets.
+
+### 1.2 Foreign investors and noise traders
+
+A representative foreign investor has deep pockets, linear utility over
+dollar consumption $c^*_t$, and logarithmic utility from CNH deposits
+$d^f_t$:
+
+$$
+\sum_{t\geq0}(R^{\$})^{-t}\left[c^*_t+\gamma\log d^f_t\right],
+\qquad \gamma>0.
+\tag{M-4}
+$$
+
+One CNH deposit costs $E_t/S_t$ dollars at $t$ and pays
+$R^d_tE_{t+1}/S_{t+1}$ dollars at $t+1$. The first-order condition equates
+the marginal liquidity service to the discounted dollar return shortfall:
+
+$$
+\frac{E_t}{S_t}-\frac{R^d_t}{R^{\$}}\frac{E_{t+1}}{S_{t+1}}
+=\frac{\gamma}{d^f_t}.
+\tag{M-5}
+$$
+
+This is the exact condition of Section 1.5 of the source under perfect
+foresight. It matches Reis (8) with his $\Gamma_t$ equal to
+$\gamma R^{\$}S_{t+1}/E_t$. Demand is positive and finite only if the left
+side is positive: a CNH deposit must return less in dollars than a dollar
+asset. If it returned as much or more, the investor would demand an
+unlimited amount.
+
+Foreign noise traders hold $n_t$ CNH deposits. The position is exogenous,
+funded in dollars, and may have either sign. Reis has no noise traders.
+
+### 1.3 Offshore banks
+
+Competitive offshore banks issue CNH deposits $d_t$, hold CNH reserves
+$m_t$ at the central bank, and invest the rest in onshore bonds $b^b_t$.
+Reserves pay $R^m=1$ in CNH. Issuing deposits costs
+$\phi(m_t/d_t,\lambda_t)$ per deposit, where $\lambda_t$ is the liquidity
+policy parameter. As in Reis (9) and (10), a bank solves
 
 $$
 \begin{aligned}
-W &= R^{\$}B_{-1}^{\$}
-      +\sum_{j=0}^{\infty}\frac{y_{T,j}+\gamma}{(R^{\$})^j},\\
-w_0 &= 1+\frac{R_{-1}^d(d_{-1}^f+n_{-1})-n_0}{K},\\
-w_t &= 1+\frac{\bar R^d n_{t-1}-n_t}{K}\qquad(t\geq1).
+&\max_{b^b_t,m_t,d_t}\ Rb^b_t+E_{t+1}\left(R^mm_t-R^d_td_t\right)\\
+&\text{s.t.}\quad
+b^b_t+E_tm_t+E_t\phi(m_t/d_t,\lambda_t)d_t=E_td_t.
 \end{aligned}
+\tag{M-6}
 $$
 
-**Solve for $(c_t,d_t^f,B_t^{\$})$.** Use $F_t=d_t^f+n_t$ and
-$R_{t-1}^d=\bar R^d$ for $t\geq1$. At each date, solve the rows in
-order.
+Write $x_t=m_t/d_t$ for the reserve ratio and
+$\psi(x,\lambda)\equiv\phi(x,\lambda)-x\phi_x(x,\lambda)$ for the marginal
+cost of a deposit. The first-order conditions for reserves and deposits
+are
+
+$$
+E_t\left[1+\phi_x(x_t,\lambda_t)\right]=\beta R^mE_{t+1},
+\tag{M-7}
+$$
+
+$$
+R^d_tE_{t+1}=E_tR\left[1-\psi(x_t,\lambda_t)\right].
+\tag{M-8}
+$$
+
+(M-7) is reserve demand, source (3) and Reis (11). One more CNH reserve
+costs $E_t(1+\phi_x)$ CNY net of the liquidity cost it saves and pays
+$R^mE_{t+1}$ CNY next period. (M-8) is the deposit rate, the source's
+$R^d_t=E_tR(1-\psi_t)$ and Reis (12). Bank profits are zero at these two
+conditions. The source assumes $\phi_x<0$, $\phi_{xx}>0$,
+$\phi_\lambda\geq0$, and $\phi_{x\lambda}<0$. Section 4 gives the owner's
+full restrictions and the configured function.
+
+### 1.4 The government
+
+The government issues onshore bonds $B^g_t$, supplies CNH reserves $M_t$,
+holds dollar reserves $B^{\$}_t$ that earn $R^{\$}$, sets the liquidity
+parameter $\lambda_t$, and pays the transfer $T_t$. As in Reis, it
+receives the banks' liquidity costs $\phi(x_t,\lambda_t)D_t$. Its budget
+constraint in CNY is
 
 $$
 \begin{aligned}
-w_t c_t
-  &=(1-\beta)W(\beta R^{\$})^t
-    &&\text{Household welfare},\\
-\left(1-\beta\bar R^d\frac{w_t}{w_{t+1}}\right)c_t d_t^f
-  &=\gamma K
-    &&\text{Foreign deposit demand},\\
-B_t^{\$}-R^{\$}B_{t-1}^{\$}
-  &=y_{T,t}-c_t+\frac{c_t}{K}
-       (F_t-R^d_{t-1}F_{t-1})
-    &&\text{Balance of payments}.
+&S_tR^{\$}B^{\$}_{t-1}+B^g_t+E_tM_t+E_t\phi(x_t,\lambda_t)D_t\\
+&\qquad=S_tB^{\$}_t+RB^g_{t-1}+E_tR^mM_{t-1}+T_t.
 \end{aligned}
-\tag{FI-10}
+\tag{M-9}
 $$
 
-The first row implies $c_{t+1}/c_t=\beta R^{\$}w_t/w_{t+1}$.
-Substituting this into foreign deposit demand gives the second row, so
-its forward term is fully determined by the known weights. Recover
-$S_t=K/c_t$, $d_t^h=\mu_t/\bar\psi$, $D_t=d_t^h+d_t^f+n_t$,
-and $M_t=\bar xD_t$.
+Transfers are the residual of (M-9), as in Reis (14). Full-information
+policy has two legs, following Section 2.1 of the source.
 
-**Conditions for this direct solve.** Use $R^{\$}>1$, convergent
-present values, a continuation with $(R^{\$})^{-T}n_T/S_T\to0$,
-and the proposed terminal condition $(R^{\$})^{-T}A_T\to0$, where
-$A_T=B_T^{\$}-F_T/S_T$. Check $W>0$, $w_t>0$, a positive bracket in
-the second row, and $D_t>0$ at every date. The derivation in Section 3
-explains when the welfare solution applies and how to interpret a failed
-check.
+**Liquidity leg.** The government pegs the basis at one, $E_t=1$ at every
+date. By (M-7) with $R^m=1$, the peg requires
+$-\phi_x(x_t,\lambda_t)=1-\beta$. Policy meets this by supplying reserves
+so that the reserve ratio stays at its target, with the liquidity
+parameter at the parity point of that target:
 
-This is the contemporaneous allocation in Section 2 of the
-[model source](intervention-incomplete-information-source.md). The
-configuration supplies the full paths of $y_{T,t}$, $n_t$, and $\mu_t$.
-Equations (2), (3), corrected (5), (6), and (7) supply the exact private
-conditions. Equations (8), (10), and (11) provide first-order comparisons
-under their stated assumptions.
+$$
+M_t=\bar xD_t,\qquad \lambda_t=\bar\lambda,\qquad
+-\phi_x(\bar x,\bar\lambda)=1-\beta.
+\tag{M-10}
+$$
 
-### Why the systems differ
+Reis reaches the same peg with a different instrument. He varies the
+reserve rate, $R^m_t=R_t(1+\phi'(M_t/D_t))$ in his (15), for whatever
+reserve ratio results.
 
-- **The policy experiment changes which variables are given.** Reis
-  varies reserve supply and lets the reserve ratio respond through
-  deposit clearing. Here reserve supply adjusts to hold the ratio fixed.
-  This moves deposit clearing out of the three equations used to solve for
-  $(c_t,d_t^f,B_t^{\$})$. The household welfare equation takes its place.
-- **The peg uses a different instrument.** Reis sets $R_t^m$ to deliver
-  $E_t=1$ at the prevailing $x_t$. Here $R_t^m=1$ and the setting
-  $\bar\lambda$ delivers $E_t=1$ at the target $\bar x$. The marginal
-  reserve benefit holds aggregate conditions fixed in Reis and holds
-  $\lambda$ fixed here. With constant nontradable output,
-  $R=1/\beta$ and $R_t^d=\bar R^d$.
-- **The external accounts include noise traders.** The inherited foreign
-  liability is $F_{t-1}=d_{t-1}^f+n_{t-1}$. Its repayment and the current
-  inflow both use the date-$t$ dollar price of CNH. Both models keep the
-  liquidity cost payment within the domestic sector.
-- **The household liquidity coefficients use different units.** The
-  draft's $\mu_t$ corresponds to $y_{NT}$ times Reis's primitive deposit
-  utility coefficient.
-- **The terminal conditions apply to different positions.** Reis (20)
-  discounts foreign CNH deposits at their own return and uses the
-  resulting condition in (24). The proposed condition in this draft
-  discounts dollar net foreign assets at $R^{\$}$. In a stationary Reis
-  check with constant positive foreign deposits, his condition requires
-  $\bar R^d>1$.
+**Foreign exchange leg.** The government chooses dollar reserves
+$B^{\$}_t$ so that tradable consumption follows its permanent-income path.
+This is the path the household would choose if it could save in dollars at
+$R^{\$}$:
 
-## 2. Recovering prices, deposits, and reserves
+$$
+\frac{c_{T,t+1}}{c_{T,t}}=\beta R^{\$}.
+\tag{M-11}
+$$
+
+The country's intertemporal budget sets the level of the path, as derived
+in Section 2. This is the benchmark of Section 2.1 of the source. Reserves
+absorb noise-trader flows without moving consumption, source (8).
+Consumption responds to permanent income, and the revaluation of inherited
+foreign deposits enters as a wealth effect, source (10). The source states
+this to first order as a martingale, which is (M-11) with
+$\beta R^{\$}=1$. For $\beta R^{\$}\neq1$, (M-11) is the extension adopted
+in this draft. In Reis the paths of $M_t$ and $B^{\$}_t$ are exogenous.
+
+### 1.5 Market clearing
+
+The markets for reserves, deposits, and onshore bonds clear:
+
+$$
+M_t=m_t,\qquad D_t=d^h_t+d^f_t+n_t,\qquad B^g_t=b^h_t+b^b_t.
+\tag{M-12}
+$$
+
+With $D_t=M_t/x_t$ and (M-3), the deposit condition is source (6). Reis
+(17) is the same condition without noise traders. The nontradable market
+clears with $c_{NT,t}=y_{NT}$.
+
+For tradables, add the household budget (M-2) and the government budget
+(M-9). Substitute the bank balance sheet in (M-6) and bond market
+clearing. Use zero bank profits on the portfolio chosen at $t-1$,
+$Rb^b_{t-1}+E_tR^mM_{t-1}=E_tR^d_{t-1}D_{t-1}$. With
+$S_tc_{T,t}=\iota y_{NT}$ from (M-3), the result is the balance of
+payments, source (7):
+
+$$
+\begin{aligned}
+S_ty_{T,t}-\iota y_{NT}
+={}&S_t\left(B^{\$}_t-R^{\$}B^{\$}_{t-1}\right)\\
+&-E_t\left[(d^f_t+n_t)-R^d_{t-1}(d^f_{t-1}+n_{t-1})\right].
+\end{aligned}
+\tag{M-13}
+$$
+
+The left side is the trade balance. The right side is the reserve purchase
+net of interest on inherited reserves, less the net inflow from
+foreign-held CNH deposits. The liquidity cost does not appear. Banks pay
+it to the government, which returns it to households through the transfer.
+Reis (19) is the same identity without noise traders.
+
+Net foreign assets in dollars are
+$A_t\equiv B^{\$}_t-E_t(d^f_t+n_t)/S_t$. The source uses a no-Ponzi
+condition in its Section 2.1 without writing it out. This draft proposes
+
+$$
+\lim_{T\to\infty}\frac{A_T}{(R^{\$})^{T}}=0.
+\tag{M-14}
+$$
+
+Reis (20) instead discounts foreign CNH deposits at their own return.
+
+### 1.6 Equilibrium
+
+Under the liquidity leg (M-10), $x_t=\bar x$ and $E_t=1$ at every date.
+The marginal deposit cost and the deposit return are then constants, and
+household deposits follow from (M-3):
+
+$$
+\psi_t=\bar\psi\equiv\psi(\bar x,\bar\lambda),\qquad
+R^d_t=\bar R^d\equiv R(1-\bar\psi),\qquad
+d^h_t=\frac{\mu_t}{\bar\psi}.
+\tag{M-15}
+$$
+
+Banks supply any quantity of deposits at the return $\bar R^d$, because
+reserves are supplied to keep their cost per deposit at $\bar\psi$.
+
+**Definition.** Take as given the parameters, the paths
+$\{y_{T,t},n_t,\mu_t\}_{t\geq0}$, and the inherited values $B^{\$}_{-1}$,
+$d^f_{-1}$, $n_{-1}$, and $R^d_{-1}$. A full-information equilibrium is a
+set of paths $\{c_{T,t},S_t,E_t,x_t,d^h_t,d^f_t,D_t,R^d_t\}_{t\geq0}$ and
+$\{M_t,B^{\$}_t,\lambda_t\}_{t\geq0}$ such that
+
+1. the private conditions (M-3), (M-5), (M-7), and (M-8) and the clearing
+   conditions (M-12) and (M-13) hold at every date;
+2. policy follows the liquidity leg (M-10) and the foreign exchange leg
+   (M-11);
+3. the terminal condition (M-14) holds;
+4. consumption, prices, household and foreign deposits, aggregate
+   deposits, CNH reserves, and gross returns are positive. Both $n_t$ and
+   $B^{\$}_t$ may have either sign.
+
+**Reduction to three unknowns.** With (M-15) and
+$S_t=\iota y_{NT}/c_{T,t}$, every variable follows from tradable
+consumption, foreign deposits, and dollar reserves. Three conditions
+determine $(c_{T,t},d^f_t,B^{\$}_t)$: the consumption path (M-11) with its
+level, foreign deposit demand (M-5), and the balance of payments (M-13).
+In Reis the unknowns are $(x_t,d^f_t,E^{\$}_t)$ and the three conditions
+are his (21) to (23), given paths for $M_t$ and $B^{\$}_t$. Section 2
+solves the three conditions and Section 3 sets the two systems side by
+side.
+
+## 2. Solving the equilibrium
+
+Write $K=\iota y_{NT}$ for CNY spending on tradables and $c_t$ for
+$c_{T,t}$ where no confusion arises.
+
+### 2.1 Recovering prices, deposits, and reserves
 
 Full-information policy chooses $x_t=\bar x$, $\lambda_t=\bar\lambda$,
 and hence $E_t=1$, $\psi_t=\bar\psi$, $R_t^d=\bar R^d$ at every date.
-For a candidate consumption path, equations (2), (6), and reserve policy give
+For a candidate consumption path, source equations (2) and (6) and reserve
+policy give
 
 $$
 S_t=K/c_{T,t},\qquad d_t^h=\mu_t/\bar\psi,\qquad
@@ -147,7 +322,7 @@ D_t=d_t^h+d_t^f+n_t,\qquad M_t=\bar xD_t.
 \tag{FI-1}
 $$
 
-With $E_t=E_{t+1}=1$, the exact foreign-investor condition is
+With $E_t=E_{t+1}=1$, the exact foreign-investor condition (M-5) is
 
 $$
 \frac1{S_t}-\frac{\bar R^d}{R^{\$}S_{t+1}}
@@ -167,11 +342,12 @@ For constant consumption, (FI-1) implies $S_{t+1}=S_t$ because
 $K=\iota y_{NT}$ is constant. Substituting this into (FI-2) gives
 $[1-\bar R^d/R^{\$}]/S_t=\gamma/d_t^f$, hence
 $d_t^f=\kappa S_t$ with
-$\kappa=\gamma R^{\$}/(R^{\$}-\bar R^d)$, as in Section 2.1.
+$\kappa=\gamma R^{\$}/(R^{\$}-\bar R^d)$, as in Section 2.1 of the source.
 
 Let $F_t=d_t^f+n_t$. Given the inherited $B^{\$}_{-1}$,
-$F_{-1}=d^f_{-1}+n_{-1}$, and $R^d_{-1}$, equation (7) determines
-the dollar-reserve stock needed to implement the candidate path:
+$F_{-1}=d^f_{-1}+n_{-1}$, and $R^d_{-1}$, source equation (7), which is
+(M-13), determines the dollar-reserve stock needed to implement the
+candidate path:
 
 $$
 B_t^{\$}=R^{\$}B_{t-1}^{\$}+y_{T,t}-c_{T,t}
@@ -195,28 +371,16 @@ The last term contains the return gap and the revaluation of inherited
 foreign CNH liabilities. Calculate $\Delta B_t^{\$}$ and $\Delta M_t$ as
 differences of the resulting stocks.
 
-## 3. Deriving the welfare equation
+### 2.2 A present value budget
 
 Equations (FI-1) to (FI-5) recover the other variables from an
-admissible consumption path. Policy chooses that path by maximizing
-domestic household utility
-
-$$
-\max_{\{c_{T,t},B_t^{\$},d_t^f\}_{t\geq0}}
-\sum_{t=0}^{\infty}\beta^t\iota\log c_{T,t},
-\tag{FI-6}
-$$
-
-subject to (FI-2), (FI-4), the inherited positions, and all admissibility
-conditions. The nontradable and household liquidity utility terms are
-fixed by the supplied paths and (FI-1). To implement the source's
-no-Ponzi argument, the draft proposes a zero discounted terminal net
-asset value, $\lim_{T\to\infty}A_T/(R^{\$})^{T+1}=0$. A finite horizon
-computation should state its continuation or terminal asset treatment
-and check convergence as the horizon increases. The selected terminal
-reserve level affects the consumption path.
-
-### A present value budget for the draft
+admissible consumption path. The foreign exchange leg (M-11) fixes the
+growth rate of that path. Its level comes from the country's
+intertemporal budget, derived here. To implement the source's no-Ponzi
+argument, the draft proposes a zero discounted terminal net asset value,
+(M-14). A finite horizon computation should state its continuation or
+terminal asset treatment and check convergence as the horizon increases.
+The selected terminal reserve level affects the consumption path.
 
 Set $q=1/R^{\$}$. The foreign investor condition implies
 
@@ -235,6 +399,11 @@ w_0=1+\frac{R^d_{-1}(d^f_{-1}+n_{-1})-n_0}{K},
 \qquad
 w_t=1+\frac{\bar R^d n_{t-1}-n_t}{K}\quad(t\geq1).
 $$
+
+The weight $w_0$ exceeds one when inherited foreign deposits are positive
+and $n_0=0$. The inherited liability is fixed in CNH. Higher date-zero
+consumption means a stronger CNY, by (FI-1), and so a larger dollar
+repayment.
 
 Discount (FI-4), sum through date $T$, and pair each issue with its
 repayment through that date. The resulting finite-date identity is
@@ -263,44 +432,254 @@ The condition on the noise position holds, for example, for bounded
 $n_t$ and $c_t$. Equation (FI-7) can also be checked date by date against
 the reserve recursion before taking a limit.
 
-### A direct solution when the deposit constraints are slack
+### 2.3 The consumption path
 
-If every $w_t>0$ and $W>0$, the log objective and (FI-8) give the
-candidate
+The foreign exchange leg (M-11) gives $c_t=c_0(\beta R^{\$})^t$.
+Substitute this into (FI-8) and use $q\beta R^{\$}=\beta$. The budget then
+fixes the level:
 
 $$
-c_t^*=\frac{(1-\beta)W}{w_t}(\beta R^{\$})^t.
+\begin{aligned}
+c_t&=c_0(\beta R^{\$})^t,\qquad c_0=\frac{W}{\Omega},\\
+\Omega&\equiv\sum_{t=0}^{\infty}\beta^tw_t
+=\frac1{1-\beta}+\theta_0
+ -\frac{\bar\psi}{K}\sum_{t=0}^{\infty}\beta^tn_t,
+\qquad
+\theta_0\equiv\frac{R^d_{-1}(d^f_{-1}+n_{-1})}{K}.
+\end{aligned}
 \tag{FI-9}
 $$
 
-The first-order condition makes $q^t w_t c_t^*$ proportional to $\beta^t$.
-The present value budget fixes the constant of proportionality at
-$(1-\beta)W$. Log utility is strictly concave. With convergent utility and
-the stated continuation, (FI-9) is the unique optimum if it satisfies the
-deposit and other admissibility conditions at every date.
+Here $\theta_0$ is the inherited foreign CNH liability, with interest,
+relative to CNY spending on tradables. The closed form of $\Omega$ uses
+$\beta\bar R^d=1-\bar\psi$. The path requires $W>0$ and $\Omega>0$, and
+$\Omega$ converges for bounded noise positions.
 
-In particular, let $z_t=c_t-a c_{t+1}$. Check $z_t>0$. If
-$\mu_t/\bar\psi+n_t<0$, aggregate deposits are positive only when
-$z_t<\gamma K/(-\mu_t/\bar\psi-n_t)$. These are linear inequalities in
-consumption. If (FI-9) violates a strict deposit constraint, any
-admissible candidate still permits small budget-preserving changes of
-consumption at any two dates. Each such change affects only finitely many
-strict inequalities. At an optimum the marginal utility per dollar of
-present value must therefore be equal across all dates, which gives
-(FI-9) again. Under the positive-weight assumptions, a failed deposit
-check rules out an attained optimum with the stated strict constraints.
-Check feasibility separately before drawing any conclusion about the
-existence of admissible paths. Nonpositive weights require separate analysis.
+Two terms move date-zero consumption away from $(1-\beta)W$. A larger
+inherited liability lowers it, because the dollar value of that liability
+rises with consumption at date zero. Positive noise positions raise it.
+Noise traders accept the deposit return, so the country earns the wedge
+$\bar\psi$ on each position they hold.
 
-For a first check, set $n_t=0$ and $\beta R^{\$}=1$. Then consumption
-is constant from date 1 onward and $w_0>1$ when inherited foreign
-deposits are positive. In that case policy chooses lower date-zero
-consumption because higher consumption appreciates the currency and
-raises the dollar repayment on that inherited position. A stationary
-Reis allocation with fixed policy paths can satisfy the private
-equations and still differ from this welfare optimum.
+**Foreign deposits.** Along (FI-9),
+$c_t-ac_{t+1}=(1-\beta\bar R^d)c_t=\bar\psi c_t$. By (FI-3),
 
-## 4. Inputs and the basis peg
+$$
+d^f_t=\frac{\gamma K}{\bar\psi c_t}=\frac{\gamma}{\bar\psi}S_t.
+$$
+
+Foreign deposits are positive and finite at every date. Foreign investors
+hold a constant dollar value $\gamma/\bar\psi$ of CNH deposits, which
+equals the source's $\kappa$ when $\beta R^{\$}=1$.
+
+**Relation to the source.** With $n_t=0$ and $\beta R^{\$}=1$,
+consumption is constant at $c=(1-\beta)W/(1+\theta)$ with
+$\theta=(1-\beta)\theta_0$, the annuity value in Section 2.1 of the
+source. If the inherited deposits satisfy $d^f_{-1}=\kappa S_{-1}$ and
+$R^d_{-1}=\bar R^d$, this is source (10). Under (FI-9),
+$q^Tp_Tn_T=\beta^Tc_0n_T/K$, so the condition on the noise position in
+Section 2.2 holds for bounded $n_t$ whether or not $\beta R^{\$}=1$.
+
+**Why the path is not chosen by unrestricted welfare maximization.** An
+earlier version of this draft chose the consumption path to maximize
+household utility $\sum_t\beta^t\iota\log c_t$ subject to (FI-8). That
+problem gives $c_t$ proportional to $(\beta R^{\$})^t/w_t$, so consumption
+is lower at dates with a higher weight. With positive inherited foreign
+deposits, $w_0>1$. The planner would then lower date-zero consumption,
+which weakens the CNY and cuts the dollar value of the inherited CNH
+liability, and let the CNY recover at date one. Foreign investors foresee
+the recovery. By (FI-3), with positive weights, their demand at date $t$
+is finite only if
+
+$$
+\frac{w_t}{w_{t+1}}<\frac1{1-\bar\psi}.
+$$
+
+With no noise positions, the condition at date zero is
+$\theta_0<\bar\psi/(1-\bar\psi)$. The source reports $\theta_0$ of about
+one half in Reis's calibration, and the configured cost function has
+$\bar\psi<1-\beta$ by (FI-0a). At that magnitude the condition fails for
+every $\beta\geq2/3$. Welfare then rises as the path approaches the
+boundary at which foreign demand is unbounded, and no optimum is attained.
+The same failure arises at a later date when a large noise position is
+repaid. The benchmark in Section 2 of the source does not use the exchange
+rate to revalue CNH positions, and (FI-9) follows it. The tag (FI-6)
+belonged to the maximization problem and is no longer used.
+
+### 2.4 Three equations for three unknowns at each date
+
+Reis's Proposition 1 solves for three constant quantities on a balanced
+growth path, with deposits expressed relative to output. The system below
+solves for three quantities in levels at each date, given the previous
+date's positions and the full exogenous paths. Future exogenous values
+enter through coefficients computed before solving.
+
+**Inputs.** Read $\beta,\iota,y_{NT},\gamma,R^{\$},\bar x$ and the
+paths of $y_{T,t}$, $n_t$, and $\mu_t$ including their continuation.
+Take $B_{-1}^{\$}$, $d_{-1}^f$, $n_{-1}$, and $R_{-1}^d$ as initial
+values. For the configured liquidity cost function, set
+$K=\iota y_{NT}$, $\bar\psi=(1-\sqrt\beta)(1+\bar x\sqrt\beta)$, and
+$\bar R^d=(1-\bar\psi)/\beta$.
+
+**Known coefficients.** Compute wealth $W$ and the sum $\Omega$ once, from
+the endowment path, the noise path, and the inherited positions. The
+weights $w_t$ are needed only for the check (FI-7).
+
+$$
+\begin{aligned}
+W &= R^{\$}B_{-1}^{\$}
+      +\sum_{j=0}^{\infty}\frac{y_{T,j}+\gamma}{(R^{\$})^j},\\
+\Omega &= \frac1{1-\beta}
+      +\frac{R_{-1}^d(d_{-1}^f+n_{-1})}{K}
+      -\frac{\bar\psi}{K}\sum_{j=0}^{\infty}\beta^jn_j,\\
+w_0 &= 1+\frac{R_{-1}^d(d_{-1}^f+n_{-1})-n_0}{K},\\
+w_t &= 1+\frac{\bar R^d n_{t-1}-n_t}{K}\qquad(t\geq1).
+\end{aligned}
+$$
+
+**Solve for $(c_t,d_t^f,B_t^{\$})$.** Use $F_t=d_t^f+n_t$ and
+$R_{t-1}^d=\bar R^d$ for $t\geq1$. At each date, solve the rows in
+order.
+
+$$
+\begin{aligned}
+c_t
+  &=\frac{W}{\Omega}(\beta R^{\$})^t
+    &&\text{Permanent-income path},\\
+\bar\psi\,c_t d_t^f
+  &=\gamma K
+    &&\text{Foreign deposit demand},\\
+B_t^{\$}-R^{\$}B_{t-1}^{\$}
+  &=y_{T,t}-c_t+\frac{c_t}{K}
+       (F_t-R^d_{t-1}F_{t-1})
+    &&\text{Balance of payments}.
+\end{aligned}
+\tag{FI-10}
+$$
+
+The first row implies $c_{t+1}/c_t=\beta R^{\$}$. Substituting this into
+foreign deposit demand (FI-3) gives the second row, so its forward term is
+a known constant. Recover $S_t=K/c_t$, $d_t^h=\mu_t/\bar\psi$,
+$D_t=d_t^h+d_t^f+n_t$, and $M_t=\bar xD_t$.
+
+**Conditions for this direct solve.** Use $R^{\$}>1$, convergent
+present values, a continuation with $(R^{\$})^{-T}n_T/S_T\to0$,
+and the proposed terminal condition $(R^{\$})^{-T}A_T\to0$, where
+$A_T=B_T^{\$}-F_T/S_T$. Check $W>0$, $\Omega>0$, and $D_t>0$ at every
+date. Foreign deposits are positive by the second row because
+$\bar\psi>0$.
+
+This is the contemporaneous allocation in Section 2 of the
+[model source](intervention-incomplete-information-source.md). The
+configuration supplies the full paths of $y_{T,t}$, $n_t$, and $\mu_t$.
+Equations (2), (3), corrected (5), (6), and (7) supply the exact private
+conditions. Equations (8), (10), and (11) provide first-order comparisons
+under their stated assumptions.
+
+## 3. Differences from the Reis benchmark
+
+### 3.1 The equilibrium systems side by side
+
+Both models have perfect foresight and peg the offshore basis at one.
+Bahaj and Reis supply paths for offshore reserves $M_t$ and dollar
+reserves $B_t^{\$}$. They solve for the dollar exchange rate, foreign
+deposits, and the reserve ratio. In the full-information model here,
+policy fixes the reserve ratio at $\bar x$ and keeps tradable consumption
+on its permanent-income path. The solution gives the consumption path,
+foreign deposits, and the dollar reserves needed to implement that path.
+[Reis, April 2026 version, §2.6](../reference/ReisCNYCNH%20-%20main%20body.md)
+
+For the comparison, write the onshore price of a dollar as $S_t$
+($E_t^{\$}$ in Reis) and the dollar price of one CNH as $p_t=1/S_t$
+under the basis peg. Let $c_t=c_{T,t}$ and
+$V_t=B_t^{\$}-R^{\$}B_{t-1}^{\$}$ denote the reserve purchase net of
+interest on inherited reserves. In Reis, $c_t=\iota y_{NT,t}/S_t$ and
+$R_t^d=R_t(1-\psi(x_t))$. In the full-information model,
+$c_t=\iota y_{NT}/S_t$, the deposit return is fixed at $\bar R^d$, and
+$F_t=d_t^f+n_t$.
+
+| Role | Reis (21)–(23) | Full-information model |
+|---|---|---|
+| Policy inputs and unknowns | Given $M_t$ and $B_t^{\$}$, solve for $(S_t,d_t^f,x_t)$. | Given $\bar x$ and the exogenous paths, solve for $(c_t,d_t^f,B_t^{\$})$. |
+| Balance of payments | $V_t=y_{T,t}-c_t+p_t(d_t^f-R_{t-1}^d d_{t-1}^f)$, (21) in dollars. | $V_t=y_{T,t}-c_t+p_t(F_t-R_{t-1}^d F_{t-1})$, (FI-4). |
+| Foreign deposit demand | $d_t^f=\dfrac{\Gamma_t}{R^{\$} S_{t+1}/S_t-R_t^d}$, (22). | $d_t^f=\dfrac{\gamma R^{\$}S_{t+1}}{R^{\$} S_{t+1}/S_t-\bar R^d}$, from (FI-2). |
+| Deposit clearing | $d_t^f=M_t/x_t-d_t^h$, (23). Given $M_t$, this helps determine $x_t$. | $M_t=\bar x(d_t^h+d_t^f+n_t)$, (FI-1). Given $\bar x$, this recovers $M_t$. |
+| Condition selecting the consumption path | Together, (21)–(23) and the boundary conditions determine $S_t$ and hence $c_t$ for the supplied policy paths. | The foreign exchange leg (M-11) sets the growth rate of $c_t$, and the present value budget (FI-8) sets its level. This gives (FI-9). |
+
+**Reading the foreign deposit row.** Both formulas use the same
+exchange rate term $R^{\$}S_{t+1}/S_t$. Reis's deposit return $R_t^d$
+can vary with the reserve ratio and the domestic interest rate. In this
+draft, both are fixed, so the deposit return is $\bar R^d$. Reis takes
+the path of $\Gamma_t$ as given in §2.6. The draft fixes the underlying
+liquidity preference $\gamma$, so its numerator still moves with
+$S_{t+1}$. The two demand equations coincide when
+$R_t^d=\bar R^d$ and $\Gamma_t=\gamma R^{\$}S_{t+1}$.
+
+### 3.2 Why the systems differ
+
+- **The policy experiment changes which variables are given.** Reis
+  varies reserve supply and lets the reserve ratio respond through
+  deposit clearing. Here reserve supply adjusts to hold the ratio fixed.
+  This moves deposit clearing out of the three equations used to solve for
+  $(c_t,d_t^f,B_t^{\$})$. The permanent-income path takes its place.
+  Dollar reserves change roles in the same way. Reis takes their path as
+  given and the exchange rate clears the balance of payments. Here the
+  consumption path is set and dollar reserves clear it.
+- **Deposit supply is perfectly elastic here.** In Reis, reserves are
+  given, so the quantity of deposits moves the reserve ratio and with it
+  the deposit return $R_t(1-\psi(x_t))$. Here reserves accommodate
+  deposits at $\bar x$, so banks supply any quantity at $\bar R^d$ and
+  foreign deposits are determined by demand alone.
+- **The peg uses a different instrument.** Reis sets $R_t^m$ to deliver
+  $E_t=1$ at the prevailing $x_t$. Here $R_t^m=1$ and the setting
+  $\bar\lambda$ delivers $E_t=1$ at the target $\bar x$. The marginal
+  reserve benefit holds aggregate conditions fixed in Reis and holds
+  $\lambda$ fixed here. With constant nontradable output,
+  $R=1/\beta$ and $R_t^d=\bar R^d$.
+- **The external accounts include noise traders.** The inherited foreign
+  liability is $F_{t-1}=d_{t-1}^f+n_{t-1}$. Its repayment and the current
+  inflow both use the date-$t$ dollar price of CNH. Both models keep the
+  liquidity cost payment within the domestic sector.
+- **The household liquidity coefficients use different units.** The
+  draft's $\mu_t$ corresponds to $y_{NT}$ times Reis's primitive deposit
+  utility coefficient.
+- **The terminal conditions apply to different positions.** Reis (20)
+  discounts foreign CNH deposits at their own return and uses the
+  resulting condition in (24). The proposed condition in this draft
+  discounts dollar net foreign assets at $R^{\$}$. In a stationary Reis
+  check with constant positive foreign deposits, his condition requires
+  $\bar R^d>1$.
+
+### 3.3 Checking the stationary benchmark
+
+Reis §4.1 provides targets for checking the stationary private equations.
+At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
+$d^f/D$, and set $M=\bar xD$. Given the draft's own $\bar\psi$ and
+$a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
+$\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
+check. Reis's fitted liquidity cost and reserve remuneration give
+different wedges, so matching his deposit targets requires recalculating
+these coefficients for the draft. This check holds the exchange rate
+constant, so it needs $R^{\$}>\bar R^d$ for a positive $\gamma$. The
+condition holds automatically when $\beta R^{\$}=1$.
+
+For the foreign demand check, specialize Reis (22) to constant prices
+and divide by $Y$. The April 2026 version's equation (27) has a typo
+confirmed by Yang Lu. Its left side is printed as $d^f/(Yx)$ and should
+read $d^f/Y$, as follows from (22) using the same definition of $\Gamma$.
+The [published version, equation (29)](https://researchonline.lse.ac.uk/id/eprint/141134/1/1-s2.0-S0164070426000467-main.pdf#page=6)
+uses $d^f/Y$.
+
+For a first check of the consumption path, set $n_t=0$ from date $-1$
+on and $\beta R^{\$}=1$ with a constant endowment, and start from
+stationary positions: $d^f_{-1}=\kappa S_{-1}$, $R^d_{-1}=\bar R^d$, and
+$B^{\$}_{-1}$ from stationary (FI-4) at $S_{-1}$. Then (FI-9) keeps
+consumption at $K/S_{-1}$ at every date, so the path reproduces the
+stationary allocation.
+
+## 4. Algorithm
+
+### 4.1 Inputs and the basis peg
 
 Use [`full-information/parameters.yaml`](full-information/parameters.yaml),
 [`full-information/initial-conditions.yaml`](full-information/initial-conditions.yaml),
@@ -330,7 +709,7 @@ $\phi_x(1,\lambda)=0$ for every $\lambda$ and $\phi$ is smooth there,
 then $\phi_{x\lambda}(1,\lambda)=0$ at that boundary. The zero-reserve
 cost equals the liquidity-policy parameter exactly.
 
-### Liquidity cost function
+### 4.2 Liquidity cost function
 
 A class satisfying these restrictions is obtained from a marginal reserve
 benefit $b(x,\lambda)$. On $0<x<1$ and $0<\lambda<1$, let $b$ be
@@ -380,12 +759,10 @@ $$
 -\phi_x(\bar x,\bar\lambda)&=1-\beta,\\
 \bar\psi&=\phi(\bar x,\bar\lambda)-\bar x\phi_x(\bar x,\bar\lambda),\\
 \bar R^d&=R(1-\bar\psi),
-\qquad 0<\bar\psi<1,\quad R^{\$}>\bar R^d.
+\qquad 0<\bar\psi<1.
 \end{aligned} \tag{FI-0}
 $$
 
-The last inequality ensures a positive foreign return gap at constant
-consumption. It allows $R^{\$}$ and $1/\beta$ to differ.
 The selected form (FI-C) gives closed forms for the parity point and
 the required cost values.
 
@@ -397,46 +774,47 @@ $$
 $$
 
 For any $0<\beta,\bar x<1$, this gives a unique
-$0<\bar\lambda<1$ and $0<\bar\psi<1$; the configured $R^{\$}$ must
-still satisfy $R^{\$}>\bar R^d$.
+$0<\bar\lambda<1$ and $0<\bar\psi<1$.
 
-## 5. Checking the stationary benchmark
+### 4.3 Steps and reporting
 
-Reis §4.1 provides targets for checking the stationary private equations.
-At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
-$d^f/D$, and set $M=\bar xD$. Given the draft's own $\bar\psi$ and
-$a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
-$\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
-check. Reis's fitted liquidity cost and reserve remuneration give
-different wedges, so matching his deposit targets requires recalculating
-these coefficients for the draft.
-
-For the foreign demand check, specialize Reis (22) to constant prices
-and divide by $Y$. The April 2026 version's equation (27) has a typo
-confirmed by Yang Lu. Its left side is printed as $d^f/(Yx)$ and should
-read $d^f/Y$, as follows from (22) using the same definition of $\Gamma$.
-The [published version, equation (29)](https://researchonline.lse.ac.uk/id/eprint/141134/1/1-s2.0-S0164070426000467-main.pdf#page=6)
-uses $d^f/Y$.
-
-## 6. Computation and reporting
-
-1. Validate the three config files and solve (FI-0). Stop on a failed
-   domain, parity, or admissibility check.
-2. Compute the coefficients listed with (FI-10) and solve its three rows
-   in order. Check the conditions stated with that system. If a condition
-   fails, assess the welfare problem and admissibility as described in
-   Section 3.
-3. Recover and check the remaining variables with (FI-1) and (FI-5). Check the
-   residuals of source (2), (3), corrected (5), (6), and (7), the present
-   value check (FI-7), and positivity. Report absolute and scaled residuals
-   at configured tolerances.
-4. Save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,
+1. **Validate.** Read the three config files. Stop if a required value is
+   `null` or outside the domain in Section 4.1.
+2. **Parity point.** Compute $\bar\lambda$, $\bar\psi$, and $\bar R^d$
+   from (FI-0a) and check (FI-0). Set $K=\iota y_{NT}$, $q=1/R^{\$}$, and
+   $a=\bar R^d/R^{\$}$. Stop unless $R^{\$}>1$.
+3. **Tails.** Extend $y_{T,t}$, $n_t$, and $\mu_t$ beyond the last listed
+   date with the configured continuation. Compute the infinite sums in $W$
+   and $\Omega$ in closed form where the continuation allows it. Otherwise
+   truncate them and check the tail against the configured horizon
+   convergence tolerance.
+4. **Consumption.** Compute $W$, $\Omega$, $c_0=W/\Omega$, and
+   $c_t=c_0(\beta R^{\$})^t$, the first row of (FI-10). Stop unless $W>0$
+   and $\Omega>0$.
+5. **Prices and deposits.** Compute $S_t=K/c_t$,
+   $d_t^f=\gamma K/(\bar\psi c_t)$, $d_t^h=\mu_t/\bar\psi$,
+   $D_t=d_t^h+d_t^f+n_t$, and $M_t=\bar xD_t$. Stop unless $D_t>0$ at
+   every date.
+6. **Reserves.** Starting from $B^{\$}_{-1}$, $d^f_{-1}$, $n_{-1}$, and
+   $R^d_{-1}$, iterate the balance of payments row of (FI-10) forward to
+   obtain $B_t^{\$}$. Compute $A_t$ and the changes $\Delta B_t^{\$}$ and
+   $\Delta M_t$. The date-zero change in $M$ uses the inherited $M_{-1}$.
+7. **Checks.** Check the residuals of source (2), (3), corrected (5), (6),
+   and (7), the asset identity (FI-5), the present value check (FI-7) at
+   every date, and positivity. Check that $q^TA_T$ approaches zero as the
+   horizon increases. Report absolute and scaled residuals at configured
+   tolerances.
+8. **Save.** Save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,
    D_t,M_t,B_t^{\$},A_t$ and the reserve changes. Record config hashes,
    solver status, horizon, continuation treatment, and boundary checks.
-5. First check the stationary private equations against Reis (22), (26),
-   and (28) with unit growth, $n=0$, and translated parameters. Compare small
-   deviations with (5′), (8), (10), and (11) only under the assumptions
-   behind those approximations.
+9. **Benchmarks.** First check the stationary private equations against
+   Reis (22), (26), and (28) with unit growth, $n=0$, and translated
+   parameters, and run the stationary check of the consumption path in
+   Section 3.3. Compare small deviations with (5′), (8), (10), and (11)
+   only under the assumptions behind those approximations.
+
+Every stop names the failed check and the date at which it failed. No
+value is substituted and no alternative path is computed.
 
 The source does not prove existence or uniqueness. Report numerical failure
 as such, not as proof that no equilibrium exists. This draft contains no
