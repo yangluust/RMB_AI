@@ -161,7 +161,9 @@ $R^mE_{t+1}$ CNY next period. (M-8) is the deposit rate, the source's
 $R^d_t=E_tR(1-\psi_t)$ and Reis (12). Bank profits are zero at these two
 conditions. The source assumes $\phi_x<0$, $\phi_{xx}>0$,
 $\phi_\lambda\geq0$, and $\phi_{x\lambda}<0$. Section 4 gives the owner's
-full restrictions and the configured function.
+full restrictions and two options for the function. Under option B, from
+Reis, $\phi_x$ is a separately fitted marginal cost function and not the
+derivative of $\phi$.
 
 ### 1.4 The government
 
@@ -497,9 +499,12 @@ $$
 
 With no noise positions, the condition at date zero is
 $\theta_0<\bar\psi/(1-\bar\psi)$. The source reports $\theta_0$ of about
-one half in Reis's calibration, and the configured cost function has
-$\bar\psi<1-\beta$ by (FI-0a). At that magnitude the condition fails for
-every $\beta\geq2/3$. Welfare then rises as the path approaches the
+one half in Reis's calibration. Cost option A has $\bar\psi<1-\beta$ by
+(FI-0a), so at that magnitude the condition fails for every
+$\beta\geq2/3$. Cost option B with Reis's constants has
+$\bar\psi<1.13(1-\beta)$ for any admissible target, by the bound stated
+after (FI-0b), so the condition fails there as well for every
+$\beta\geq0.71$. Welfare then rises as the path approaches the
 boundary at which foreign demand is unbounded, and no optimum is attained.
 The same failure arises at a later date when a large noise position is
 repaid. The benchmark in Section 2 of the source does not use the exchange
@@ -516,9 +521,10 @@ enter through coefficients computed before solving.
 
 **Inputs.** Read $\beta,\iota,y_{NT},\gamma,R^{\$},\bar x$ and the
 paths of $y_{T,t}$, $n_t$, and $\mu_t$ including their continuation.
-Take $B_{-1}^{\$}$, $d_{-1}^f$, $n_{-1}$, and $R_{-1}^d$ as initial
-values. For the configured liquidity cost function, set
-$K=\iota y_{NT}$, $\bar\psi=(1-\sqrt\beta)(1+\bar x\sqrt\beta)$, and
+Cost option B also needs the constants $\lambda_1$, $\lambda_3$, and
+$\rho$ of (FI-E). Take $B_{-1}^{\$}$, $d_{-1}^f$, $n_{-1}$, and
+$R_{-1}^d$ as initial values. Set $K=\iota y_{NT}$. Take $\bar\psi$ from
+(FI-0a) under option A and from (FI-0b) under option B. Set
 $\bar R^d=(1-\bar\psi)/\beta$.
 
 **Known coefficients.** Compute wealth $W$ and the sum $\Omega$ once, from
@@ -575,6 +581,66 @@ configuration supplies the full paths of $y_{T,t}$, $n_t$, and $\mu_t$.
 Equations (2), (3), corrected (5), (6), and (7) supply the exact private
 conditions. Equations (8), (10), and (11) provide first-order comparisons
 under their stated assumptions.
+
+### 2.5 Which consumption paths policy can implement
+
+The permanent-income path is one of many paths that reserve policy could
+deliver. Households cannot hold dollars, so tradable consumption at each
+date is what the reserve purchase leaves through (FI-4). A consumption
+path can be implemented if it meets three conditions.
+
+1. **The budget.** The path satisfies (FI-8),
+   $\sum_tq^tw_tc_t=W$. Date-zero consumption carries the weight $w_0$,
+   which includes the revaluation of the inherited CNH liabilities.
+2. **A cap on growth.** By (FI-3), foreign deposit demand is finite only
+   if $c_t>ac_{t+1}$. With $a=\bar R^d/R^{\$}=(1-\bar\psi)/(\beta R^{\$})$,
+   this is the cap (FI-11) below.
+3. **Positivity.** $c_t>0$ and $D_t>0$ at every date.
+
+$$
+\frac{c_{t+1}}{c_t}<\frac{\beta R^{\$}}{1-\bar\psi}.
+\tag{FI-11}
+$$
+
+A foreseen appreciation of the CNY beyond the trend $\beta R^{\$}$ cannot
+exceed the wedge $\bar\psi$. Beyond that point a CNH deposit returns at
+least as much in dollars as a dollar asset, and foreign demand is
+unbounded. The permanent-income path (FI-9) grows at $\beta R^{\$}$, so it
+lies below the cap by the factor $1-\bar\psi$.
+
+There is no matching floor. Consumption can fall at any rate. Foreign
+deposits then shrink toward $\gamma S_t$ and stay positive. Dollar
+reserves may have either sign in this draft, so only the budget limits a
+falling path.
+
+**The cap and the liquidity cost function.** With the basis at one and
+$R^m=1$, reserve demand (M-7) gives $-\phi_x=1-\beta$. The wedge is then
+
+$$
+\bar\psi=\phi(\bar x,\bar\lambda)+\bar x(1-\beta).
+\tag{FI-12}
+$$
+
+The wedge is the liquidity cost per deposit plus the interest forgone on
+the reserves held against it. The cost function and the target $\bar x$
+therefore set the cap.
+
+| Cost option of Section 4.2 | Wedge $\bar\psi$ | Cap on $c_{t+1}/c_t$ |
+|---|---|---|
+| A. Rational function (FI-C), any target $0<\bar x<1$ | $(1-\sqrt\beta)(1+\bar x\sqrt\beta)$, between $1-\sqrt\beta$ and $1-\beta$ | Between $\sqrt\beta R^{\$}$ and $R^{\$}$ |
+| B. Reis's function (FI-E), any target $1/(1+\lambda_1)<\bar x<1$ | $(1-\beta)\left[\bar x+(1-\bar x)^{\lambda_3-\lambda_1}/(\rho\bar x)\right]$ | $\beta R^{\$}/(1-\bar\psi)$ |
+
+Under option A the wedge rises with the target $\bar x$. The interest
+forgone on a larger reserve holding outweighs the fall in the liquidity
+cost. Under option B the interest term $(1-\beta)\bar x$ also rises with
+the target, and the liquidity cost term falls with it when
+$\lambda_3\geq\lambda_1$.
+
+Under either option the wedge cannot move far while the basis stays at
+one and reserves pay $R^m=1$. A larger wedge, and so a looser cap, needs
+a basis away from one or a different reserve rate, which is Reis's
+instrument. A larger wedge also lowers household deposits, because
+$d^h_t=\mu_t/(E_t\psi_t)$.
 
 ## 3. Differences from the Reis benchmark
 
@@ -659,7 +725,10 @@ $a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
 $\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
 check. Reis's fitted liquidity cost and reserve remuneration give
 different wedges, so matching his deposit targets requires recalculating
-these coefficients for the draft. This check holds the exchange rate
+these coefficients for the draft. That holds under cost option B as well.
+It uses Reis's function, but with $R^m=1$ the peg at a given reserve
+ratio needs a scale $\bar\lambda$ that differs from his fitted
+$\lambda_4$, so the wedge differs from his calibration. This check holds the exchange rate
 constant, so it needs $R^{\$}>\bar R^d$ for a positive $\gamma$. The
 condition holds automatically when $\beta R^{\$}=1$.
 
@@ -687,7 +756,9 @@ and [`full-information/exogenous-path.yaml`](full-information/exogenous-path.yam
 Every required `null` must be supplied before a run. The source supplies no
 numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
 $0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
-$y_{T,t}>0$, and $\mu_t>0$. Both $n_t$ and $B_t^{\$}$ may have either sign.
+$y_{T,t}>0$, and $\mu_t>0$. Cost option B also requires
+$\lambda_1,\lambda_3,\rho>0$ and a target $\bar x>1/(1+\lambda_1)$.
+Both $n_t$ and $B_t^{\$}$ may have either sign.
 All computed consumption, prices, household and foreign deposits, aggregate
 deposits, CNH reserves $M_t$, and gross returns must be positive.
 
@@ -709,7 +780,14 @@ $\phi_x(1,\lambda)=0$ for every $\lambda$ and $\phi$ is smooth there,
 then $\phi_{x\lambda}(1,\lambda)=0$ at that boundary. The zero-reserve
 cost equals the liquidity-policy parameter exactly.
 
+Option A in Section 4.2 meets all of these restrictions. Option B is
+Reis's fitted function and meets them only in part, as stated there.
+
 ### 4.2 Liquidity cost function
+
+The parameter config selects one of two options through `phi.family`.
+
+#### Option A: rational function with a liquidity parameter
 
 A class satisfying these restrictions is obtained from a marginal reserve
 benefit $b(x,\lambda)$. On $0<x<1$ and $0<\lambda<1$, let $b$ be
@@ -728,7 +806,8 @@ $-\phi_x=b$, $\phi_{xx}=-b_x\geq0$,
 $\phi_\lambda=\int_x^1b_\lambda\,du\geq0$, and
 $\phi_{x\lambda}=-b_\lambda<0$ in the interior.
 
-The parameter config selects the following member of the class.
+Option A, `rational_zero_reserve_lambda` in the config, is the following
+member of the class.
 
 $$
 \phi(x,\lambda)=\frac{\lambda(1-x)^2}{1-\lambda x},
@@ -776,13 +855,105 @@ $$
 For any $0<\beta,\bar x<1$, this gives a unique
 $0<\bar\lambda<1$ and $0<\bar\psi<1$.
 
+#### Option B: Reis's fitted function with a liquidity scale
+
+Option B, `reis_fitted` in the config, starts from the parameterization
+in Reis (33). Reis specifies the total and the marginal liquidity cost
+separately, as $\tilde\phi(x)=\lambda_4(1-x)^{\lambda_3}$ and
+$\tilde\phi'(x)=-\lambda_2x(1-x)^{\lambda_1}$. The exponents $\lambda_1$
+and $\lambda_3$ set the shape of the two functions. The coefficients
+$\lambda_2$ and $\lambda_4$ set their scale.
+
+The liquidity parameter of this draft is the scale. Set
+$\lambda\equiv\lambda_4$, which is the zero-reserve cost, and let
+$\lambda_2=\rho\lambda$ move in proportion, with $\rho$ a fixed constant:
+
+$$
+\begin{aligned}
+\phi(x,\lambda)&=\lambda(1-x)^{\lambda_3},\\
+\phi_x(x,\lambda)&=-\rho\lambda x(1-x)^{\lambda_1},\\
+\psi(x,\lambda)&\equiv\phi-x\phi_x
+=\lambda\left[(1-x)^{\lambda_3}+\rho x^2(1-x)^{\lambda_1}\right].
+\end{aligned}
+\tag{FI-E}
+$$
+
+Under option B, $\phi_x$ denotes the marginal cost function in the second
+line. It is not the partial derivative of the first line. With $\rho$ at
+the ratio of Reis's fitted $\lambda_2$ to his $\lambda_4$, and $\lambda$
+at his $\lambda_4$, (FI-E) is Reis (33).
+
+Both coefficients must move together. Reserve demand (M-7) uses the
+marginal function, which does not contain $\lambda_4$. With $\lambda_2$
+fixed, the peg with $R^m=1$ would pin the reserve ratio whatever the
+value of $\lambda_4$.
+[Reis's new-calibration version](../reference/ReisCNYCNH_NewCalibration%20-%20main%20body.md)
+represents liquidity policy in the same way. Its Section 5.2 raises
+$\lambda_2$ and $\lambda_4$ proportionately and holds $\lambda_1$ and
+$\lambda_3$ fixed.
+
+Reis fits the four constants to the Hong Kong interbank CNH market over
+$0.15\leq x\leq0.4$. Table 1 of the April 2026 version is read here as
+$(\lambda_1,\lambda_2,\lambda_3,\lambda_4)=(7.251,\,1.900,\,10.50,\,0.029)$.
+The table is garbled in the reference file. Two things support the
+reading. It reproduces the values Reis reports at $x=0.27$:
+$\tilde\phi=0.0011$, $\tilde\phi'=-0.0524$, and $\tilde\psi=0.0152$.
+Table 1 of the new-calibration version lists
+$\lambda_1,\lambda_3=7.251,\,10.493$ and
+$\lambda_2,\lambda_4=1.236,\,0.0192$, where the second pair is scaled by
+0.650 from the fit. Both tables put $\rho$ near 65.
+
+With $R^m=1$ and the basis at one, (FI-0) gives closed forms for the
+parity point at the target $\bar x$. Solve for and check
+
+$$
+\begin{aligned}
+\bar\lambda&=\frac{1-\beta}{\rho\,\bar x(1-\bar x)^{\lambda_1}},
+\qquad \frac1{1+\lambda_1}<\bar x<1,\qquad 0<\bar\lambda<1,\\
+\phi(\bar x,\bar\lambda)&=\frac{(1-\beta)(1-\bar x)^{\lambda_3-\lambda_1}}
+{\rho\,\bar x},\\
+\bar\psi&=(1-\beta)\left[\bar x+\frac{(1-\bar x)^{\lambda_3-\lambda_1}}
+{\rho\,\bar x}\right],\\
+\bar R^d&=R(1-\bar\psi),
+\qquad 0<\bar\psi<1.
+\end{aligned} \tag{FI-0b}
+$$
+
+Any target has exactly one $\bar\lambda>0$. If $\lambda_3\geq\lambda_1$,
+the wedge satisfies
+$(1-\beta)\bar x<\bar\psi<(1-\beta)\left[1+(1+\lambda_1)/\rho\right]$.
+
+Option B differs from option A in three ways.
+
+- **The marginal cost is fitted separately.** $\phi_x$ is not the
+  derivative of $\phi$, so the construction (FI-B) does not apply. In
+  Reis the marginal cost holds aggregate conditions fixed, so the two are
+  distinct objects.
+- **The marginal benefit is hump-shaped.** $-\phi_x$ rises with $x$ up to
+  $x=1/(1+\lambda_1)$ and falls after it. The target must lie on the
+  falling branch, where the owner's restriction $\phi_{xx}\geq0$ holds
+  for the marginal function. On that branch $\bar\lambda$ rises with the
+  target, as in option A.
+- **The owner's restrictions (FI-A) hold only in part.** For positive
+  constants and $0\leq\lambda<1$, these hold: $\phi\geq0$,
+  $\phi(1,\lambda)=0$, $\phi(0,\lambda)=\lambda$, $-\phi_x\geq0$,
+  $-\phi_x(1,\lambda)=0$, $\phi_\lambda\geq0$, and $\phi_{x\lambda}<0$ in
+  the interior. The condition $\phi_{xx}\geq0$ holds only for
+  $x\geq1/(1+\lambda_1)$. The condition $-\phi_x\leq1$ holds at every $x$
+  only if the peak value
+  $\rho\bar\lambda\,\lambda_1^{\lambda_1}/(1+\lambda_1)^{1+\lambda_1}$ is
+  at most one. Step 2 of Section 4.3 checks it.
+
 ### 4.3 Steps and reporting
 
 1. **Validate.** Read the three config files. Stop if a required value is
-   `null` or outside the domain in Section 4.1.
+   `null` or outside the domain in Section 4.1. Cost option B also
+   requires `lambda_1`, `lambda_3`, and `rho`.
 2. **Parity point.** Compute $\bar\lambda$, $\bar\psi$, and $\bar R^d$
-   from (FI-0a) and check (FI-0). Set $K=\iota y_{NT}$, $q=1/R^{\$}$, and
-   $a=\bar R^d/R^{\$}$. Stop unless $R^{\$}>1$.
+   from (FI-0a) under option A or from (FI-0b) under option B, and check
+   (FI-0). Under option B, also stop if a condition in (FI-0b) or the
+   peak condition of Section 4.2 fails. Set $K=\iota y_{NT}$,
+   $q=1/R^{\$}$, and $a=\bar R^d/R^{\$}$. Stop unless $R^{\$}>1$.
 3. **Tails.** Extend $y_{T,t}$, $n_t$, and $\mu_t$ beyond the last listed
    date with the configured continuation. Compute the infinite sums in $W$
    and $\Omega$ in closed form where the continuation allows it. Otherwise
@@ -805,8 +976,9 @@ $0<\bar\lambda<1$ and $0<\bar\psi<1$.
    horizon increases. Report absolute and scaled residuals at configured
    tolerances.
 8. **Save.** Save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,
-   D_t,M_t,B_t^{\$},A_t$ and the reserve changes. Record config hashes,
-   solver status, horizon, continuation treatment, and boundary checks.
+   D_t,M_t,B_t^{\$},A_t$ and the reserve changes. Record the cost option,
+   config hashes, solver status, horizon, continuation treatment, and
+   boundary checks.
 9. **Benchmarks.** First check the stationary private equations against
    Reis (22), (26), and (28) with unit growth, $n=0$, and translated
    parameters, and run the stationary check of the consumption path in

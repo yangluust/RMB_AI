@@ -1,13 +1,26 @@
-# Fill every null before a numerical full-information run.
+# Fill every null that the chosen phi.family requires before a numerical
+# full-information run.
 beta: null
 iota: null
 y_NT: null
 gamma: null
 R_dollar: null
+# Target reserve ratio, required for both families. For reis_fitted it must
+# exceed 1 / (1 + lambda_1).
 x_bar: null
 phi:
+  # One of: rational_zero_reserve_lambda (option A), reis_fitted (option B).
   family: rational_zero_reserve_lambda
-  # phi(x, lambda) = lambda * (1-x)^2 / (1-lambda*x), 0 <= lambda < 1
+  # rational_zero_reserve_lambda:
+  #   phi(x, lambda)   = lambda * (1-x)^2 / (1-lambda*x), 0 <= lambda < 1
+  # reis_fitted, Reis (33) with lambda = lambda_4 and lambda_2 = rho * lambda:
+  #   phi(x, lambda)   = lambda * (1-x)^lambda_3
+  #   phi_x(x, lambda) = -rho * lambda * x * (1-x)^lambda_1
+  # lambda_1, lambda_3 and rho are required for reis_fitted only.
+  # rho is the ratio lambda_2 / lambda_4 of Reis's fitted values.
+  lambda_1: null
+  lambda_3: null
+  rho: null
 solver:
   absolute_residual_tolerance: null
   scaled_residual_tolerance: null
