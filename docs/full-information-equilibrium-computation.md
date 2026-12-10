@@ -1,3 +1,9 @@
+---
+header-includes:
+  - \usepackage{algorithm}
+  - \usepackage{algpseudocode}
+---
+
 # Full-information equilibrium: computation draft
 
 **Status:** draft for Yang Lu's review. This draft accompanies the
@@ -5,7 +11,8 @@
 
 Section 1 states the full-information model in the order of Section 2 of
 Reis. Section 2 solves it. Section 3 compares the solution with the Reis
-benchmark. Section 4 gives the inputs and the algorithm.
+benchmark. Section 4 specifies the liquidity cost function. Section 5
+gives the inputs and the algorithm.
 
 ## 1. The full-information model
 
@@ -578,9 +585,9 @@ $\bar\psi>0$.
 This is the contemporaneous allocation in Section 2 of the
 [model source](intervention-incomplete-information-source.md). The
 configuration supplies the full paths of $y_{T,t}$, $n_t$, and $\mu_t$.
-Equations (2), (3), corrected (5), (6), and (7) supply the exact private
-conditions. Equations (8), (10), and (11) provide first-order comparisons
-under their stated assumptions.
+Equations (2), (3), (6), and (7) of the source and (M-5) of this draft
+supply the exact private conditions. Equations (8), (10), and (11) of the
+source provide first-order comparisons under their stated assumptions.
 
 ### 2.5 Which consumption paths policy can implement
 
@@ -625,7 +632,7 @@ The wedge is the liquidity cost per deposit plus the interest forgone on
 the reserves held against it. The cost function and the target $\bar x$
 therefore set the cap.
 
-| Cost option of Section 4.2 | Wedge $\bar\psi$ | Cap on $c_{t+1}/c_t$ |
+| Cost option of Section 4 | Wedge $\bar\psi$ | Cap on $c_{t+1}/c_t$ |
 |---|---|---|
 | A. Rational function (FI-C), any target $0<\bar x<1$ | $(1-\sqrt\beta)(1+\bar x\sqrt\beta)$, between $1-\sqrt\beta$ and $1-\beta$ | Between $\sqrt\beta R^{\$}$ and $R^{\$}$ |
 | B. Reis's function (FI-E), any target $1/(1+\lambda_1)<\bar x<1$ | $(1-\beta)\left[\bar x+(1-\bar x)^{\lambda_3-\lambda_1}/(\rho\bar x)\right]$ | $\beta R^{\$}/(1-\bar\psi)$ |
@@ -716,51 +723,11 @@ $R_t^d=\bar R^d$ and $\Gamma_t=\gamma R^{\$}S_{t+1}$.
   check with constant positive foreign deposits, his condition requires
   $\bar R^d>1$.
 
-### 3.3 Checking the stationary benchmark
+## 4. Liquidity cost function
 
-Reis §4.1 provides targets for checking the stationary private equations.
-At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
-$d^f/D$, and set $M=\bar xD$. Given the draft's own $\bar\psi$ and
-$a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
-$\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
-check. Reis's fitted liquidity cost and reserve remuneration give
-different wedges, so matching his deposit targets requires recalculating
-these coefficients for the draft. That holds under cost option B as well.
-It uses Reis's function, but with $R^m=1$ the peg at a given reserve
-ratio needs a scale $\bar\lambda$ that differs from his fitted
-$\lambda_4$, so the wedge differs from his calibration. This check holds the exchange rate
-constant, so it needs $R^{\$}>\bar R^d$ for a positive $\gamma$. The
-condition holds automatically when $\beta R^{\$}=1$.
+The parameter config selects one of two options through `phi.family`.
 
-For the foreign demand check, specialize Reis (22) to constant prices
-and divide by $Y$. The April 2026 version's equation (27) has a typo
-confirmed by Yang Lu. Its left side is printed as $d^f/(Yx)$ and should
-read $d^f/Y$, as follows from (22) using the same definition of $\Gamma$.
-The [published version, equation (29)](https://researchonline.lse.ac.uk/id/eprint/141134/1/1-s2.0-S0164070426000467-main.pdf#page=6)
-uses $d^f/Y$.
-
-For a first check of the consumption path, set $n_t=0$ from date $-1$
-on and $\beta R^{\$}=1$ with a constant endowment, and start from
-stationary positions: $d^f_{-1}=\kappa S_{-1}$, $R^d_{-1}=\bar R^d$, and
-$B^{\$}_{-1}$ from stationary (FI-4) at $S_{-1}$. Then (FI-9) keeps
-consumption at $K/S_{-1}$ at every date, so the path reproduces the
-stationary allocation.
-
-## 4. Algorithm
-
-### 4.1 Inputs and the basis peg
-
-Use [`full-information/parameters.yaml`](full-information/parameters.yaml),
-[`full-information/initial-conditions.yaml`](full-information/initial-conditions.yaml),
-and [`full-information/exogenous-path.yaml`](full-information/exogenous-path.yaml).
-Every required `null` must be supplied before a run. The source supplies no
-numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
-$0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
-$y_{T,t}>0$, and $\mu_t>0$. Cost option B also requires
-$\lambda_1,\lambda_3,\rho>0$ and a target $\bar x>1/(1+\lambda_1)$.
-Both $n_t$ and $B_t^{\$}$ may have either sign.
-All computed consumption, prices, household and foreign deposits, aggregate
-deposits, CNH reserves $M_t$, and gross returns must be positive.
+### 4.1 Restrictions
 
 The configured cost $\phi(x,\lambda)$ must meet the owner's restrictions:
 
@@ -780,14 +747,11 @@ $\phi_x(1,\lambda)=0$ for every $\lambda$ and $\phi$ is smooth there,
 then $\phi_{x\lambda}(1,\lambda)=0$ at that boundary. The zero-reserve
 cost equals the liquidity-policy parameter exactly.
 
-Option A in Section 4.2 meets all of these restrictions. Option B is
-Reis's fitted function and meets them only in part, as stated there.
+Option A in Section 4.2 meets all of these restrictions. Option B in
+Section 4.3 is Reis's fitted function and meets them only in part, as
+stated there.
 
-### 4.2 Liquidity cost function
-
-The parameter config selects one of two options through `phi.family`.
-
-#### Option A: rational function with a liquidity parameter
+### 4.2 Option A: rational function with a liquidity parameter
 
 A class satisfying these restrictions is obtained from a marginal reserve
 benefit $b(x,\lambda)$. On $0<x<1$ and $0<\lambda<1$, let $b$ be
@@ -855,7 +819,7 @@ $$
 For any $0<\beta,\bar x<1$, this gives a unique
 $0<\bar\lambda<1$ and $0<\bar\psi<1$.
 
-#### Option B: Reis's fitted function with a liquidity scale
+### 4.3 Option B: Reis's fitted function with a liquidity scale
 
 Option B, `reis_fitted` in the config, starts from the parameterization
 in Reis (33). Reis specifies the total and the marginal liquidity cost
@@ -942,48 +906,274 @@ Option B differs from option A in three ways.
   $x\geq1/(1+\lambda_1)$. The condition $-\phi_x\leq1$ holds at every $x$
   only if the peak value
   $\rho\bar\lambda\,\lambda_1^{\lambda_1}/(1+\lambda_1)^{1+\lambda_1}$ is
-  at most one. Step 2 of Section 4.3 checks it.
+  at most one. The function `ParityPoint` of Section 5.2 checks it.
 
-### 4.3 Steps and reporting
+## 5. Algorithm
 
-1. **Validate.** Read the three config files. Stop if a required value is
-   `null` or outside the domain in Section 4.1. Cost option B also
-   requires `lambda_1`, `lambda_3`, and `rho`.
-2. **Parity point.** Compute $\bar\lambda$, $\bar\psi$, and $\bar R^d$
-   from (FI-0a) under option A or from (FI-0b) under option B, and check
-   (FI-0). Under option B, also stop if a condition in (FI-0b) or the
-   peak condition of Section 4.2 fails. Set $K=\iota y_{NT}$,
-   $q=1/R^{\$}$, and $a=\bar R^d/R^{\$}$. Stop unless $R^{\$}>1$.
-3. **Tails.** Extend $y_{T,t}$, $n_t$, and $\mu_t$ beyond the last listed
-   date with the configured continuation. Compute the infinite sums in $W$
-   and $\Omega$ in closed form where the continuation allows it. Otherwise
-   truncate them and check the tail against the configured horizon
-   convergence tolerance.
-4. **Consumption.** Compute $W$, $\Omega$, $c_0=W/\Omega$, and
-   $c_t=c_0(\beta R^{\$})^t$, the first row of (FI-10). Stop unless $W>0$
-   and $\Omega>0$.
-5. **Prices and deposits.** Compute $S_t=K/c_t$,
-   $d_t^f=\gamma K/(\bar\psi c_t)$, $d_t^h=\mu_t/\bar\psi$,
-   $D_t=d_t^h+d_t^f+n_t$, and $M_t=\bar xD_t$. Stop unless $D_t>0$ at
-   every date.
-6. **Reserves.** Starting from $B^{\$}_{-1}$, $d^f_{-1}$, $n_{-1}$, and
-   $R^d_{-1}$, iterate the balance of payments row of (FI-10) forward to
-   obtain $B_t^{\$}$. Compute $A_t$ and the changes $\Delta B_t^{\$}$ and
-   $\Delta M_t$. The date-zero change in $M$ uses the inherited $M_{-1}$.
-7. **Checks.** Check the residuals of source (2), (3), corrected (5), (6),
-   and (7), the asset identity (FI-5), the present value check (FI-7) at
-   every date, and positivity. Check that $q^TA_T$ approaches zero as the
-   horizon increases. Report absolute and scaled residuals at configured
-   tolerances.
-8. **Save.** Save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,
-   D_t,M_t,B_t^{\$},A_t$ and the reserve changes. Record the cost option,
-   config hashes, solver status, horizon, continuation treatment, and
-   boundary checks.
-9. **Benchmarks.** First check the stationary private equations against
-   Reis (22), (26), and (28) with unit growth, $n=0$, and translated
-   parameters, and run the stationary check of the consumption path in
-   Section 3.3. Compare small deviations with (5′), (8), (10), and (11)
-   only under the assumptions behind those approximations.
+### 5.1 Inputs and the basis peg
+
+Use [`full-information/parameters.yaml`](full-information/parameters.yaml),
+[`full-information/initial-conditions.yaml`](full-information/initial-conditions.yaml),
+and [`full-information/exogenous-path.yaml`](full-information/exogenous-path.yaml).
+Every required `null` must be supplied before a run. The source supplies no
+numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
+$0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
+$y_{T,t}>0$, and $\mu_t>0$. Cost option B also requires
+$\lambda_1,\lambda_3,\rho>0$ and a target $\bar x>1/(1+\lambda_1)$.
+Both $n_t$ and $B_t^{\$}$ may have either sign.
+All computed consumption, prices, household and foreign deposits, aggregate
+deposits, CNH reserves $M_t$, and gross returns must be positive.
+
+The listed dates in `exogenous-path.yaml` run consecutively from $t=0$ to
+a last date $J$. The computation covers these dates, so $J$ is the
+horizon. After date $J$ the innovations in equation (1) of the source are
+zero, and each path reverts to its long-run level at its own persistence:
+
+$$
+\begin{aligned}
+y_{T,J+k}&=\bar y_T+\rho_y^{\,k}\,(y_{T,J}-\bar y_T),\\
+n_{J+k}&=\rho_n^{\,k}\,n_J,\\
+\mu_{J+k}&=\bar\mu+\rho_\mu^{\,k}\,(\mu_J-\bar\mu),
+\end{aligned}
+\qquad k\geq1.
+\tag{FI-13}
+$$
+
+Require $0\leq\rho_y,\rho_n,\rho_\mu<1$, $\bar y_T>0$, and $\bar\mu>0$.
+The source writes the endowment persistence as $\rho$. This draft writes
+$\rho_y$, because $\rho$ is the constant of cost option B. The source
+states (1) without long-run levels. The levels $\bar y_T$ and $\bar\mu$
+keep the endowment and the liquidity coefficient positive, and the noise
+position reverts to zero. The continuation of $\mu_t$ enters no computed
+quantity, because $\mu_t$ appears only in $d_t^h$ at the listed dates.
+Its two parameters are validated and recorded.
+
+With $q=1/R^{\$}$, the continuation gives the infinite sums in $W$ and
+$\Omega$ in closed form:
+
+$$
+\begin{aligned}
+\sum_{j=0}^{\infty}q^j(y_{T,j}+\gamma)
+&=\sum_{j=0}^{J}q^j(y_{T,j}+\gamma)
+ +q^{J}\left[\frac{q(\bar y_T+\gamma)}{1-q}
+ +\frac{q\rho_y(y_{T,J}-\bar y_T)}{1-q\rho_y}\right],\\
+\sum_{j=0}^{\infty}\beta^jn_j
+&=\sum_{j=0}^{J}\beta^jn_j
+ +\frac{\beta^{J+1}\rho_nn_J}{1-\beta\rho_n}.
+\end{aligned}
+\tag{FI-14}
+$$
+
+For $t>J$ the weights of Section 2.4 are
+$w_t=1+(\bar R^d-\rho_n)n_{t-1}/K$, so their discounted sum is
+
+$$
+\sum_{t=0}^{\infty}\beta^tw_t
+=\sum_{t=0}^{J}\beta^tw_t
+ +\beta^{J+1}\left[\frac1{1-\beta}
+ +\frac{(\bar R^d-\rho_n)n_J}{K(1-\beta\rho_n)}\right].
+\tag{FI-15}
+$$
+
+### 5.2 Pseudocode and reporting
+
+Algorithms 1 to 5 state the computation as pseudocode.
+`FullInformationEquilibrium` calls eight functions in order: `Validate`,
+`ParityPoint`, `Tails`, `Consumption`, `PricesAndDeposits`, `Reserves`,
+`Checks`, and `Save`. Two helpers are shared. `StopUnless` is called
+wherever a check must hold, and `ReportResidual` is called for each
+residual. The formulas are those of Sections 2.4 and 4, and the input
+ranges and the continuation are those of Section 5.1. As in Section 2,
+$c_t$ stands for $c_{T,t}$.
+
+A residual compares the two sides of an equation. The absolute residual
+is the absolute difference between the two sides. The scaled residual
+divides it by the larger of the two sides in absolute value, and is zero
+when both sides are zero. A residual passes if the absolute residual is
+within the absolute residual tolerance or the scaled residual is within
+the scaled residual tolerance. `Checks` reports every residual and every
+failure of positivity, and then stops the run before `Save` if any check
+failed. At date $J$ the residual of (M-5) uses $S_{J+1}=K/c_{J+1}$, with
+$c_{J+1}$ from the first row of (FI-10), and the residual of (M-7) uses
+$E_{J+1}=1$ from the peg (M-10). The asset identity (FI-5) is checked from
+date 1, because at date zero it repeats the reserve recursion. `Checks`
+tests the terminal condition (M-14) through the budget (FI-8), written as
+$W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
+2.2 shows that the two conditions are equivalent.
+
+```{=latex}
+\begin{algorithm}[H]
+\caption{Full-information equilibrium: orchestration and validation}
+\begin{algorithmic}[1]
+\Require parameters $\beta,\iota,y_{NT},\gamma,R^{\$},\bar x$, the cost option \texttt{phi.family}, $\lambda_1,\lambda_3,\rho$ under cost option B, and the absolute and scaled residual tolerances
+\Require initial values $B^{\$}_{-1},d^f_{-1},n_{-1},R^d_{-1},M_{-1}$
+\Require paths $y_{T,t},n_t,\mu_t$ at the listed dates $t=0,\dots,J$, and the continuation $\rho_y,\bar y_T,\rho_n,\rho_\mu,\bar\mu$
+\Ensure the saved paths and the run record
+\Function{FullInformationEquilibrium}{config files}
+  \State parameters, initial values, paths, continuation $\gets$ \Call{Validate}{config files}
+  \State $\bar\lambda,\bar\psi,\bar R^d,K,q,a \gets$ \Call{ParityPoint}{parameters}
+  \State infinite sums $\gets$ \Call{Tails}{paths, continuation, parameters, $q$}
+  \State $W,\Omega,\{c_t\} \gets$ \Call{Consumption}{initial values, infinite sums, parameters, $\bar\psi,K$}
+  \State prices and deposits $\gets$ \Call{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\lambda,\bar\psi,\bar R^d,K$}
+  \State reserves $\gets$ \Call{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $K$}
+  \State budget residual $\gets$ \Call{Checks}{initial values, all paths, parameters, $\bar R^d,K,q,W,\rho_n$}
+  \State \Return \Call{Save}{all paths, parameters, continuation, $W,\Omega$, budget residual}
+\EndFunction
+\Function{Validate}{config files}
+  \State read \texttt{parameters.yaml}, \texttt{initial-conditions.yaml}, and \texttt{exogenous-path.yaml}
+  \State \Call{StopUnless}{no required value is \texttt{null}}
+  \State \Call{StopUnless}{the listed dates are $t=0,\dots,J$ with none missing}
+  \State \Call{StopUnless}{$0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, and $0<\bar x<1$}
+  \State \Call{StopUnless}{$y_{T,t}>0$ and $\mu_t>0$ at every listed date}
+  \State \Call{StopUnless}{$0\leq\rho_y,\rho_n,\rho_\mu<1$, $\bar y_T>0$, and $\bar\mu>0$}
+  \If{cost option B}
+    \State \Call{StopUnless}{$\lambda_1$, $\lambda_3$, and $\rho$ are supplied}
+    \State \Call{StopUnless}{$\lambda_1,\lambda_3,\rho>0$ and $\bar x>1/(1+\lambda_1)$}
+  \EndIf
+  \State \Return parameters, initial values, paths, continuation
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Parity point and tails}
+\begin{algorithmic}[1]
+\Function{ParityPoint}{parameters}
+  \If{cost option A} \Comment{(FI-0a)}
+    \State $\bar\lambda \gets (1-\sqrt\beta)/(1-\bar x\sqrt\beta)$
+    \State $\phi(\bar x,\bar\lambda) \gets (1-\sqrt\beta)(1-\bar x)$
+    \State $\bar\psi \gets (1-\sqrt\beta)(1+\bar x\sqrt\beta)$
+  \Else \Comment{cost option B, (FI-0b)}
+    \State $\bar\lambda \gets (1-\beta)/\bigl(\rho\,\bar x(1-\bar x)^{\lambda_1}\bigr)$
+    \State $\phi(\bar x,\bar\lambda) \gets (1-\beta)(1-\bar x)^{\lambda_3-\lambda_1}/(\rho\,\bar x)$
+    \State $\bar\psi \gets (1-\beta)\bigl[\bar x+(1-\bar x)^{\lambda_3-\lambda_1}/(\rho\,\bar x)\bigr]$
+  \EndIf
+  \State $R \gets 1/\beta$
+  \State $\bar R^d \gets R(1-\bar\psi)$
+  \State \Call{ReportResidual}{$-\phi_x(\bar x,\bar\lambda)=1-\beta$} \Comment{(FI-0)}
+  \State \Call{ReportResidual}{$\bar\psi=\phi(\bar x,\bar\lambda)-\bar x\phi_x(\bar x,\bar\lambda)$} \Comment{(FI-0)}
+  \State \Call{StopUnless}{both residuals pass and $0<\bar\psi<1$}
+  \If{cost option B}
+    \State \Call{StopUnless}{$1/(1+\lambda_1)<\bar x<1$ and $0<\bar\lambda<1$} \Comment{conditions in (FI-0b)}
+    \State \Call{StopUnless}{$\rho\bar\lambda\,\lambda_1^{\lambda_1}/(1+\lambda_1)^{1+\lambda_1}\leq1$} \Comment{peak condition}
+  \EndIf
+  \State $K \gets \iota y_{NT}$
+  \State $q \gets 1/R^{\$}$
+  \State $a \gets \bar R^d/R^{\$}$
+  \State \Call{StopUnless}{$R^{\$}>1$}
+  \State \Return $\bar\lambda,\bar\psi,\bar R^d,K,q,a$
+\EndFunction
+\Function{Tails}{paths, continuation, parameters, $q$} \Comment{closed forms (FI-14)}
+  \State sum in $W$ $\gets \sum_{j=0}^{J}q^{j}(y_{T,j}+\gamma)+q^{J}\bigl[q(\bar y_T+\gamma)/(1-q)+q\rho_y(y_{T,J}-\bar y_T)/(1-q\rho_y)\bigr]$
+  \State sum in $\Omega$ $\gets \sum_{j=0}^{J}\beta^{j}n_j+\beta^{J+1}\rho_nn_J/(1-\beta\rho_n)$
+  \State \Return infinite sums, which are the sum in $W$ and the sum in $\Omega$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Consumption, prices and deposits, and reserves}
+\begin{algorithmic}[1]
+\Function{Consumption}{initial values, infinite sums, parameters, $\bar\psi,K$}
+  \State $W \gets R^{\$}B^{\$}_{-1}+\sum_{j=0}^{\infty}(y_{T,j}+\gamma)/(R^{\$})^{j}$ \Comment{uses the sum in $W$}
+  \State $\Omega \gets 1/(1-\beta)+R^d_{-1}(d^f_{-1}+n_{-1})/K-(\bar\psi/K)\sum_{j=0}^{\infty}\beta^{j}n_j$ \Comment{uses the sum in $\Omega$}
+  \State \Call{StopUnless}{$W>0$ and $\Omega>0$}
+  \State $c_0 \gets W/\Omega$
+  \For{every date $t=0,\dots,J$}
+    \State $c_t \gets c_0(\beta R^{\$})^{t}$ \Comment{first row of (FI-10)}
+  \EndFor
+  \State \Return $W,\Omega,\{c_t\}$
+\EndFunction
+\Function{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\lambda,\bar\psi,\bar R^d,K$}
+  \For{every date $t$}
+    \State $S_t \gets K/c_t$
+    \State $d_t^f \gets \gamma K/(\bar\psi c_t)$
+    \State $d_t^h \gets \mu_t/\bar\psi$
+    \State $D_t \gets d_t^h+d_t^f+n_t$
+    \State $M_t \gets \bar xD_t$
+    \State \Call{StopUnless}{$D_t>0$}
+    \State $E_t \gets 1$, $x_t \gets \bar x$, $\lambda_t \gets \bar\lambda$, $\psi_t \gets \bar\psi$, $R_t^d \gets \bar R^d$ \Comment{Section 2.1}
+  \EndFor
+  \State \Return $\{S_t,d_t^f,d_t^h,D_t,M_t,E_t,x_t,\lambda_t,\psi_t,R_t^d\}$
+\EndFunction
+\Function{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $K$}
+  \State $F_{-1} \gets d^f_{-1}+n_{-1}$
+  \For{every date $t$, forward from $t=0$} \Comment{balance of payments row of (FI-10)}
+    \State $F_t \gets d_t^f+n_t$
+    \State $B_t^{\$} \gets R^{\$}B_{t-1}^{\$}+y_{T,t}-c_t+(c_t/K)(F_t-R^d_{t-1}F_{t-1})$ \Comment{$R^d_{-1}$ is inherited}
+    \State $A_t \gets B_t^{\$}-F_t/S_t$
+    \State $\Delta B_t^{\$} \gets B_t^{\$}-B_{t-1}^{\$}$
+    \State $\Delta M_t \gets M_t-M_{t-1}$ \Comment{date zero uses the inherited $M_{-1}$}
+  \EndFor
+  \State \Return $\{B_t^{\$},A_t,\Delta B_t^{\$},\Delta M_t\}$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Checks and saving}
+\begin{algorithmic}[1]
+\Function{Checks}{initial values, all paths, parameters, $\bar R^d,K,q,W,\rho_n$}
+  \State $w_0 \gets 1+\bigl(R^d_{-1}(d^f_{-1}+n_{-1})-n_0\bigr)/K$ \Comment{weights of Section 2.4}
+  \For{every date $t\geq1$}
+    \State $w_t \gets 1+(\bar R^dn_{t-1}-n_t)/K$
+  \EndFor
+  \State $S_{J+1} \gets K/\bigl(c_0(\beta R^{\$})^{J+1}\bigr)$ and $E_{J+1} \gets 1$ \Comment{for (M-5) and (M-7) at date $J$}
+  \For{every date $t$}
+    \State \Call{ReportResidual}{source (2), the second condition of (M-3), at $t$}
+    \State \Call{ReportResidual}{source (3), which is (M-7), at $t$}
+    \State \Call{ReportResidual}{(M-5) in the form (FI-2), at $t$}
+    \State \Call{ReportResidual}{source (6), at $t$}
+    \State \Call{ReportResidual}{source (7), which is (M-13), at $t$}
+    \If{$t\geq1$}
+      \State \Call{ReportResidual}{the asset identity (FI-5), at $t$}
+    \EndIf
+    \State \Call{ReportResidual}{the present value check (FI-7) with end date $t$}
+    \State report any failure of positivity of the computed quantities named in Section 5.1
+  \EndFor
+  \State sum of weights $\gets \sum_{t=0}^{J}\beta^{t}w_t+\beta^{J+1}\bigl[1/(1-\beta)+(\bar R^d-\rho_n)n_J/\bigl(K(1-\beta\rho_n)\bigr)\bigr]$ \Comment{(FI-15)}
+  \State budget residual $\gets$ \Call{ReportResidual}{the budget (FI-8), $W=c_0\times{}$sum of weights}
+  \State \Call{StopUnless}{every residual passes and positivity holds at every date}
+  \State \Return budget residual
+\EndFunction
+\Function{Save}{all paths, parameters, continuation, $W,\Omega$, budget residual}
+  \State save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,D_t,M_t,B_t^{\$},A_t$
+  \State save the reserve changes $\Delta B_t^{\$}$ and $\Delta M_t$
+  \State record the cost option and config hashes
+  \State record the horizon $J$ and the continuation treatment $\rho_y,\bar y_T,\rho_n,\rho_\mu,\bar\mu$
+  \State record the boundary checks $W$, $\Omega$, and the budget residual
+  \State \Return the saved paths and the run record
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{The two helpers}
+\begin{algorithmic}[1]
+\Function{StopUnless}{check}
+  \If{the check fails}
+    \State stop and name the failed check and the date at which it failed
+    \State substitute no value and compute no alternative path
+  \EndIf
+\EndFunction
+\Function{ReportResidual}{equation}
+  \State absolute residual $\gets$ the absolute difference between the two sides of the equation
+  \If{both sides are zero}
+    \State scaled residual $\gets 0$
+  \Else
+    \State scaled residual $\gets$ the absolute residual divided by the larger side in absolute value
+  \EndIf
+  \State report the absolute residual and the scaled residual
+  \If{the absolute residual or the scaled residual is within its tolerance}
+    \State the residual passes
+  \Else
+    \State the residual fails
+  \EndIf
+  \State \Return the absolute residual, the scaled residual, and whether the residual passes
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+```
 
 Every stop names the failed check and the date at which it failed. No
 value is substituted and no alternative path is computed.
@@ -991,3 +1181,39 @@ value is substituted and no alternative path is computed.
 The source does not prove existence or uniqueness. Report numerical failure
 as such, not as proof that no equilibrium exists. This draft contains no
 numerical results and starts no further pipeline round or stage.
+
+### 5.3 Checking the stationary benchmark
+
+**Benchmarks.** First check the stationary private equations against
+Reis (22), (26), and (28) with unit growth, $n=0$, and translated
+parameters, and run the stationary check of the consumption path
+described below. Compare small deviations with (5′), (8), (10), and (11)
+only under the assumptions behind those approximations.
+
+Reis §4.1 provides targets for checking the stationary private equations.
+At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
+$d^f/D$, and set $M=\bar xD$. Given the draft's own $\bar\psi$ and
+$a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
+$\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
+check. Reis's fitted liquidity cost and reserve remuneration give
+different wedges, so matching his deposit targets requires recalculating
+these coefficients for the draft. That holds under cost option B as well.
+It uses Reis's function, but with $R^m=1$ the peg at a given reserve
+ratio needs a scale $\bar\lambda$ that differs from his fitted
+$\lambda_4$, so the wedge differs from his calibration. This check holds the exchange rate
+constant, so it needs $R^{\$}>\bar R^d$ for a positive $\gamma$. The
+condition holds automatically when $\beta R^{\$}=1$.
+
+For the foreign demand check, specialize Reis (22) to constant prices
+and divide by $Y$. The April 2026 version's equation (27) has a typo
+confirmed by Yang Lu. Its left side is printed as $d^f/(Yx)$ and should
+read $d^f/Y$, as follows from (22) using the same definition of $\Gamma$.
+The [published version, equation (29)](https://researchonline.lse.ac.uk/id/eprint/141134/1/1-s2.0-S0164070426000467-main.pdf#page=6)
+uses $d^f/Y$.
+
+For a first check of the consumption path, set $n_t=0$ from date $-1$
+on and $\beta R^{\$}=1$ with a constant endowment, and start from
+stationary positions: $d^f_{-1}=\kappa S_{-1}$, $R^d_{-1}=\bar R^d$, and
+$B^{\$}_{-1}$ from stationary (FI-4) at $S_{-1}$. Then (FI-9) keeps
+consumption at $K/S_{-1}$ at every date, so the path reproduces the
+stationary allocation.

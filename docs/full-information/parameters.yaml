@@ -24,4 +24,3 @@ phi:
 solver:
   absolute_residual_tolerance: null
   scaled_residual_tolerance: null
-  horizon_convergence_tolerance: null

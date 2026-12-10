@@ -1,3 +1,14 @@
-# Add one entry per modeled date. The future path is treated as known.
+# Add one entry per modeled date, consecutive from t = 0. The future path is
+# treated as known. The last listed date is the horizon.
 observations: []          # entries: {t: 0, y_T: ..., n: ..., mu: ...}
-continuation: null        # describe the tail used by the optimization
+# After the last listed date the innovations are zero. y_T reverts to y_T_bar
+# at rate rho_y, n reverts to zero at rate rho_n, and mu reverts to mu_bar at
+# rate rho_mu. Each rate must satisfy 0 <= rate < 1, and y_T_bar and mu_bar
+# must be positive. rho_mu and mu_bar are validated and recorded. They enter no
+# computed quantity, because mu is used only at the listed dates.
+continuation:
+  rho_y: null
+  y_T_bar: null
+  rho_n: null
+  rho_mu: null
+  mu_bar: null
