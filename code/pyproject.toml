@@ -3,7 +3,10 @@ name = "full-information-equilibrium"
 version = "0.1.0"
 description = "Compute the full-information equilibrium from the memo's pseudocode."
 requires-python = ">=3.11"
-dependencies = ["pyyaml==6.0.2"]
+dependencies = [
+  "matplotlib==3.10.9",
+  "pyyaml==6.0.2",
+]
 
 [build-system]
 requires = ["hatchling"]

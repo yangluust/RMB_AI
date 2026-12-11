@@ -1,0 +1,4 @@
+# Target exchange rate of the steady state, memo Section 2.6. The reserve
+# ratio is x_bar in parameters.yaml. The endowment and the liquidity
+# coefficient are y_T_bar and mu_bar in exogenous-path.yaml.
+S: 1   # Reis's normalization of the exchange rate

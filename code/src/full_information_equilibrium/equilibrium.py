@@ -74,6 +74,37 @@ def full_information_equilibrium(
         initial_conditions_path=initial_conditions_path,
         exogenous_path_path=exogenous_path_path,
     )
+    computed = compute_equilibrium(
+        parameters=parameters,
+        initial_values=initial_values,
+        paths=paths,
+        continuation=continuation,
+    )
+    return save(
+        paths=paths,
+        consumption=computed["consumption"],
+        prices_and_deposits=computed["prices_and_deposits"],
+        reserves=computed["reserves"],
+        parameters=parameters,
+        continuation=continuation,
+        lambda_bar=computed["lambda_bar"],
+        psi_bar=computed["psi_bar"],
+        deposit_return_bar=computed["deposit_return_bar"],
+        wealth=computed["wealth"],
+        omega=computed["omega"],
+        budget_residual=computed["budget_residual"],
+        residuals=computed["residuals"],
+        loaded_config=loaded_config,
+        config_paths={
+            "parameters.yaml": parameters_path,
+            "initial-conditions.yaml": initial_conditions_path,
+            "exogenous-path.yaml": exogenous_path_path,
+        },
+        output_directory=output_directory,
+    )
+
+
+def compute_equilibrium(*, parameters, initial_values, paths, continuation):
     lambda_bar, psi_bar, deposit_return_bar, spending, discount = parity_point(
         parameters=parameters,
     )
@@ -121,35 +152,27 @@ def full_information_equilibrium(
         wealth=wealth,
         continuation=continuation,
     )
-    return save(
-        paths=paths,
-        consumption=consumption,
-        prices_and_deposits=prices_and_deposits,
-        reserves=reserves,
-        parameters=parameters,
-        continuation=continuation,
-        lambda_bar=lambda_bar,
-        psi_bar=psi_bar,
-        deposit_return_bar=deposit_return_bar,
-        wealth=wealth,
-        omega=omega,
-        budget_residual=budget_residual,
-        residuals=residuals,
-        loaded_config=loaded_config,
-        config_paths={
-            "parameters.yaml": parameters_path,
-            "initial-conditions.yaml": initial_conditions_path,
-            "exogenous-path.yaml": exogenous_path_path,
-        },
-        output_directory=output_directory,
-    )
+    return {
+        "lambda_bar": lambda_bar,
+        "psi_bar": psi_bar,
+        "deposit_return_bar": deposit_return_bar,
+        "spending": spending,
+        "discount": discount,
+        "wealth": wealth,
+        "omega": omega,
+        "consumption": consumption,
+        "prices_and_deposits": prices_and_deposits,
+        "reserves": reserves,
+        "budget_residual": budget_residual,
+        "residuals": residuals,
+    }
 
 
 def validate(*, parameters_path, initial_conditions_path, exogenous_path_path):
     loaded_config = {
-        "parameters": _read_yaml(path=parameters_path),
-        "initial_conditions": _read_yaml(path=initial_conditions_path),
-        "exogenous_path": _read_yaml(path=exogenous_path_path),
+        "parameters": read_yaml(path=parameters_path),
+        "initial_conditions": read_yaml(path=initial_conditions_path),
+        "exogenous_path": read_yaml(path=exogenous_path_path),
     }
     parameters = loaded_config["parameters"]
     initial_values = loaded_config["initial_conditions"]
@@ -580,17 +603,12 @@ def save(
                 "delta_M": reserves["delta_M"][date],
             }
         )
-    paths_file = output_directory / "paths.csv"
-    with paths_file.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=PATH_COLUMNS)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({key: _csv_value(value=value) for key, value in row.items()})
+    write_table(path=output_directory / "paths.csv", columns=PATH_COLUMNS, rows=rows)
     run_record = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "cost_option": parameters["family"],
         "config_hashes": {
-            name: _file_hash(path=path) for name, path in config_paths.items()
+            name: file_hash(path=path) for name, path in config_paths.items()
         },
         "config": loaded_config,
         "horizon": paths["horizon"],
@@ -600,11 +618,22 @@ def save(
         "budget_residual": budget_residual,
         "residuals": residuals,
     }
-    record_file = output_directory / "run_record.json"
-    with record_file.open("w", encoding="utf-8") as handle:
-        json.dump(run_record, handle, indent=2)
-        handle.write("\n")
+    write_record(path=output_directory / "run_record.json", record=run_record)
     return {"paths": rows, "run_record": run_record}
+
+
+def write_table(*, path, columns, rows):
+    with Path(path).open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: csv_value(value=value) for key, value in row.items()})
+
+
+def write_record(*, path, record):
+    with Path(path).open("w", encoding="utf-8") as handle:
+        json.dump(record, handle, indent=2)
+        handle.write("\n")
 
 
 def _missing_required(*, parameters, initial_values, exogenous):
@@ -678,11 +707,11 @@ def _stop_unless_numbers(*, parameters, initial_values, exogenous, family):
     for index, entry in enumerate(exogenous.get("observations") or []):
         for key in ("t", "y_T", "n", "mu"):
             named_values[f"observations[{index}].{key}"] = entry.get(key)
-    bad = [name for name, value in named_values.items() if not _is_number(value=value)]
+    bad = [name for name, value in named_values.items() if not is_number(value=value)]
     stop_unless(check=not bad, name="required values are numbers: " + ", ".join(bad))
 
 
-def _is_number(*, value):
+def is_number(*, value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
@@ -838,19 +867,19 @@ def _date_suffix(*, date):
     return f" at date {date}"
 
 
-def _csv_value(*, value):
+def csv_value(*, value):
     if isinstance(value, float):
         return repr(value)
     return value
 
 
-def _file_hash(*, path):
+def file_hash(*, path):
     digest = hashlib.sha256()
     digest.update(Path(path).read_bytes())
     return digest.hexdigest()
 
 
-def _read_yaml(*, path):
+def read_yaml(*, path):
     with Path(path).open(encoding="utf-8") as handle:
         loaded = yaml.safe_load(handle)
     if not isinstance(loaded, dict):

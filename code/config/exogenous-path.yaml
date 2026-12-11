@@ -1,12 +1,13 @@
-# One listed date, the steady state in Reis Table 1. After that date the
-# innovations are zero. A zero rate with the bar equal to the listed value
-# keeps the path constant. rho_mu and mu_bar are validated and recorded.
-# They enter no computed quantity.
+# One listed date. After that date the innovations are zero. A zero rate
+# with the bar equal to the listed value keeps the path constant. y_T_bar
+# and mu_bar are also the steady-state levels of memo Section 2.6.
+# mu is set so that the steady state at S = 1 and x_bar has Reis's household
+# deposits, 0.3 * 0.15 * 1.2 = 0.054: mu = psi_bar * 0.054.
 observations:
-  - {t: 0, y_T: 0.2, n: 0, mu: 0.0008}
+  - {t: 0, y_T: 0.2, n: 0, mu: 0.00030741216253667}
 continuation:
   rho_y: 0
   y_T_bar: 0.2
   rho_n: 0
   rho_mu: 0
-  mu_bar: 0.0008
+  mu_bar: 0.00030741216253667

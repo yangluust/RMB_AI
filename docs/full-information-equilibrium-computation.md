@@ -12,9 +12,11 @@ header-includes:
 [equilibrium working document](equilibrium-working-document.md).
 
 Section 1 states the full-information model in the order of Section 2 of
-Reis. Section 2 solves it. Section 3 compares the solution with the Reis
-benchmark. Section 4 specifies the liquidity cost function. Section 5
-gives the inputs and the algorithm. Section 6 lists the configured values.
+Reis. Section 2 solves it and states its steady state. Section 3 compares
+the solution with the Reis benchmark. Section 4 specifies the liquidity
+cost function. Section 5 gives the inputs and the algorithms. Section 6
+lists the configured values and the comparative statics of the steady
+state.
 
 ## 1. The full-information model
 
@@ -651,6 +653,71 @@ a basis away from one or a different reserve rate, which is Reis's
 instrument. A larger wedge also lowers household deposits, because
 $d^h_t=\mu_t/(E_t\psi_t)$.
 
+### 2.6 Steady state
+
+In a steady state every exogenous value and every stock is constant. The
+endowment and the liquidity coefficient are at the long-run levels
+$\bar y_T$ and $\bar\mu$ of (FI-13), noise positions are zero, and the
+basis is at one with $R^m=1$. The exchange rate $S$ is the target, and
+the reserve ratio $x$ is constant. Write $\bar\lambda(x)$, $\bar\psi(x)$,
+and $\bar R^d(x)$ for the parity point (FI-0) with $x$ in place of
+$\bar x$.
+
+With constant values, foreign deposit demand (FI-2), deposit clearing
+(FI-1), and the balance of payments (FI-4) become
+
+$$
+\begin{aligned}
+d^f&=\kappa(x)S,\qquad
+\kappa(x)=\frac{\gamma R^{\$}}{R^{\$}-\bar R^d(x)},\\
+d^h&=\frac{\bar\mu}{\bar\psi(x)},\qquad D=d^h+d^f,\qquad M=xD,\\
+(R^{\$}-1)B^{\$}&=\frac KS-\bar y_T
+ +\bigl(\bar R^d(x)-1\bigr)\kappa(x).
+\end{aligned}
+\tag{FI-16}
+$$
+
+The first row is the constant-consumption case of Section 2.1 and needs
+$R^{\$}>\bar R^d(x)$. The third row needs $R^{\$}>1$. Consumption is
+$c=K/S$, and net foreign assets are $A=B^{\$}-d^f/S$.
+
+**Policies that deliver a target.** Given $S$ and $x$, (FI-16) returns
+the liquidity scale $\bar\lambda(x)$, CNH reserves $M$, and dollar
+reserves $B^{\$}$. The target alone leaves $x$ free. The policies that
+deliver a given $S$ therefore form a curve
+$(\bar\lambda(x),M(x),B^{\$}(x))$ indexed by the reserve ratio. With
+dollar reserves given in place of the exchange rate, the third row gives
+
+$$
+S=\frac{K}{\bar y_T+(R^{\$}-1)B^{\$}
+ -\bigl(\bar R^d(x)-1\bigr)\kappa(x)},
+\tag{FI-17}
+$$
+
+which needs a positive denominator.
+
+**Relation to Reis.** (FI-16) is the system of Reis's Proposition 1 at
+unit growth. With $g=1$ and $Y=y_{NT}+Sy_T$, his (26) is the third row,
+his (27) is the first row, and his (28) is the second row. Section 5.3
+notes a typo in his (27). Three things differ.
+
+- **Direction.** Reis takes $M$ and $B^{\$}$ as given and solves for
+  $(S,x,d^f)$. Here $S$ is given and the system returns the policies.
+- **The wedge.** Reis holds the cost function fixed and lets the reserve
+  rate adjust, his (15), so his wedge is $\tilde\psi(x)$. Here $R^m=1$
+  and the liquidity scale adjusts, so the wedge is $\bar\psi(x)$, as in
+  (FI-12).
+- **Foreign demand.** His $\Gamma$ is a constant. Here
+  $\Gamma=\gamma R^{\$}S$, as in Section 3.1, so foreign deposits move in
+  proportion to the exchange rate.
+
+**Relation to the dynamic computation.** When $\beta R^{\$}=1$, the
+steady state at $x=\bar x$ is the path of (FI-9) that starts from its own
+positions. With $d^f_{-1}=d^f$, $R^d_{-1}=\bar R^d$, $B^{\$}_{-1}=B^{\$}$,
+no noise positions, and the endowment constant at $\bar y_T$, (FI-9)
+gives $c_t=K/S$ at every date. When $\beta R^{\$}\neq1$, the path of
+(FI-9) grows at $\beta R^{\$}$ and is not a steady state.
+
 ## 3. Differences from the Reis benchmark
 
 ### 3.1 The equilibrium systems side by side
@@ -917,7 +984,10 @@ Option B differs from option A in three ways.
 Use [`../code/config/parameters.yaml`](../code/config/parameters.yaml),
 [`../code/config/initial-conditions.yaml`](../code/config/initial-conditions.yaml),
 and [`../code/config/exogenous-path.yaml`](../code/config/exogenous-path.yaml).
-Section 6 records the values in those files.
+Section 6 records the values in those files. The steady state of
+Section 2.6 also reads
+[`../code/config/steady-state.yaml`](../code/config/steady-state.yaml),
+which holds its target exchange rate $S>0$.
 Every required `null` must be supplied before a run. The source supplies no
 numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
 $0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
@@ -959,9 +1029,11 @@ The source writes the endowment persistence as $\rho$. This draft writes
 $\rho_y$, because $\rho$ is the constant of cost option B. The source
 states (1) without long-run levels. The levels $\bar y_T$ and $\bar\mu$
 keep the endowment and the liquidity coefficient positive, and the noise
-position reverts to zero. The continuation of $\mu_t$ enters no computed
-quantity, because $\mu_t$ appears only in $d_t^h$ at the listed dates.
-Its two parameters are validated and recorded.
+position reverts to zero. The continuation of $\mu_t$ enters no quantity
+of Algorithms 1 to 5, because $\mu_t$ appears only in $d_t^h$ at the
+listed dates. Its two parameters are validated and recorded. The levels
+$\bar y_T$ and $\bar\mu$ are also the steady-state values of
+Section 2.6.
 
 With $q=1/R^{\$}$, the continuation gives the infinite sums in $W$ and
 $\Omega$ in closed form:
@@ -1200,8 +1272,9 @@ Every stop names the failed check and the date at which it failed. No
 value is substituted and no alternative path is computed.
 
 The source does not prove existence or uniqueness. Report numerical failure
-as such, not as proof that no equilibrium exists. This draft contains no
-numerical results and starts no further pipeline round or stage.
+as such, not as proof that no equilibrium exists. Section 6 reports the
+configured values and the comparative statics of the steady state. This
+draft starts no further pipeline round or stage.
 
 ### 5.3 Checking the stationary benchmark
 
@@ -1216,7 +1289,8 @@ At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
 $d^f/D$, and set $M=\bar xD$. Given the draft's own $\bar\psi$ and
 $a$, the matching coefficients are $\mu=\bar\psi(D-d^f)$ and
 $\gamma=(1-a)d^f/S$. Choose $B^{\$}$ from stationary (FI-4) for this
-check. Reis's fitted liquidity cost and reserve remuneration give
+check. The configured $\gamma$ and $\mu$ of Section 6 are these
+coefficients at $S=1$. Reis's fitted liquidity cost and reserve remuneration give
 different wedges, so matching his deposit targets requires recalculating
 these coefficients for the draft. That holds under cost option B as well.
 It uses Reis's function, but with $R^m=1$ the peg at a given reserve
@@ -1237,7 +1311,79 @@ on and $\beta R^{\$}=1$ with a constant endowment, and start from
 stationary positions: $d^f_{-1}=\kappa S_{-1}$, $R^d_{-1}=\bar R^d$, and
 $B^{\$}_{-1}$ from stationary (FI-4) at $S_{-1}$. Then (FI-9) keeps
 consumption at $K/S_{-1}$ at every date, so the path reproduces the
-stationary allocation.
+stationary allocation. These positions are the steady state (FI-16) at
+$S=S_{-1}$ and $x=\bar x$.
+
+### 5.4 Steady state computation
+
+Algorithm 6 computes the steady state of Section 2.6 at the target $S$
+and the reserve ratio $x=\bar x$. `SteadyStateEquilibrium` calls six
+functions in order: `Validate`, `SteadyStateTarget`, `ParityPoint`,
+`SteadyState`, `SteadyStateChecks`, and `SaveSteadyState`. `Validate` and
+`ParityPoint` are those of Algorithms 1 and 2, and the two helpers are
+those of Algorithm 5. The run uses the parameters and the long-run levels
+$\bar y_T$ and $\bar\mu$ of the continuation. It does not use the initial
+values, the listed dates, or $q$, which `Validate` and `ParityPoint`
+still check and return.
+
+`SteadyState` evaluates (FI-16). `SteadyStateChecks` reports the
+residuals of (M-5) and of source (7) at constant values, where
+$S_{t+1}=S_t=S$, $E_t=1$, $n_t=0$, and every stock equals its value one
+date earlier. Each residual compares a closed form of (FI-16) with the
+equation it solves, so the two residuals test the algebra of the closed
+forms. `SteadyStateChecks` then stops the run before `SaveSteadyState` if
+a residual fails or if one of $c,S,d^h,d^f,D,M$ is not positive.
+
+```{=latex}
+\begin{algorithm}[H]
+\caption{Steady state}
+\begin{algorithmic}[1]
+\Require the inputs of Algorithm 1 and the target exchange rate $S$
+\Ensure the saved steady state and the run record
+\Function{SteadyStateEquilibrium}{config files}
+  \State parameters, initial values, paths, continuation $\gets$ \Call{Validate}{config files}
+  \State $S \gets$ \Call{SteadyStateTarget}{config files}
+  \State $\bar\lambda,\bar\psi,\bar R^d,K,q \gets$ \Call{ParityPoint}{parameters} \Comment{at $x=\bar x$}
+  \State allocation $\gets$ \Call{SteadyState}{$S,\bar x,\bar y_T,\bar\mu$, parameters, $\bar\psi,\bar R^d,K$}
+  \State residuals $\gets$ \Call{SteadyStateChecks}{allocation, $S,\bar y_T$, parameters, $\bar R^d,K$}
+  \State \Return \Call{SaveSteadyState}{allocation, $S,\bar x,\bar\lambda,\bar\psi,\bar R^d$, parameters, residuals}
+\EndFunction
+\Function{SteadyStateTarget}{config files}
+  \State read $S$ from \texttt{steady-state.yaml}
+  \State \Call{StopUnless}{$S$ is not \texttt{null}}
+  \State \Call{StopUnless}{$S$ is a number}
+  \State \Call{StopUnless}{$S>0$}
+  \State \Return $S$
+\EndFunction
+\Function{SteadyState}{$S,x,\bar y_T,\bar\mu$, parameters, $\bar\psi,\bar R^d,K$} \Comment{(FI-16)}
+  \State \Call{StopUnless}{$R^{\$}>\bar R^d$}
+  \State $\kappa \gets \gamma R^{\$}/(R^{\$}-\bar R^d)$
+  \State $c \gets K/S$
+  \State $d^f \gets \kappa S$
+  \State $d^h \gets \bar\mu/\bar\psi$
+  \State $D \gets d^h+d^f$
+  \State $M \gets xD$
+  \State $B^{\$} \gets \bigl(c-\bar y_T+(\bar R^d-1)\kappa\bigr)/(R^{\$}-1)$
+  \State $A \gets B^{\$}-d^f/S$
+  \State \Return allocation, which is $c,d^f,d^h,D,M,B^{\$},A$
+\EndFunction
+\Function{SteadyStateChecks}{allocation, $S,\bar y_T$, parameters, $\bar R^d,K$}
+  \State \Call{ReportResidual}{(M-5) in the form (FI-2) with $S_{t+1}=S_t=S$}
+  \State \Call{ReportResidual}{source (7), which is (M-13) with $E_t=1$, at constant stocks}
+  \State report any failure of $c,S,d^h,d^f,D,M>0$
+  \State \Call{StopUnless}{every residual passes and positivity holds}
+  \State \Return residuals
+\EndFunction
+\Function{SaveSteadyState}{allocation, $S,\bar x,\bar\lambda,\bar\psi,\bar R^d$, parameters, residuals}
+  \State save $S,c,d^h,d^f,D,M,B^{\$},A$
+  \State save $E=1$, $x=\bar x$, $\bar\lambda$, $\bar\psi$, and $\bar R^d$
+  \State record the cost option and config hashes
+  \State record the residuals
+  \State \Return the saved steady state and the run record
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+```
 
 ## 6. Configured parameter values
 
@@ -1247,6 +1393,17 @@ that paper states a different object, the entry gives the translation
 into this draft. His gross growth rate is 1, so his domestic return
 $g/\beta$ is this draft's $R=1/\beta$. His $\lambda_4$ is not an input.
 The peg solves the liquidity scale.
+
+His $\mu$ and $\Gamma$ are not copied either. He chose them to match two
+targets, deposits of 0.15 of output and a foreign share of 0.7. This
+draft's wedge differs from his, so $\gamma$ and $\mu$ are set to match
+the same targets in the steady state at $S=1$, by the formulas of
+Section 5.3. That steady state has $D=0.18$, $d^f=0.126$, and
+$M=0.0486$, as in his calibration. Its deposit return is
+$\bar R^d=1.0142$ where he reports 1.0045, and its dollar reserves are
+$B^{\$}=2.5894$ where his are 2.5281. The inherited values below are his
+numbers, so the run of Algorithms 1 to 5 does not start from this steady
+state.
 
 ```{=latex}
 \small
@@ -1263,7 +1420,7 @@ The peg solves the liquidity scale.
 \texttt{iota} & 0.25 & his Table 1\\
 \texttt{y\_NT} & 1 & his Table 1\\
 \texttt{R\_dollar} & 1.02 & his Table 1\\
-\texttt{gamma} & $0.0020/1.02$ & his $\Gamma=0.0020$; at unit prices $\Gamma=\gamma R^{\$}$\\
+\texttt{gamma} & 0.0007173 & $(1-\bar R^d/R^{\$})\times0.126$, so that steady-state foreign deposits meet his target $0.7\times0.15\times1.2$; his $\Gamma=0.0020$ is not copied\\
 \texttt{B\_dollar\_minus\_1} & 2.5281 & his Table 1\\
 \texttt{S\_minus\_1} & 1 & his normalization of the initial exchange rate; a run does not require it\\
 \texttt{d\_foreign\_minus\_1} & 0.126 & $0.7\times 0.15\times 1.2$, from his deposit-share and deposits-to-output targets\\
@@ -1272,14 +1429,74 @@ The peg solves the liquidity scale.
 \texttt{M\_minus\_1} & 0.0486 & $0.27\times 0.15\times 1.2$ in his \S4.1; used only for $\Delta M_0$\\
 \texttt{y\_T} at $t=0$ & 0.2 & his Table 1; the run lists this one date\\
 \texttt{n} at $t=0$ & 0 & his model has no noise traders\\
-\texttt{mu} at $t=0$ & 0.0008 & his Table 1; $y_{NT}=1$, so the units match this draft\\
+\texttt{mu} at $t=0$ & 0.0003074 & $\bar\psi\times0.054$, so that steady-state household deposits meet his target $0.3\times0.15\times1.2$; his $\mu=0.0008$ is not copied\\
 \texttt{continuation.rho\_y} & 0 & his endowment is constant; the paper states no persistence\\
-\texttt{continuation.y\_T\_bar} & 0.2 & his steady tradable endowment\\
+\texttt{continuation.y\_T\_bar} & 0.2 & his steady tradable endowment; the steady-state endowment of Section 2.6\\
 \texttt{continuation.rho\_n} & 0 & his model has no noise traders\\
 \texttt{continuation.rho\_mu} & 0 & his liquidity coefficient is constant; recorded, and used in no computed quantity\\
-\texttt{continuation.mu\_bar} & 0.0008 & his Table 1; recorded, and used in no computed quantity\\
+\texttt{continuation.mu\_bar} & 0.0003074 & the value at $t=0$; the steady-state liquidity coefficient of Section 2.6\\
+\texttt{S} in \texttt{steady-state.yaml} & 1 & his normalization of the exchange rate; the steady-state target of Section 2.6\\
 \texttt{solver.absolute\_}\newline\texttt{residual\_tolerance} & $10^{-12}$ & not in his paper; the absolute half of the pass rule in Section 5.2\\
 \texttt{solver.scaled\_}\newline\texttt{residual\_tolerance} & $10^{-10}$ & not in his paper; the scaled half of the pass rule in Section 5.2\\
 \hline
 \end{longtable}
 ```
+
+### 6.1 Comparative statics of the steady state
+
+Each curve is a set of steady states of Section 2.6, computed from
+(FI-16) and (FI-17). The marker is the configured steady state. These
+are the held-fixed experiments in Reis's Figures 2(a), 4(a), and 6(a),
+which also compare steady states. The first two curves vary the reserve
+ratio from 0.14 to 0.58. With the configured constants the parity point
+of Section 4.3 exists for reserve ratios between 0.121 and 0.589. The
+first curve holds $B^{\$}$ at its configured steady-state value, and the
+second holds $S$ at the target. The third curve holds the liquidity scale
+at the value the peg gives for the configured reserve ratio, and it holds
+$B^{\$}$ at the configured steady-state value. It varies $\rho$ from 40
+to 300. At each $\rho$ the reserve ratio solves
+
+$$
+\rho\bar\lambda\,x(1-x)^{\lambda_1}=1-\beta
+$$
+
+on the branch $x>1/(1+\lambda_1)$. With this scale a solution on that branch
+exists for $\rho>38.0$.
+
+**The first two curves slope the opposite way from his.** In Reis a larger $M$
+raises the reserve ratio and lowers his wedge $\tilde\psi(x)$. The
+deposit return and foreign deposits rise. The CNY then depreciates at
+given dollar reserves, and dollar reserves rise at a given exchange
+rate. Here $R^m=1$, so a higher reserve ratio needs a larger scale
+$\bar\lambda(x)$ to hold the basis at one. With the configured constants
+the wedge $\bar\psi(x)$ then rises with $x$ over the whole range, from
+0.0041 to 0.0114 along the first two curves. Foreign deposits fall from
+0.178 to 0.063 along the first curve. Read against the wedge, the
+relations agree with his: a higher wedge goes with fewer foreign
+deposits, a stronger CNY at given dollar reserves, and lower dollar
+reserves at a given exchange rate.
+
+**The third curve slopes the same way as his Figure 6(a).** A higher
+$\rho$ raises the marginal benefit of reserves at a given reserve ratio,
+so the ratio that restores the benefit to $1-\beta$ rises, from 0.160 at
+$\rho=40$ to 0.448 at $\rho=300$. The liquidity cost per deposit falls
+from 0.00173 to 0.00002, because a larger share of each deposit is backed
+by reserves. The deposit wedge rises from 0.00488 to 0.00881, because the
+interest forgone on the larger reserve holding outweighs that fall.
+Foreign deposits fall from 0.147 to 0.081, and the CNY appreciates: $S$
+falls from 1.00169 to 0.99645. Reis's figure raises $\lambda_2$ and
+$\lambda_4$ together. Here $\lambda_4$ stays fixed and $\lambda_2=\rho\bar\lambda$
+rises.
+
+**CNH reserves are bounded.** When $\beta R^{\$}=1$, (FI-16) gives
+$M=x(\bar\mu+\gamma S)/\bar\psi(x)$. Since $\bar\psi(x)>(1-\beta)x$,
+reserves stay below $(\bar\mu+\gamma S)/(1-\beta)$, which is 0.0523 at
+$S=1$, or 4.4 percent of output. Reis's Figure 2 varies $M$ from 2 to 8
+percent of output.
+
+![Steady-state exchange rate against CNH reserves, with dollar reserves held at the configured steady-state value.](../code/output/steady_state/figures/s_m.pdf){width=72%}
+
+![Steady-state dollar reserves against CNH reserves, with the exchange rate held at the target.](../code/output/steady_state/figures/m_b.pdf){width=72%}
+
+![Steady-state exchange rate against the liquidity-cost ratio $\rho$, with the liquidity scale and dollar reserves held at their configured values.](../code/output/steady_state/figures/s_rho.pdf){width=72%}
+
