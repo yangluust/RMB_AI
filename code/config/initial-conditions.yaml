@@ -1,0 +1,8 @@
+# Date -1 values. B_dollar_minus_1 and n_minus_1 may have either sign.
+# d_foreign_minus_1, R_deposit_minus_1, and M_minus_1 must be positive.
+B_dollar_minus_1: 2.5281
+S_minus_1: 1              # read only by the stationary check (memo Section 5.3); not required for a run
+d_foreign_minus_1: 0.126  # 0.7 * 0.15 * 1.2, his foreign-deposit target
+n_minus_1: 0              # his model has no noise traders
+R_deposit_minus_1: 1.0045 # the deposit return he reports
+M_minus_1: 0.0486         # 0.27 * 0.15 * 1.2; needed only to report Delta M at date 0

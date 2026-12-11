@@ -1,0 +1,12 @@
+# One listed date, the steady state in Reis Table 1. After that date the
+# innovations are zero. A zero rate with the bar equal to the listed value
+# keeps the path constant. rho_mu and mu_bar are validated and recorded.
+# They enter no computed quantity.
+observations:
+  - {t: 0, y_T: 0.2, n: 0, mu: 0.0008}
+continuation:
+  rho_y: 0
+  y_T_bar: 0.2
+  rho_n: 0
+  rho_mu: 0
+  mu_bar: 0.0008

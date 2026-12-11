@@ -2,6 +2,8 @@
 header-includes:
   - \usepackage{algorithm}
   - \usepackage{algpseudocode}
+  - \usepackage{longtable}
+  - \usepackage{array}
 ---
 
 # Full-information equilibrium: computation draft
@@ -12,7 +14,7 @@ header-includes:
 Section 1 states the full-information model in the order of Section 2 of
 Reis. Section 2 solves it. Section 3 compares the solution with the Reis
 benchmark. Section 4 specifies the liquidity cost function. Section 5
-gives the inputs and the algorithm.
+gives the inputs and the algorithm. Section 6 lists the configured values.
 
 ## 1. The full-information model
 
@@ -912,9 +914,10 @@ Option B differs from option A in three ways.
 
 ### 5.1 Inputs and the basis peg
 
-Use [`full-information/parameters.yaml`](full-information/parameters.yaml),
-[`full-information/initial-conditions.yaml`](full-information/initial-conditions.yaml),
-and [`full-information/exogenous-path.yaml`](full-information/exogenous-path.yaml).
+Use [`../code/config/parameters.yaml`](../code/config/parameters.yaml),
+[`../code/config/initial-conditions.yaml`](../code/config/initial-conditions.yaml),
+and [`../code/config/exogenous-path.yaml`](../code/config/exogenous-path.yaml).
+Section 6 records the values in those files.
 Every required `null` must be supplied before a run. The source supplies no
 numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
 $0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
@@ -922,7 +925,9 @@ $y_{T,t}>0$, and $\mu_t>0$. Cost option B also requires
 $\lambda_1,\lambda_3,\rho>0$ and a target $\bar x>1/(1+\lambda_1)$.
 Both $n_t$ and $B_t^{\$}$ may have either sign, at date $-1$ as well. The
 other inherited values $d^f_{-1}$, $R^d_{-1}$, and $M_{-1}$ must be
-positive.
+positive. The config also holds the inherited exchange rate $S_{-1}$, as
+`S_minus_1`. Only the stationary check of Section 5.3 reads it, so a run
+of the algorithm does not require it.
 
 The computed quantities that must be positive are consumption $c_{T,t}$,
 the prices $S_t$ and $E_t$, household and foreign deposits $d_t^h$ and
@@ -1029,7 +1034,7 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
 \Ensure the saved paths and the run record
 \Function{FullInformationEquilibrium}{config files}
   \State parameters, initial values, paths, continuation $\gets$ \Call{Validate}{config files}
-  \State $\bar\lambda,\bar\psi,\bar R^d,K,q,a \gets$ \Call{ParityPoint}{parameters}
+  \State $\bar\lambda,\bar\psi,\bar R^d,K,q \gets$ \Call{ParityPoint}{parameters}
   \State infinite sums $\gets$ \Call{Tails}{paths, continuation, parameters, $q$}
   \State $W,\Omega,\{c_t\} \gets$ \Call{Consumption}{initial values, infinite sums, parameters, $\bar\psi,K$}
   \State prices and deposits $\gets$ \Call{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\psi,K$}
@@ -1078,9 +1083,8 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
   \EndIf
   \State $K \gets \iota y_{NT}$
   \State $q \gets 1/R^{\$}$
-  \State $a \gets \bar R^d/R^{\$}$
   \State \Call{StopUnless}{$R^{\$}>1$}
-  \State \Return $\bar\lambda,\bar\psi,\bar R^d,K,q,a$
+  \State \Return $\bar\lambda,\bar\psi,\bar R^d,K,q$
 \EndFunction
 \Function{Tails}{paths, continuation, parameters, $q$} \Comment{closed forms (FI-14)}
   \State sum in $W$ $\gets \sum_{j=0}^{J}q^{j}(y_{T,j}+\gamma)+q^{J}\bigl[q(\bar y_T+\gamma)/(1-q)+q\rho_y(y_{T,J}-\bar y_T)/(1-q\rho_y)\bigr]$
@@ -1234,3 +1238,48 @@ stationary positions: $d^f_{-1}=\kappa S_{-1}$, $R^d_{-1}=\bar R^d$, and
 $B^{\$}_{-1}$ from stationary (FI-4) at $S_{-1}$. Then (FI-9) keeps
 consumption at $K/S_{-1}$ at every date, so the path reproduces the
 stationary allocation.
+
+## 6. Configured parameter values
+
+The files in Section 5.1 hold the values below. The liquidity cost is
+Reis's fitted function, equation (33) of the April 2026 version. Where
+that paper states a different object, the entry gives the translation
+into this draft. His gross growth rate is 1, so his domestic return
+$g/\beta$ is this draft's $R=1/\beta$. His $\lambda_4$ is not an input.
+The peg solves the liquidity scale.
+
+```{=latex}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\textbf{Field} & \textbf{Value} & \textbf{Justification}\\
+\hline
+\endhead
+\texttt{phi.family} & \texttt{reis\_fitted} & Reis (33), cost option B\\
+\texttt{phi.lambda\_1} & 7.251 & Section 4.3 reading of his Table 1\\
+\texttt{phi.lambda\_3} & 10.50 & Section 4.3 reading of his Table 1\\
+\texttt{phi.rho} & $1.900/0.029$ & his $\lambda_2/\lambda_4$\\
+\texttt{x\_bar} & 0.27 & the CNH reserve ratio in his \S4.1\\
+\texttt{beta} & $1/1.02$ & his Table 1, domestic gross return 1.02\\
+\texttt{iota} & 0.25 & his Table 1\\
+\texttt{y\_NT} & 1 & his Table 1\\
+\texttt{R\_dollar} & 1.02 & his Table 1\\
+\texttt{gamma} & $0.0020/1.02$ & his $\Gamma=0.0020$; at unit prices $\Gamma=\gamma R^{\$}$\\
+\texttt{B\_dollar\_minus\_1} & 2.5281 & his Table 1\\
+\texttt{S\_minus\_1} & 1 & his normalization of the initial exchange rate; a run does not require it\\
+\texttt{d\_foreign\_minus\_1} & 0.126 & $0.7\times 0.15\times 1.2$, from his deposit-share and deposits-to-output targets\\
+\texttt{n\_minus\_1} & 0 & his model has no noise traders\\
+\texttt{R\_deposit\_minus\_1} & 1.0045 & the deposit return he reports; from date 1 the computation uses its own parity rate\\
+\texttt{M\_minus\_1} & 0.0486 & $0.27\times 0.15\times 1.2$ in his \S4.1; used only for $\Delta M_0$\\
+\texttt{y\_T} at $t=0$ & 0.2 & his Table 1; the run lists this one date\\
+\texttt{n} at $t=0$ & 0 & his model has no noise traders\\
+\texttt{mu} at $t=0$ & 0.0008 & his Table 1; $y_{NT}=1$, so the units match this draft\\
+\texttt{continuation.rho\_y} & 0 & his endowment is constant; the paper states no persistence\\
+\texttt{continuation.y\_T\_bar} & 0.2 & his steady tradable endowment\\
+\texttt{continuation.rho\_n} & 0 & his model has no noise traders\\
+\texttt{continuation.rho\_mu} & 0 & his liquidity coefficient is constant; recorded, and used in no computed quantity\\
+\texttt{continuation.mu\_bar} & 0.0008 & his Table 1; recorded, and used in no computed quantity\\
+\texttt{solver.absolute\_}\newline\texttt{residual\_tolerance} & $10^{-12}$ & not in his paper; the absolute half of the pass rule in Section 5.2\\
+\texttt{solver.scaled\_}\newline\texttt{residual\_tolerance} & $10^{-10}$ & not in his paper; the scaled half of the pass rule in Section 5.2\\
+\hline
+\end{longtable}
+```
