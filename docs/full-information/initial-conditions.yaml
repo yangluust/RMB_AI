@@ -1,4 +1,5 @@
-# Date -1 values; B and n may have either sign.
+# Date -1 values. B_dollar_minus_1 and n_minus_1 may have either sign.
+# d_foreign_minus_1, R_deposit_minus_1, and M_minus_1 must be positive.
 B_dollar_minus_1: null
 S_minus_1: null
 d_foreign_minus_1: null

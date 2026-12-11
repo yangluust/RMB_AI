@@ -920,9 +920,19 @@ numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
 $0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
 $y_{T,t}>0$, and $\mu_t>0$. Cost option B also requires
 $\lambda_1,\lambda_3,\rho>0$ and a target $\bar x>1/(1+\lambda_1)$.
-Both $n_t$ and $B_t^{\$}$ may have either sign.
-All computed consumption, prices, household and foreign deposits, aggregate
-deposits, CNH reserves $M_t$, and gross returns must be positive.
+Both $n_t$ and $B_t^{\$}$ may have either sign, at date $-1$ as well. The
+other inherited values $d^f_{-1}$, $R^d_{-1}$, and $M_{-1}$ must be
+positive.
+
+The computed quantities that must be positive are consumption $c_{T,t}$,
+the prices $S_t$ and $E_t$, household and foreign deposits $d_t^h$ and
+$d_t^f$, aggregate deposits $D_t$, CNH reserves $M_t$, and the gross
+returns $R$ and $R_t^d$. The dollar price of CNH, $p_t=E_t/S_t$, is then
+positive as well. Of the other two gross returns, $R^m=1$ is fixed and
+$R^{\$}$ is an input. The peg sets $E_t=1$. The returns $R=1/\beta$ and
+$R_t^d=\bar R^d$ are positive because `ParityPoint` requires
+$0<\bar\psi<1$. `Checks` tests the other six quantities at every listed
+date.
 
 The listed dates in `exogenous-path.yaml` run consecutively from $t=0$ to
 a last date $J$. The computation covers these dates, so $J$ is the
@@ -984,7 +994,10 @@ Algorithms 1 to 5 state the computation as pseudocode.
 wherever a check must hold, and `ReportResidual` is called for each
 residual. The formulas are those of Sections 2.4 and 4, and the input
 ranges and the continuation are those of Section 5.1. As in Section 2,
-$c_t$ stands for $c_{T,t}$.
+$c_t$ stands for $c_{T,t}$. The paths $E_t=1$, $x_t=\bar x$,
+$\lambda_t=\bar\lambda$, $\psi_t=\bar\psi$, and $R_t^d=\bar R^d$ of
+Section 2.1 are constant, so no function computes them by date. The
+functions use the constants, and `Save` writes the five paths.
 
 A residual compares the two sides of an equation. The absolute residual
 is the absolute difference between the two sides. The scaled residual
@@ -993,9 +1006,14 @@ when both sides are zero. A residual passes if the absolute residual is
 within the absolute residual tolerance or the scaled residual is within
 the scaled residual tolerance. `Checks` reports every residual and every
 failure of positivity, and then stops the run before `Save` if any check
-failed. At date $J$ the residual of (M-5) uses $S_{J+1}=K/c_{J+1}$, with
-$c_{J+1}$ from the first row of (FI-10), and the residual of (M-7) uses
-$E_{J+1}=1$ from the peg (M-10). The asset identity (FI-5) is checked from
+failed. The residuals use $E_t=1$ and $R^d_{t-1}=\bar R^d$ for $t\geq1$,
+with the inherited $R^d_{-1}$ at date zero. At date $J$ the residual of
+(M-5) uses $S_{J+1}=K/c_{J+1}$, with $c_{J+1}$ from the first row of
+(FI-10). Three source equations have no residual by date. Source (2) is
+the formula that `PricesAndDeposits` uses to set $S_t$, and source (6) is
+the clearing condition that it uses to set $D_t$ and $M_t$. At the peg,
+source (3), which is (M-7), is the first equality of (FI-0), which
+`ParityPoint` checks once. The asset identity (FI-5) is checked from
 date 1, because at date zero it repeats the reserve recursion. `Checks`
 tests the terminal condition (M-14) through the budget (FI-8), written as
 $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
@@ -1014,16 +1032,17 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
   \State $\bar\lambda,\bar\psi,\bar R^d,K,q,a \gets$ \Call{ParityPoint}{parameters}
   \State infinite sums $\gets$ \Call{Tails}{paths, continuation, parameters, $q$}
   \State $W,\Omega,\{c_t\} \gets$ \Call{Consumption}{initial values, infinite sums, parameters, $\bar\psi,K$}
-  \State prices and deposits $\gets$ \Call{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\lambda,\bar\psi,\bar R^d,K$}
-  \State reserves $\gets$ \Call{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $K$}
+  \State prices and deposits $\gets$ \Call{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\psi,K$}
+  \State reserves $\gets$ \Call{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $\bar R^d,K$}
   \State budget residual $\gets$ \Call{Checks}{initial values, all paths, parameters, $\bar R^d,K,q,W,\rho_n$}
-  \State \Return \Call{Save}{all paths, parameters, continuation, $W,\Omega$, budget residual}
+  \State \Return \Call{Save}{all paths, parameters, continuation, $\bar\lambda,\bar\psi,\bar R^d,W,\Omega$, budget residual}
 \EndFunction
 \Function{Validate}{config files}
   \State read \texttt{parameters.yaml}, \texttt{initial-conditions.yaml}, and \texttt{exogenous-path.yaml}
   \State \Call{StopUnless}{no required value is \texttt{null}}
   \State \Call{StopUnless}{the listed dates are $t=0,\dots,J$ with none missing}
   \State \Call{StopUnless}{$0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, and $0<\bar x<1$}
+  \State \Call{StopUnless}{$d^f_{-1}>0$, $R^d_{-1}>0$, and $M_{-1}>0$}
   \State \Call{StopUnless}{$y_{T,t}>0$ and $\mu_t>0$ at every listed date}
   \State \Call{StopUnless}{$0\leq\rho_y,\rho_n,\rho_\mu<1$, $\bar y_T>0$, and $\bar\mu>0$}
   \If{cost option B}
@@ -1084,7 +1103,7 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
   \EndFor
   \State \Return $W,\Omega,\{c_t\}$
 \EndFunction
-\Function{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\lambda,\bar\psi,\bar R^d,K$}
+\Function{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\psi,K$}
   \For{every date $t$}
     \State $S_t \gets K/c_t$
     \State $d_t^f \gets \gamma K/(\bar\psi c_t)$
@@ -1092,15 +1111,15 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
     \State $D_t \gets d_t^h+d_t^f+n_t$
     \State $M_t \gets \bar xD_t$
     \State \Call{StopUnless}{$D_t>0$}
-    \State $E_t \gets 1$, $x_t \gets \bar x$, $\lambda_t \gets \bar\lambda$, $\psi_t \gets \bar\psi$, $R_t^d \gets \bar R^d$ \Comment{Section 2.1}
   \EndFor
-  \State \Return $\{S_t,d_t^f,d_t^h,D_t,M_t,E_t,x_t,\lambda_t,\psi_t,R_t^d\}$
+  \State \Return $\{S_t,d_t^f,d_t^h,D_t,M_t\}$
 \EndFunction
-\Function{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $K$}
+\Function{Reserves}{initial values, paths, $\{c_t\}$, prices and deposits, parameters, $\bar R^d,K$}
   \State $F_{-1} \gets d^f_{-1}+n_{-1}$
   \For{every date $t$, forward from $t=0$} \Comment{balance of payments row of (FI-10)}
     \State $F_t \gets d_t^f+n_t$
-    \State $B_t^{\$} \gets R^{\$}B_{t-1}^{\$}+y_{T,t}-c_t+(c_t/K)(F_t-R^d_{t-1}F_{t-1})$ \Comment{$R^d_{-1}$ is inherited}
+    \State $R^d_{t-1} \gets \bar R^d$ when $t\geq1$ \Comment{at $t=0$, $R^d_{-1}$ is inherited}
+    \State $B_t^{\$} \gets R^{\$}B_{t-1}^{\$}+y_{T,t}-c_t+(c_t/K)(F_t-R^d_{t-1}F_{t-1})$
     \State $A_t \gets B_t^{\$}-F_t/S_t$
     \State $\Delta B_t^{\$} \gets B_t^{\$}-B_{t-1}^{\$}$
     \State $\Delta M_t \gets M_t-M_{t-1}$ \Comment{date zero uses the inherited $M_{-1}$}
@@ -1118,26 +1137,24 @@ $W=c_0\sum_{t=0}^{\infty}\beta^tw_t$ with the sum from (FI-15). Section
   \For{every date $t\geq1$}
     \State $w_t \gets 1+(\bar R^dn_{t-1}-n_t)/K$
   \EndFor
-  \State $S_{J+1} \gets K/\bigl(c_0(\beta R^{\$})^{J+1}\bigr)$ and $E_{J+1} \gets 1$ \Comment{for (M-5) and (M-7) at date $J$}
+  \State $S_{J+1} \gets K/\bigl(c_0(\beta R^{\$})^{J+1}\bigr)$ \Comment{for (M-5) at date $J$}
   \For{every date $t$}
-    \State \Call{ReportResidual}{source (2), the second condition of (M-3), at $t$}
-    \State \Call{ReportResidual}{source (3), which is (M-7), at $t$}
     \State \Call{ReportResidual}{(M-5) in the form (FI-2), at $t$}
-    \State \Call{ReportResidual}{source (6), at $t$}
-    \State \Call{ReportResidual}{source (7), which is (M-13), at $t$}
+    \State \Call{ReportResidual}{source (7), which is (M-13) with $E_t=1$, at $t$}
     \If{$t\geq1$}
       \State \Call{ReportResidual}{the asset identity (FI-5), at $t$}
     \EndIf
     \State \Call{ReportResidual}{the present value check (FI-7) with end date $t$}
-    \State report any failure of positivity of the computed quantities named in Section 5.1
+    \State report any failure of $c_t,S_t,d_t^h,d_t^f,D_t,M_t>0$ \Comment{positivity, Section 5.1}
   \EndFor
   \State sum of weights $\gets \sum_{t=0}^{J}\beta^{t}w_t+\beta^{J+1}\bigl[1/(1-\beta)+(\bar R^d-\rho_n)n_J/\bigl(K(1-\beta\rho_n)\bigr)\bigr]$ \Comment{(FI-15)}
   \State budget residual $\gets$ \Call{ReportResidual}{the budget (FI-8), $W=c_0\times{}$sum of weights}
   \State \Call{StopUnless}{every residual passes and positivity holds at every date}
   \State \Return budget residual
 \EndFunction
-\Function{Save}{all paths, parameters, continuation, $W,\Omega$, budget residual}
-  \State save $c_{T,t},S_t,E_t,x_t,\lambda_t,\psi_t,R_t^d,d_t^h,d_t^f,n_t,D_t,M_t,B_t^{\$},A_t$
+\Function{Save}{all paths, parameters, continuation, $\bar\lambda,\bar\psi,\bar R^d,W,\Omega$, budget residual}
+  \State save $c_{T,t},S_t,d_t^h,d_t^f,n_t,D_t,M_t,B_t^{\$},A_t$
+  \State save the constant paths $E_t=1$, $x_t=\bar x$, $\lambda_t=\bar\lambda$, $\psi_t=\bar\psi$, $R_t^d=\bar R^d$ \Comment{Section 2.1}
   \State save the reserve changes $\Delta B_t^{\$}$ and $\Delta M_t$
   \State record the cost option and config hashes
   \State record the horizon $J$ and the continuation treatment $\rho_y,\bar y_T,\rho_n,\rho_\mu,\bar\mu$
