@@ -12,11 +12,12 @@ header-includes:
 [equilibrium working document](equilibrium-working-document.md).
 
 Section 1 states the full-information model in the order of Section 2 of
-Reis. Section 2 solves it and states its steady state. Section 3 compares
-the solution with the Reis benchmark. Section 4 specifies the liquidity
-cost function. Section 5 gives the inputs and the algorithms. Section 6
-lists the configured values and the comparative statics of the steady
-state.
+Reis. Section 2 solves it, states its steady state, and derives the
+responses to shocks from that steady state. Section 3 compares the
+solution with the Reis benchmark. Section 4 specifies the liquidity cost
+function. Section 5 gives the inputs and the algorithms. Section 6 lists
+the configured values, the comparative statics of the steady state, and
+the computed shock responses.
 
 ## 1. The full-information model
 
@@ -718,6 +719,229 @@ no noise positions, and the endowment constant at $\bar y_T$, (FI-9)
 gives $c_t=K/S$ at every date. When $\beta R^{\$}\neq1$, the path of
 (FI-9) grows at $\beta R^{\$}$ and is not a steady state.
 
+### 2.7 Responses to shocks from the steady state
+
+This section derives the full-information response to an innovation in
+the tradable endowment, the noise position, or the household liquidity
+coefficient. Through date $-1$ the economy is at the steady state of
+Section 2.6 with $x=\bar x$ and $\beta R^{\$}=1$. Bars denote the values
+of that steady state. For a variable $X$, the response is
+$\tilde X_t\equiv X_t-\bar X$ and the change is
+$\Delta X_t\equiv X_t-X_{t-1}$, so $\Delta X_0=\tilde X_0$.
+
+**The experiment.** The innovations of source (1) arrive at date zero and
+are zero at every later date. Each path then decays at its own
+persistence, as in (FI-13), with $\rho_y$ for the source's $\rho$:
+
+$$
+y_{T,t}=\bar y_T+\rho_y^{\,t}\varepsilon^y,\qquad
+n_t=\rho_n^{\,t}\varepsilon^n,\qquad
+\mu_t=\bar\mu+\rho_\mu^{\,t}\varepsilon^\mu,\qquad t\geq0.
+\tag{FI-18}
+$$
+
+Here $\rho^0=1$ also when $\rho=0$. No agent foresees the innovations
+before date zero, so the positions inherited at date zero are those of
+the steady state: $B^{\$}_{-1}=\bar B^{\$}$, $d^f_{-1}=\bar d^f$,
+$n_{-1}=0$, $R^d_{-1}=\bar R^d$, and $M_{-1}=\bar M$. From date zero the
+paths (FI-18) are known, and policy follows the two legs of Section 1.4.
+The response is therefore the equilibrium of Section 2.4 for these paths
+and inherited values. The reserve ratio, the liquidity scale, the basis,
+the wedge, and the deposit return stay at their steady-state values.
+
+Three constants of the steady state appear below:
+
+$$
+\theta_0\equiv\frac{\bar R^d\bar d^f}{K},\qquad
+\theta\equiv\frac{R^{\$}-1}{R^{\$}}\,\theta_0,\qquad
+\bar\Omega\equiv\frac{R^{\$}}{R^{\$}-1}+\theta_0
+=\frac{R^{\$}(1+\theta)}{R^{\$}-1}.
+$$
+
+$\theta_0$ is that of (FI-9) at the steady-state positions, $\theta$ is
+its annuity value in Section 2.1 of the source, and $\bar\Omega$ is the
+sum $\Omega$ of (FI-9) in the steady state, where
+$1/(1-\beta)=R^{\$}/(R^{\$}-1)$.
+
+**Consumption and the exchange rate.** The innovations enter (FI-9)
+through wealth and through the sum of weights. By (FI-18),
+
+$$
+W=\bar c\,\bar\Omega+\frac{R^{\$}\varepsilon^y}{R^{\$}-\rho_y},
+\qquad
+\Omega=\bar\Omega-\frac{R^{\$}\bar\psi\,\varepsilon^n}{K(R^{\$}-\rho_n)}.
+$$
+
+The first term of $W$ is steady-state wealth, because the steady state
+is the path of (FI-9) from its own positions. With $\beta R^{\$}=1$,
+consumption is constant from date zero at $c_0=W/\Omega$, and the
+exchange rate is constant at $S_0=K/c_0$. Subtracting
+$\bar c\,\bar\Omega$ from $c_0\Omega=W$ gives
+
+$$
+\tilde c\equiv c_0-\bar c
+=\frac{1}{1+\theta}\left[
+\frac{R^{\$}-1}{R^{\$}-\rho_y}\,\varepsilon^y
++\frac{R^{\$}-1}{R^{\$}-\rho_n}\,\bar\psi\,\frac{\varepsilon^n}{S_0}
+\right].
+\tag{FI-19}
+$$
+
+Consumption and the exchange rate move once, at date zero, and stay at
+their new levels. The liquidity coefficient does not enter. The
+endowment term is linear in $\varepsilon^y$. The noise term contains
+$S_0$, which $c_0=W/\Omega$ gives explicitly.
+
+**Deposits and CNH reserves.** With $\beta R^{\$}=1$,
+$\kappa=\gamma/\bar\psi$, and Section 2.3 gives $d^f_t=\kappa S_0$ at
+every date. With $d^h_t=\mu_t/\bar\psi$ and $M_t=\bar xD_t$,
+
+$$
+\tilde d^f=-\bar d^f\,\frac{\tilde c}{c_0},\qquad
+\tilde d^h_t=\frac{\rho_\mu^{\,t}\varepsilon^\mu}{\bar\psi},\qquad
+\tilde M_t=\bar x\left(\tilde d^h_t+\tilde d^f
++\rho_n^{\,t}\varepsilon^n\right).
+\tag{FI-20}
+$$
+
+**Net foreign assets and dollar reserves.** Subtract the steady-state
+form of the asset identity (FI-5) from (FI-5) itself. At date zero the
+inherited deposits $\bar d^f$ are repaid at the new exchange rate, so
+
+$$
+\tilde A_0=\varepsilon^y-(1+\theta_0)\,\tilde c.
+$$
+
+The term $\theta_0\tilde c$ is the revaluation loss of source (9). For
+$t\geq1$ the exchange rate is constant, and
+$R^{\$}-\bar R^d=R^{\$}\bar\psi$, so
+
+$$
+\tilde A_t=R^{\$}\tilde A_{t-1}+\rho_y^{\,t}\varepsilon^y-\tilde c
++R^{\$}\bar\psi\,\frac{\rho_n^{\,t-1}\varepsilon^n}{S_0}.
+$$
+
+The last term is the wedge the country earns on the noise position held
+from $t-1$. The solution of this recursion from $\tilde A_0$ is
+
+$$
+\begin{aligned}
+\tilde A_t&=\frac{\tilde c}{R^{\$}-1}
+-\frac{\rho_y^{\,t+1}\varepsilon^y}{R^{\$}-\rho_y}
+-\frac{R^{\$}\bar\psi}{R^{\$}-\rho_n}\,
+ \frac{\rho_n^{\,t}\varepsilon^n}{S_0},\\
+\tilde B^{\$}_t&=\tilde A_t+\frac{\rho_n^{\,t}\varepsilon^n}{S_0}.
+\end{aligned}
+\tag{FI-21}
+$$
+
+At $t=0$ the first line equals $\varepsilon^y-(1+\theta_0)\tilde c$
+exactly when (FI-19) holds. (FI-19) is thus the condition that the
+solution has no term in $(R^{\$})^t$, which is the terminal condition
+(M-14). The second line uses $A_t=B^{\$}_t-(d^f_t+n_t)/S_t$ and
+$d^f_t/S_0=\kappa$. The date-zero flows are
+
+$$
+\Delta B^{\$}_0=\varepsilon^y-(1+\theta_0)\,\tilde c
++\frac{\varepsilon^n}{S_0},
+\qquad
+\Delta M_0=\bar x\left(\frac{\varepsilon^\mu}{\bar\psi}+\varepsilon^n
+-\bar d^f\,\frac{\tilde c}{c_0}\right).
+\tag{FI-22}
+$$
+
+(FI-19) to (FI-22) are exact. They hold for innovations of any size
+that keep $W$, $\Omega$, $D_t$, $y_{T,t}$, and $\mu_t$ positive, and for
+the three innovations together. To first order in the innovations,
+replace $S_0$ by $\bar S$ and $c_0$ by $\bar c$ on the right sides.
+
+**Household liquidity shock.** With $\varepsilon^\mu$ alone,
+$\tilde c=0$. The exchange rate, foreign deposits, net foreign assets,
+and dollar reserves do not move at any date. Household deposits rise by
+$\rho_\mu^{\,t}\varepsilon^\mu/\bar\psi$, and CNH reserves rise by
+$\bar x$ times that amount:
+
+$$
+\Delta M_0=\bar x\,\Delta d^h_0,\qquad \Delta B^{\$}_t=0.
+$$
+
+This is the second line of source (8), and it is exact.
+
+**Noise shock.** With $\varepsilon^n$ alone,
+
+$$
+\tilde c=\frac{1}{1+\theta}\,\frac{R^{\$}-1}{R^{\$}-\rho_n}\,
+\bar\psi\,\frac{\varepsilon^n}{S_0},
+\qquad
+\Delta B^{\$}_0=\frac{\varepsilon^n}{S_0}-(1+\theta_0)\,\tilde c,
+\qquad
+\Delta M_0=\bar x\left(\varepsilon^n-\bar d^f\,\frac{\tilde c}{c_0}\right).
+$$
+
+The first line of source (8) is $\Delta M_t=xn_t$ and
+$\Delta B^{\$}_t=n_t/S_t$ at a basis of one. It is the case
+$\tilde c=0$. Here $\tilde c$ has the sign of $\varepsilon^n$. Take an
+inflow, $\varepsilon^n>0$. Noise traders accept the deposit return,
+which is below the dollar return by $R^{\$}\bar\psi$. The country earns
+that wedge on the position in each period it is held, and consumption
+rises by the annuity value of the earnings. The CNY then appreciates,
+foreign deposits fall, and the inherited deposits are revalued, so both
+flows are smaller than in (8). Relative to the dollar inflow
+$\varepsilon^n/S_0$, $\tilde c$ is below $\bar\psi$, so the gap is of
+the order of the wedge. At later dates dollar reserves fall with the
+position. They settle at $\bar B^{\$}+\tilde c/(R^{\$}-1)$, and the
+interest on the added reserves pays for the higher consumption.
+
+**Endowment shock.** With $\varepsilon^y$ alone, and
+$s(\rho)\equiv(1-\rho)/(R^{\$}-\rho)$ as in the source,
+
+$$
+\begin{aligned}
+\tilde c&=\frac{1}{1+\theta}\,
+ \frac{R^{\$}-1}{R^{\$}-\rho_y}\,\varepsilon^y,\\
+\Delta B^{\$}_0&=s(\rho_y)\,\varepsilon^y-(\theta_0-\theta)\,\tilde c
+ =s(\rho_y)\,\varepsilon^y-\frac{\theta_0}{R^{\$}}\,\tilde c,\\
+\Delta M_0&=-\bar x\,\bar d^f\,\frac{\tilde c}{c_0}.
+\end{aligned}
+\tag{FI-23}
+$$
+
+The second line is (FI-22) with
+$\varepsilon^y-\tilde c=s(\rho_y)\varepsilon^y+\theta\tilde c$, which
+follows from the first line. Take a windfall, $\varepsilon^y>0$.
+Consumption rises by the annuity value of the windfall, less the share
+that the revaluation transfers to foreign holders. The CNY appreciates
+once, to $S_0=K/(\bar c+\tilde c)$, and stays there at any persistence.
+CNH reserves fall at date zero and stay at the lower level. At later
+dates the reserve purchase is the saved share of the remaining
+windfall,
+
+$$
+\Delta B^{\$}_t=s(\rho_y)\,\rho_y^{\,t}\,\varepsilon^y,\qquad t\geq1,
+$$
+
+and dollar reserves converge to $\bar B^{\$}+\tilde c/(R^{\$}-1)$.
+
+The date-zero purchase is positive if and only if
+$\rho_y<1/(1+\theta)$. At a higher persistence the revaluation outflow
+exceeds the saving, and full information calls for a sale of dollars,
+as the source states for a permanent shock.
+
+**Relation to the source.** The table sets the results beside source
+(8), (10), and (11).
+
+| Source equation | Result here | Difference |
+|---|---|---|
+| (8), household deposit demand | $\Delta M_0=\bar x\,\Delta d^h_0$ and $\Delta B^{\$}_t=0$ | None. |
+| (8), noise inflow | $\Delta M_0=\bar x(\varepsilon^n+\tilde d^f)$ and $\Delta B^{\$}_0=\varepsilon^n/S_0-(1+\theta_0)\tilde c$ | Consumption rises by the annuity value of the wedge earned on the noise position. (8) omits it, and so does (10), which has no noise term. The gap is of the order of $\bar\psi$ relative to the inflow. |
+| (10) | Holds at every date after an endowment shock | None. |
+| (11), consumption | First line of (FI-23) | None. The line is exact. |
+| (11), dollar reserves | Second line of (FI-23) | The source writes $s(\rho)\varepsilon^y-\theta_0\Delta c_{T,t}$ and states that it drops $\theta\Delta c_{T,t}$. (FI-23) keeps that term. |
+| (11), CNH reserves | Third line of (FI-23) | $c_0$ replaces $\bar c_T$, a second-order difference. |
+
+The steady state (FI-16) at $x=\bar x$ is (S1) to (S8) of the working
+document with $\bar n=0$.
+
 ## 3. Differences from the Reis benchmark
 
 ### 3.1 The equilibrium systems side by side
@@ -987,7 +1211,13 @@ and [`../code/config/exogenous-path.yaml`](../code/config/exogenous-path.yaml).
 Section 6 records the values in those files. The steady state of
 Section 2.6 also reads
 [`../code/config/steady-state.yaml`](../code/config/steady-state.yaml),
-which holds its target exchange rate $S>0$.
+which holds its target exchange rate $S>0$. The shock responses of
+Section 2.7 also read
+[`../code/config/shock-responses.yaml`](../code/config/shock-responses.yaml).
+It holds the horizon $J$, a nonnegative integer, a list of persistence
+values, each in $[0,1)$, and the relative innovations $r_y$, $r_n$, and
+$r_\mu$. A relative innovation is the innovation as a fraction of a
+steady-state level, and it may have either sign.
 Every required `null` must be supplied before a run. The source supplies no
 numerical values. Let $K=\iota y_{NT}$ and $R=1/\beta$. Require
 $0<\beta<1$, $\iota,y_{NT},\gamma,R^{\$}>0$, $0<\bar x<1$,
@@ -1273,8 +1503,9 @@ value is substituted and no alternative path is computed.
 
 The source does not prove existence or uniqueness. Report numerical failure
 as such, not as proof that no equilibrium exists. Section 6 reports the
-configured values and the comparative statics of the steady state. This
-draft starts no further pipeline round or stage.
+configured values, the comparative statics of the steady state, and the
+computed shock responses. This draft starts no further pipeline round or
+stage.
 
 ### 5.3 Checking the stationary benchmark
 
@@ -1282,7 +1513,9 @@ draft starts no further pipeline round or stage.
 Reis (22), (26), and (28) with unit growth, $n=0$, and translated
 parameters, and run the stationary check of the consumption path
 described below. Compare small deviations with (5′), (8), (10), and (11)
-only under the assumptions behind those approximations.
+only under the assumptions behind those approximations. Section 2.7
+makes the comparison with (8), (10), and (11) for shocks from the steady
+state.
 
 Reis §4.1 provides targets for checking the stationary private equations.
 At a chosen $S$ and $n=0$, form $Y=y_{NT}+S y_T$, target $D/Y$ and
@@ -1385,6 +1618,163 @@ a residual fails or if one of $c,S,d^h,d^f,D,M$ is not positive.
 \end{algorithm}
 ```
 
+### 5.5 Shock response computation
+
+Algorithms 7 to 9 compute the responses of Section 2.7. A case is one
+shock at one listed persistence. `ShockResponses` first computes the
+steady state as in Algorithm 6, by `Validate`, `SteadyStateTarget`,
+`ParityPoint`, `SteadyState`, and `SteadyStateChecks`. It then calls
+`ShockSettings`, calls `ShockResponse` once for each case, and calls
+`SaveShockResponses`. The shocks are taken in the order $y_T$, $n$,
+$\mu$. The innovation of a shock is its relative innovation times a
+steady-state level: $\varepsilon^y=r_y\bar y_T$,
+$\varepsilon^n=r_n\bar D$, and $\varepsilon^\mu=r_\mu\bar\mu$, where
+$\bar D$ is steady-state deposits. In each case the other two
+innovations are zero, and the other two persistence values are those of
+the continuation in `exogenous-path.yaml`. The run requires
+$\beta R^{\$}=1$, tested by the pass rule of Section 5.2, because the
+derivation of Section 2.7 uses it.
+
+`ShockResponse` builds the paths (FI-18) at the dates $t=0,\dots,J$ and
+takes the steady-state positions as initial values. It then makes the
+calls `ParityPoint` to `Checks` of `FullInformationEquilibrium` in
+Algorithm 1, in the same order, with the persistence of the case in the
+continuation. The continuation (FI-13) extends (FI-18) beyond date $J$.
+The response variables are $c_t$, $S_t$, $d^h_t$, $d^f_t$, $D_t$, $M_t$,
+$B^{\$}_t$, and $A_t$, each less its steady-state value, and the changes
+$\Delta B^{\$}_t$ and $\Delta M_t$. The shock values of a case are its
+three innovations and three persistence values. `ClosedFormResponse`
+evaluates (FI-19) to (FI-21) for the same variables from the shock
+values. It also returns $\theta_0$, which the case records.
+`ShockResponse` compares the two responses by `ReportResidual`,
+variable by variable and date by date.
+`ShockResponses` stops before `SaveShockResponses` if a comparison
+fails.
+
+The two sides of each comparison come from different computations. The
+computed response comes from the functions of Algorithms 2 and 3, and
+the closed form comes from the solution of Section 2.7. A passed
+comparison therefore confirms the algebra of Section 2.7 against the
+algorithm. It does not test the equations of Section 1 or the
+configured values.
+
+The steady state that `ShockResponses` passes on is the allocation of
+Algorithm 6 together with $S$, $\bar x$, $\bar\lambda$, $\bar\psi$, and
+$\bar R^d$. Some returned values are not read. As in Section 5.4, these
+are the initial values and listed paths from `Validate` and $q$ from
+the call of `ParityPoint` in `ShockResponses`. In `ShockResponse`,
+$\bar\lambda$ is not read, because the liquidity scale does not respond.
+`ParityPoint` returns the same constants in every case. `ShockResponse`
+still calls it, so that a case makes the same calls as Algorithm 1.
+
+```{=latex}
+\begin{algorithm}[H]
+\caption{Shock responses from the steady state: orchestration, settings, and saving}
+\begin{algorithmic}[1]
+\Require the inputs of Algorithm 6
+\Require the horizon $J$, the listed persistence values, and the relative innovations $r_y,r_n,r_\mu$
+\Ensure the saved responses and the run record
+\Function{ShockResponses}{config files}
+  \State parameters, initial values, paths, continuation $\gets$ \Call{Validate}{config files}
+  \State $S \gets$ \Call{SteadyStateTarget}{config files}
+  \State $\bar\lambda,\bar\psi,\bar R^d,K,q \gets$ \Call{ParityPoint}{parameters}
+  \State allocation $\gets$ \Call{SteadyState}{$S,\bar x,\bar y_T,\bar\mu$, parameters, $\bar\psi,\bar R^d,K$}
+  \State \Call{SteadyStateChecks}{allocation, $S,\bar y_T$, parameters, $\bar R^d,K$}
+  \State steady state $\gets$ allocation, $S,\bar x,\bar\lambda,\bar\psi,\bar R^d$
+  \State $J$, persistence values, $r_y,r_n,r_\mu \gets$ \Call{ShockSettings}{config files}
+  \State \Call{StopUnless}{$\beta R^{\$}=1$ passes the rule of \textsc{ReportResidual}}
+  \For{every shock, in the order $y_T,n,\mu$}
+    \For{every listed persistence $\rho$}
+      \State $\varepsilon \gets r_y\bar y_T$, $r_n\bar D$, or $r_\mu\bar\mu$, for the shock $y_T$, $n$, or $\mu$
+      \State case $\gets$ \Call{ShockResponse}{shock, $\varepsilon,\rho,J$, steady state, continuation, parameters}
+    \EndFor
+  \EndFor
+  \State \Call{StopUnless}{every comparison of every case passes}
+  \State \Return \Call{SaveShockResponses}{cases, steady state, parameters}
+\EndFunction
+\Function{ShockSettings}{config files}
+  \State read $J$, the persistence values, and $r_y,r_n,r_\mu$ from \texttt{shock-responses.yaml}
+  \State \Call{StopUnless}{$J$, the persistence values, and the relative innovations are not \texttt{null}}
+  \State \Call{StopUnless}{the persistence values are a nonempty list}
+  \State \Call{StopUnless}{the relative innovations are a mapping}
+  \State \Call{StopUnless}{none of $r_y,r_n,r_\mu$ is \texttt{null}}
+  \State \Call{StopUnless}{$J$, every persistence value, and $r_y,r_n,r_\mu$ are numbers}
+  \State \Call{StopUnless}{$J$ is a nonnegative integer}
+  \State \Call{StopUnless}{$0\leq\rho<1$ for every listed persistence $\rho$}
+  \State \Return $J$, persistence values, $r_y,r_n,r_\mu$
+\EndFunction
+\Function{SaveShockResponses}{cases, steady state, parameters}
+  \State save, for each case and date, $y_{T,t}-\bar y_T$, $n_t$, $\mu_t-\bar\mu$, and the response
+  \State record the cost option and config hashes
+  \State record the steady state
+  \State record, for each case, the shock, $\varepsilon$, $\rho$, $J$, $\theta_0$, $W$, $\Omega$, and the budget residual
+  \State record the comparisons of each case
+  \State \Return the saved responses and the run record
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Shock responses from the steady state: one case}
+\begin{algorithmic}[1]
+\Function{ShockResponse}{shock, $\varepsilon,\rho,J$, steady state, continuation, parameters}
+  \State $\varepsilon^y,\varepsilon^n,\varepsilon^\mu \gets 0$, except that the innovation of the shock is $\varepsilon$
+  \State $\rho_y,\rho_n,\rho_\mu \gets$ those of the continuation, except that the persistence of the shock is $\rho$
+  \State shock values $\gets \varepsilon^y,\varepsilon^n,\varepsilon^\mu,\rho_y,\rho_n,\rho_\mu$
+  \For{every date $t=0,\dots,J$} \Comment{(FI-18)}
+    \State $y_{T,t} \gets \bar y_T+\rho_y^{\,t}\varepsilon^y$
+    \State $n_t \gets \rho_n^{\,t}\varepsilon^n$
+    \State $\mu_t \gets \bar\mu+\rho_\mu^{\,t}\varepsilon^\mu$
+  \EndFor
+  \State \Call{StopUnless}{$y_{T,0}>0$ and $\mu_0>0$}
+  \State positions $\gets B^{\$}_{-1}=\bar B^{\$}$, $d^f_{-1}=\bar d^f$, $n_{-1}=0$, $R^d_{-1}=\bar R^d$, $M_{-1}=\bar M$
+  \State paths $\gets \{y_{T,t},n_t,\mu_t\}$
+  \State case continuation $\gets \rho_y,\bar y_T,\rho_n,\rho_\mu,\bar\mu$
+  \State $\bar\lambda,\bar\psi,\bar R^d,K,q \gets$ \Call{ParityPoint}{parameters}
+  \State infinite sums $\gets$ \Call{Tails}{paths, case continuation, parameters, $q$}
+  \State $W,\Omega,\{c_t\} \gets$ \Call{Consumption}{positions, infinite sums, parameters, $\bar\psi,K$}
+  \State prices and deposits $\gets$ \Call{PricesAndDeposits}{$\{c_t\}$, paths, parameters, $\bar\psi,K$}
+  \State reserves $\gets$ \Call{Reserves}{positions, paths, $\{c_t\}$, prices and deposits, parameters, $\bar R^d,K$}
+  \State budget residual $\gets$ \Call{Checks}{positions, all paths, parameters, $\bar R^d,K,q,W,\rho_n$}
+  \State response $\gets$ each computed path less its steady-state value, and $\Delta B^{\$}_t$ and $\Delta M_t$
+  \State closed form $\gets$ \Call{ClosedFormResponse}{shock values, $J$, steady state, parameters, $K$}
+  \For{every response variable and every date $t=0,\dots,J$}
+    \State \Call{ReportResidual}{the response equals the closed form, at $t$}
+  \EndFor
+  \State results $\gets \theta_0,W,\Omega$, the budget residual, the response, and the comparisons
+  \State \Return case, which is the shock, $\varepsilon,\rho,J$, and the results
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Shock responses from the steady state: closed form}
+\begin{algorithmic}[1]
+\Function{ClosedFormResponse}{shock values, $J$, steady state, parameters, $K$}
+  \State $\theta_0 \gets \bar R^d\bar d^f/K$ \Comment{Section 2.7}
+  \State $\bar\Omega \gets R^{\$}/(R^{\$}-1)+\theta_0$
+  \State $W \gets \bar c\,\bar\Omega+R^{\$}\varepsilon^y/(R^{\$}-\rho_y)$
+  \State $\Omega \gets \bar\Omega-R^{\$}\bar\psi\,\varepsilon^n/\bigl(K(R^{\$}-\rho_n)\bigr)$
+  \State $c_0 \gets W/\Omega$
+  \State $S_0 \gets K/c_0$
+  \State $\tilde c \gets c_0-\bar c$ \Comment{(FI-19)}
+  \State $\tilde d^f \gets -\bar d^f\tilde c/c_0$ \Comment{(FI-20)}
+  \For{every date $t=0,\dots,J$, forward from $t=0$}
+    \State $\tilde d^h_t \gets \rho_\mu^{\,t}\varepsilon^\mu/\bar\psi$
+    \State $\tilde D_t \gets \tilde d^h_t+\tilde d^f+\rho_n^{\,t}\varepsilon^n$
+    \State $\tilde M_t \gets \bar x\tilde D_t$
+    \State $\tilde A_t \gets \tilde c/(R^{\$}-1)-\rho_y^{\,t+1}\varepsilon^y/(R^{\$}-\rho_y)-R^{\$}\bar\psi\rho_n^{\,t}\varepsilon^n/\bigl((R^{\$}-\rho_n)S_0\bigr)$ \Comment{(FI-21)}
+    \State $\tilde B^{\$}_t \gets \tilde A_t+\rho_n^{\,t}\varepsilon^n/S_0$
+    \State $\Delta B^{\$}_t \gets \tilde B^{\$}_t-\tilde B^{\$}_{t-1}$, with $\tilde B^{\$}_{-1}=0$
+    \State $\Delta M_t \gets \tilde M_t-\tilde M_{t-1}$, with $\tilde M_{-1}=0$
+  \EndFor
+  \State paths $\gets \tilde c$, $S_0-\bar S$, and $\tilde d^f$ at every date, and $\{\tilde d^h_t,\tilde D_t,\tilde M_t,\tilde A_t,\tilde B^{\$}_t,\Delta B^{\$}_t,\Delta M_t\}$
+  \State \Return closed form, which is $\theta_0$ and the paths
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+```
+
 ## 6. Configured parameter values
 
 The files in Section 5.1 hold the values below. The liquidity cost is
@@ -1404,6 +1794,9 @@ $\bar R^d=1.0142$ where he reports 1.0045, and its dollar reserves are
 $B^{\$}=2.5894$ where his are 2.5281. The inherited values below are his
 numbers, so the run of Algorithms 1 to 5 does not start from this steady
 state.
+
+The values in `shock-responses.yaml` are illustrative. Neither his paper
+nor the model source states a persistence or a shock size.
 
 ```{=latex}
 \small
@@ -1436,6 +1829,11 @@ state.
 \texttt{continuation.rho\_mu} & 0 & his liquidity coefficient is constant; recorded, and used in no computed quantity\\
 \texttt{continuation.mu\_bar} & 0.0003074 & the value at $t=0$; the steady-state liquidity coefficient of Section 2.6\\
 \texttt{S} in \texttt{steady-state.yaml} & 1 & his normalization of the exchange rate; the steady-state target of Section 2.6\\
+\texttt{horizon} in \texttt{shock-responses.yaml} & 20 & illustrative; the last date $J$ of each response\\
+\texttt{persistence} & 0 and 0.9 & illustrative; a transitory and a persistent case of each shock\\
+\texttt{relative\_innovation.y\_T} & 0.01 & illustrative; $\varepsilon^y=0.01\,\bar y_T=0.002$\\
+\texttt{relative\_innovation.n} & 0.01 & illustrative; $\varepsilon^n=0.01\,\bar D=0.0018$\\
+\texttt{relative\_innovation.mu} & 0.01 & illustrative; $\varepsilon^\mu=0.01\,\bar\mu=3.074\times10^{-6}$\\
 \texttt{solver.absolute\_}\newline\texttt{residual\_tolerance} & $10^{-12}$ & not in his paper; the absolute half of the pass rule in Section 5.2\\
 \texttt{solver.scaled\_}\newline\texttt{residual\_tolerance} & $10^{-10}$ & not in his paper; the scaled half of the pass rule in Section 5.2\\
 \hline
@@ -1499,4 +1897,60 @@ percent of output.
 ![Steady-state dollar reserves against CNH reserves, with the exchange rate held at the target.](../code/output/steady_state/figures/m_b.pdf){width=72%}
 
 ![Steady-state exchange rate against the liquidity-cost ratio $\rho$, with the liquidity scale and dollar reserves held at their configured values.](../code/output/steady_state/figures/s_rho.pdf){width=72%}
+
+### 6.2 Shock responses
+
+Algorithms 7 to 9 are run with the values of `shock-responses.yaml`
+listed above, from the configured steady state. There
+$\theta_0=0.511$ and $\theta=0.0100$. Each shock is run at persistence 0
+and 0.9 over dates 0 to 20. The innovations are $\varepsilon^y=0.002$,
+$\varepsilon^n=0.0018$, and $\varepsilon^\mu=3.074\times10^{-6}$. The
+table gives the consumption response, the two date-zero policy flows,
+and the response of dollar reserves at date 20.
+
+| Shock | Persistence | $\tilde c$ | $\Delta M_0$ | $\Delta B^{\$}_0$ | $\tilde B^{\$}_{20}$ |
+|--------|-----|-----|-----|-----|-----|
+| Endowment | 0 | $3.88\times10^{-5}$ | $-5.28\times10^{-6}$ | $1.941\times10^{-3}$ | $1.941\times10^{-3}$ |
+| Endowment | 0.9 | $3.300\times10^{-4}$ | $-4.485\times10^{-5}$ | $1.501\times10^{-3}$ | $1.468\times10^{-2}$ |
+| Noise | 0 | $1.99\times10^{-7}$ | $4.860\times10^{-4}$ | $1.800\times10^{-3}$ | $9.95\times10^{-6}$ |
+| Noise | 0.9 | $1.69\times10^{-6}$ | $4.858\times10^{-4}$ | $1.797\times10^{-3}$ | $2.93\times10^{-4}$ |
+| Household liquidity | 0 | 0 | $1.458\times10^{-4}$ | 0 | 0 |
+| Household liquidity | 0.9 | 0 | $1.458\times10^{-4}$ | 0 | 0 |
+
+In every case the computed response and the closed form of Section 2.7
+differ by less than $10^{-14}$ at every date. As Section 5.5 states,
+that agreement confirms the algebra of Section 2.7 against the
+algorithm and nothing more.
+
+**Endowment.** A transitory windfall is almost all saved. Consumption
+rises by 0.016 percent, and the date-zero purchase of dollars is 97
+percent of the windfall. Dollar reserves then stay at the higher level.
+At persistence 0.9 consumption rises by 0.13 percent. The date-zero
+purchase is smaller, 75 percent of the windfall, but purchases continue
+while the endowment is above its long-run level. Reserves are 0.0147
+above the steady state at date 20 and converge to 0.0165 above it. In
+both cases the CNY appreciates once, foreign deposits fall, and CNH
+reserves are withdrawn at date zero. The date-zero purchase turns into a
+sale at a persistence above $1/(1+\theta)=0.990$. For the second line of
+source (11), the dropped term $\theta\tilde c$ is $3.3\times10^{-6}$ at
+persistence 0.9, which is 0.2 percent of the purchase.
+
+**Noise.** Dollar reserves absorb the inflow, and CNH reserves rise by
+$\bar x$ times the position. Both then decline with the position. The
+date-zero purchase is 0.9998 of the dollar inflow at persistence 0 and
+0.9986 of it at persistence 0.9. The remainder is the consumption
+response of Section 2.7 and the revaluation that goes with it.
+
+**Household liquidity.** Only household deposits and CNH reserves move.
+Household deposits rise by 1 percent at date zero, and CNH reserves
+rise by 0.000146, which is 0.3 percent of their steady-state level.
+Both decline at the persistence of the shock. The computed responses of
+consumption, the exchange rate, foreign deposits, and dollar reserves
+are below $2\times10^{-15}$ in absolute value, which is rounding error.
+
+![Responses to an endowment innovation of 1 percent of $\bar y_T$ at date zero, as differences from the steady state.](../code/output/shock_responses/figures/y_T.pdf){width=92%}
+
+![Responses to a noise innovation of 1 percent of steady-state deposits at date zero, as differences from the steady state.](../code/output/shock_responses/figures/n.pdf){width=92%}
+
+![Responses to a household liquidity innovation of 1 percent of $\bar\mu$ at date zero, as differences from the steady state. A flat panel is drawn on the scale of the innovation.](../code/output/shock_responses/figures/mu.pdf){width=92%}
 
