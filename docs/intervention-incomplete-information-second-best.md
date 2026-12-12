@@ -84,30 +84,61 @@ Three remarks qualify (SB-0).
 
    where $c^{FI}_{T,t}$ is consumption on the path $FI$, on which the
    basis is one. To first order the consumption gap is the gap in the
-   exchange rate. Suppose the policymaker takes as given the prices of
-   date $t$ and the expected present value of consumption. With
-   $\beta R^{\$}=1$, the loss is then smallest on a flat expected path,
-   which is (SB-0). Without those two restrictions (SB-0) does not
-   minimize (SB-L). Inference is not the reason, because the same holds
-   on the path $O$. The reason is that foreign deposits tie the exchange
-   rate at $t$ to the rate expected for $t+1$. At the configured values,
-   one more dollar of consumption planned for $t+1$ raises consumption
-   at $t$ by $0.98$ dollars. Remark 2 states what follows. With no
-   foreign investors' deposits, $\bar d^f=0$, neither restriction binds
-   in (SB-5), and (SB-0) minimizes (SB-L). That case was not simulated.
+   exchange rate, and $c^{FI}_{T,t}$ is a martingale. Suppose that when
+   choosing the settings for $t+1$ at the end of date $t$, the
+   policymaker imposes two restrictions:
+
+   - *(i) Date-$t$ prices are taken as given.* This excludes the effect
+     of the *expected* exchange rate $\mathbb E_t^P[S_{t+1}]$ on
+     foreign investors' deposit demand at date $t$, and hence on
+     date-$t$ prices and consumption.
+   - *(ii) The expected present value of consumption from $t+1$ onward
+     is taken as given.* This excludes using an *unexpected* exchange
+     rate at $t+1$ to revalue the CNH deposits already placed at date
+     $t$ and shift the country's wealth.
+
+   Under (i) and (ii), with $\beta R^{\$}=1$ and a martingale target
+   $c^{FI}_{T,t}$, the continuation loss is smallest on a flat expected
+   consumption path, which is (SB-0). Without both restrictions, (SB-0)
+   does not minimize (SB-L). Inference is not the reason, because the
+   same holds on the path $O$. Both restrictions bind because of
+   foreign investors' CNH deposits: expected $S_{t+1}$ moves date-$t$
+   consumption through deposit demand (at the configured values, one
+   more dollar of consumption planned for $t+1$ raises date-$t$
+   consumption by $0.98$ dollars), and unexpected $S_{t+1}$ revalues
+   the deposits already placed at $t$. Remark 2 states what follows
+   when each restriction is dropped. With no foreign investors'
+   deposits, $\bar d^f=0$, both channels vanish in (SB-1) and (SB-5)
+   ($\kappa=\Theta=\theta_0=0$), neither restriction binds, and (SB-0)
+   minimizes (SB-L). That case was not simulated.
 2. **It is neither the policy with commitment nor the policy of a
    policymaker who minimizes (SB-L) date by date.** $c^p_t$ starts from
    the position observed at $t$, so past errors are bygones. Minimizing
-   (SB-L) meets a time inconsistency. Foreign investors place their
-   deposits at $t$ given the exchange rate they expect for $t+1$, and
-   the settings for $t+1$ are chosen after the prices of $t$ are set.
-   What the policymaker would choose before those prices are set
-   differs from what it would choose afterwards. The inconsistency has
-   two parts.
+   (SB-L) without the two restrictions of remark 1 meets a time
+   inconsistency, because foreign investors choose their CNH deposits
+   $d^f_t$ at date $t$ from the exchange rate they expect at $t+1$,
+   whereas the reserves $(B^{\$}_{t+1},M_{t+1},\lambda_{t+1})$ are
+   chosen only after date-$t$ markets clear. What the policymaker would
+   choose before date-$t$ prices are set differs from what it would
+   choose afterwards. The inconsistency has two parts, matching
+   restrictions (i) and (ii).
 
-   *With commitment.* Traders at $t$ know the rule and the policymaker
-   keeps it. With the liquidity leg of (SB-0) kept, the plan that
-   minimizes (SB-L) is
+   *With commitment (dropping restriction (i)).* Traders at $t$ know
+   the policy rule in advance and the policymaker keeps it. Because
+   reserves at $t$ are fixed when shocks hit, consumption at $t$
+   overshoots or undershoots $c^{FI}_{T,t}$ under (SB-0). A rule that
+   commits to a temporary reversal at $t+1$ moves date-$t$ prices in
+   the right direction: for instance, when date-$t$ consumption
+   overshoots $c^{FI}_{T,t}$ (the CNY appreciates too much), promising
+   lower consumption and a weaker CNY at $t+1$ lowers foreign
+   investors' expected dollar return on CNH deposits, reduces $d^f_t$,
+   and pulls date-$t$ consumption down toward $c^{FI}_{T,t}$. Splitting
+   the gap across $t$ and $t+1$ lowers the discounted sum of squared
+   gaps. Date-$t$ prices depend on the future path only through
+   $\mathbb E_t^P[c_{T,t+1}]$, and with $\beta R^{\$}=1$ the loss from
+   $t+2$ onward is smallest on a flat path. With the liquidity leg of
+   (SB-0) kept, the plan that minimizes (SB-L) is therefore a
+   budget-neutral one-period departure from the flat path:
 
    $$
    \mathbb E_t^P[c_{T,t+1}]=c^p_t+\frac{h_t}{R^{\$}},\qquad
@@ -117,38 +148,60 @@ Three remarks qualify (SB-0).
    $$
 
    where $c^p_t$ is (SB-2) at the position reached and $h_t$ is linear
-   in the surprises of date $t$ alone. Consumption planned for $t+1$
-   departs by $h_t$ from the level planned for the later dates. With
-   $w=0$, $h_t$ has the sign opposite to the gap of consumption from
-   full information at $t$ at most dates (Section 5). The planned
-   reversal then moves the exchange rate at $t$ toward its
-   full-information value, so the gap at $t$ is split between $t$ and
-   $t+1$. The part of the loss that depends on policy falls by about
-   half on the path $O$. The settings are (SB-3) and (SB-4) with $c^p_t$
-   replaced by $\mathbb E_t^P[c_{T,t+1}]$, less $\Theta h_t$ in (SB-3)
-   and less $\bar x(\bar d^f/\bar c)\eta\,h_t$ in (SB-4). Once the
-   prices of date $t$ are set, the policymaker prefers the flat path, by
-   remark 1. This is the first part of the time inconsistency: the
-   promised reversal has done its work at $t$ and only costs at $t+1$.
-   The plan therefore needs commitment.
+   in the surprises of date $t$ alone. Planned consumption at $t+1$
+   departs by $h_t$ from the level planned from $t+2$ onward, while the
+   present value of the tilt is zero. With $w=0$, $h_t$ has the sign
+   opposite to the date-$t$ consumption gap at most dates (Section 5),
+   splitting that gap between $t$ and $t+1$ and cutting the
+   policy-dependent part of the loss by about half on the path $O$.
+   Once date-$t$ markets clear, however, the reduction in the date-$t$
+   gap has already been collected; delivering $h_t$ at $t+1$ only
+   creates a gap at $t+1$, so under restriction (ii) the policymaker
+   prefers to renege and set $h_t=0$ (the flat path of remark 1). This
+   is the first part of the time inconsistency, so (SB-C) requires
+   commitment. The settings that implement (SB-C) are (SB-3) and (SB-4)
+   with $c^p_t$ replaced by $\mathbb E_t^P[c_{T,t+1}]$, less
+   $\Theta h_t$ in (SB-3) and less $\bar x(\bar d^f/\bar c)\eta\,h_t$
+   in (SB-4).
 
-   *Without commitment.* (SB-0) is not the outcome either. Suppose
-   consumption at $t+1$ is one dollar above what traders expected at
-   $t$. The CNY is then stronger than they expected, and the CNH
-   deposits that foreign holders placed at $t$ are worth more dollars.
-   The present value of consumption falls by $\theta_0$ dollars. At
-   (SB-0) the derivative of (SB-L) with respect to such a surprise is
-   $-2\beta\theta_0g_t/\bar c$, where $g_t$ is the expected gap of
-   consumption from full information as a share of $\bar c$. It is not
-   zero unless $g_t=0$. This is the second part of the time
-   inconsistency: deposits already placed can be revalued by an exchange
-   rate that their holders did not expect. Section 2.3 of the
-   full-information draft documents the same motive at date zero, where
-   unrestricted welfare maximization would weaken the CNY to cut the
-   dollar value of the inherited CNH deposits. The full-information
-   benchmark does not use the exchange rate to revalue CNH positions,
-   and (SB-0) excludes the motive as well. The policy of a policymaker
-   who has the motive and cannot commit was not computed.
+   *Without commitment (dropping restriction (ii)).* Dropping $h_t$
+   does not leave (SB-0) as a time-consistent outcome either. Under
+   (SB-0), past errors under the delay permanently shift net foreign
+   assets $\tilde A^k_t$, so expected consumption $c^p_t$ generally
+   differs from $\mathbb E_t^P[c^{FI}_{T,t}]$; write the expected gap
+   as $g_t\equiv(c^p_t-\mathbb E_t^P[c^{FI}_{T,t}])/\bar c$. Suppose
+   that after date-$t$ deposits $d^f_t$ are locked in, the policymaker
+   surprises traders by setting reserves so expected consumption at
+   $t+1$ is $\delta$ dollars above $c^p_t$, keeping later dates flat.
+   Besides the direct spending cost $\delta$, the unexpectedly stronger
+   CNY raises the dollar repayment value of the inherited CNH deposits
+   $d^f_t$ by $\theta_0\delta$. Net foreign assets $\tilde A^k_{t+1}$
+   fall by $(1+\theta_0)\delta$, so consumption from $t+2$ onward falls
+   by $(R^{\$}-1)(1+\theta_0)\delta$ per date, lowering the present
+   value of consumption by $\theta_0\delta$. Using $\beta R^{\$}=1$,
+   the derivative of the continuation loss in (SB-L) at $\delta=0$ is
+
+   $$
+   \frac{2\beta g_t}{\bar c}\bigl[1-(1+\theta_0)\bigr]
+   =-\frac{2\beta\theta_0 g_t}{\bar c}.
+   $$
+
+   Whenever $g_t\neq0$ this derivative is nonzero: if $g_t<0$, an
+   unexpected depreciation ($\delta<0$) cuts the dollar value of
+   inherited deposits and raises permanent consumption toward
+   $c^{FI}_{T,t}$; if $g_t>0$, an unexpected appreciation ($\delta>0$)
+   transfers wealth to foreign holders and pulls permanent consumption
+   down toward $c^{FI}_{T,t}$. This is the second part of the time
+   inconsistency: deposits already placed can be revalued by an
+   exchange rate their holders did not expect. Section 2.3 of the
+   full-information draft documents the same revaluation motive at date
+   zero, where unrestricted welfare maximization would always weaken
+   the CNY to cut the dollar value of inherited CNH deposits (here the
+   direction depends on the sign of $g_t$, because (SB-L) penalizes
+   gaps on either side of $c^{FI}_{T,t}$). The full-information
+   benchmark excludes using the exchange rate to revalue CNH positions,
+   and (SB-0) excludes it as well. The policy of a policymaker who has
+   this motive and cannot commit was not computed.
 3. **The approximation is first order**, with Normal innovations and a
    Normal prior. Posterior means are then linear in the price history.
 
