@@ -1,0 +1,58 @@
+# Configuration for second-best, commitment, and Markov-perfect policy analysis
+# under incomplete information (docs/intervention-incomplete-information-second-best.md).
+# The steady state and structural parameters come from parameters.yaml,
+# exogenous-path.yaml, and steady-state.yaml.
+
+persistence_cases:
+  - name: case_1
+    rho_y: 0.9
+    rho_n: 0.5
+    rho_mu: 0.7
+  - name: case_2
+    rho_y: 0.995
+    rho_n: 0.9
+    rho_mu: 0.7
+
+# Standard deviation of each innovation as a fraction of its steady-state scale:
+# y_T_bar for y_T, steady-state deposits D for n, mu_bar for mu.
+relative_sd:
+  y_T: 0.01
+  n: 0.01
+  mu: 0.01
+
+basis_weights: [0.0, 1.0, 10.0]
+report_basis_weight: 0.0
+
+path_check:
+  periods: 2000
+  seed: 20261212
+  basis_weight: 1.0
+
+loss_horizon: 2000
+
+monte_carlo:
+  paths: 150
+  periods: 150
+  seed: 29
+  basis_weight: 1.0
+  standard_errors: 4.0
+
+time_consistency:
+  random_periods: 50
+  quiet_periods: 1500
+  seed: 17
+  deviation_size: 1.0e-3
+
+impulse_dates: 4
+long_run_horizon: 200
+
+sign_scan:
+  rho_y: [0.5, 0.9, 0.99, 0.999]
+  rho_n: [0.0, 0.5, 0.9, 0.99]
+  rho_mu: 0.7
+  sd_ratios: [0.1, 0.3333333333333333, 1.0, 3.0, 10.0]
+
+tolerances:
+  gap: 1.0e-11
+  time_consistency: 1.0e-10
+  beta_R_product: 1.0e-12

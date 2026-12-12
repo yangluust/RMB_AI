@@ -9,12 +9,15 @@ uv sync
 uv run python scripts/pipeline/run_equilibrium.py
 uv run python scripts/pipeline/run_steady_state.py
 uv run python scripts/pipeline/run_shock_responses.py
+uv run python scripts/pipeline/run_second_best.py
 uv run python scripts/report/plot_comparative_statics.py
 uv run python scripts/report/plot_shock_responses.py
 uv run python -m unittest discover -s test
 ```
 
 A run of the equilibrium overwrites `output/equilibrium/paths.csv` and `output/equilibrium/run_record.json`. A run of the steady state overwrites `output/steady_state/steady_state.csv` and `output/steady_state/run_record.json`. A run of the shock responses overwrites `output/shock_responses/responses.csv` and `output/shock_responses/run_record.json`. Each row of `responses.csv` is one shock, one persistence, and one date, and each variable is its difference from the steady state.
+
+A run of `run_second_best.py` computes the second-best (`SB-0`), commitment (`SB-C`), and Markov-perfect (`MPE`) policies in `docs/intervention-incomplete-information-second-best.md` from `config/second-best.yaml`, and overwrites `output/second_best/losses.csv`, `impulses.csv`, `first_date_rules.csv`, `sign_scan.csv`, and `run_record.json`.
 
 `plot_comparative_statics.py` overwrites the three figures of memo Section 6.1 in `output/steady_state/figures/`. `plot_shock_responses.py` reads the saved shock responses, so it runs after `run_shock_responses.py`, and overwrites the three figures of memo Section 6.2 in `output/shock_responses/figures/`.
 
