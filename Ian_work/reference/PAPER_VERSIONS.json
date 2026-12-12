@@ -1,0 +1,26 @@
+{
+  "paper": "Lumpy Forecasts",
+  "authors": [
+    "Isaac Baley",
+    "Javier Turen"
+  ],
+  "current": {
+    "path": "reference/Lumpy Forecasts - Baley and Turen (2026-08).pdf",
+    "version_date": "2026-08-06",
+    "source_url": "https://www.isaacbaley.com/uploads/6/7/3/5/6735245/lumpyforecasts_baleyturen_aug2026.pdf",
+    "retrieved_at_utc": "2026-10-08T16:03:56.911958+00:00",
+    "sha256": "4712e5179e5eb2ce90c05acc43c1cbfb8f8c58914bd33838ab1ab33af1d3be0c",
+    "bytes": 2073575,
+    "pages": 40
+  },
+  "historical": [
+    {
+      "path": "archive/lumpy_forecasts_reference_update_20261009/Lumpy Forecasts - Baley and Turen (2025-12).pdf",
+      "version_date": "2025-12-23",
+      "sha256": "8086559a1e72866a4dcf85b557dae0b4c294c7e159e494765d7267cb7682faae",
+      "compatibility_reference_path": "reference/Lumpy Forecasts - Baley and Turen (2025-12).pdf",
+      "compatibility_role": "frozen_execution_identity_only"
+    }
+  ],
+  "scope": "Replace the current paper reference only; no Section 5 implementation or research-result change."
+}

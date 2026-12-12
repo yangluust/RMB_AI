@@ -1,0 +1,60 @@
+table,column,grain,role,units_or_format,missing_rule
+forecast_observation_fact_h252,institution_id,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_dimension_id,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,horizon_dimension_id,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,company,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_id,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,event_panel_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,forecast_level,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,forecast_log,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,canonical_source_period,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,source_periods,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,source_period_count,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,cross_series_value_conflict,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_event_type,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_year,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_quarter,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_calendar_end,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_fixing_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,target_fixing_day_index,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,pair_first_snapshot_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,pair_last_snapshot_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,snapshot_on_or_after_target,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,forecast_value_outlier_flag,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,database_events_on_panel_day,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,numerical_events_on_panel_day,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,same_value_events_on_panel_day,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,any_same_day_timing_ambiguous,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,sample_entry_with_preexisting_forecast,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,first_event_calendar_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,last_event_calendar_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,any_vintage_conflict,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,last_database_event_date,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,forecast_level_lag1,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,forecast_log_lag1,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,first_report_on_panel_day,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,numerical_revision_today,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,inaction_today,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,revision_level_panel,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,revision_log_panel,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,horizon_fixing_days,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,horizon_calendar_days,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,risk_set_observed,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,horizon_month_21d,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+forecast_observation_fact_h252,horizon_week_5d,one observation date × company × target_id,processed-source fact or cleaned event field,documented in cleaned/README.md,preserve source missingness; no zero fill
+institution_dimension,institution_id,one company,dimension identifier,identifier,not missing
+institution_dimension,company,one company,dimension identifier,identifier,not missing
+target_dimension,target_dimension_id,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_id,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_event_type,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_year,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_quarter,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_calendar_end,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_fixing_date,one target_id,target dimension,identifier/date/category,preserve source missingness
+target_dimension,target_fixing_day_index,one target_id,target dimension,identifier/date/category,preserve source missingness
+horizon_dimension,horizon_dimension_id,one month-horizon × week-horizon combination,horizon dimension,fixing-day bins,not missing
+horizon_dimension,horizon_month_21d,one month-horizon × week-horizon combination,horizon dimension,fixing-day bins,not missing
+horizon_dimension,horizon_week_5d,one month-horizon × week-horizon combination,horizon dimension,fixing-day bins,not missing
+horizon_dimension,horizon_month_21d_fe_id,one month-horizon × week-horizon combination,horizon dimension,fixing-day bins,not missing
+horizon_dimension,horizon_week_5d_fe_id,one month-horizon × week-horizon combination,horizon dimension,fixing-day bins,not missing

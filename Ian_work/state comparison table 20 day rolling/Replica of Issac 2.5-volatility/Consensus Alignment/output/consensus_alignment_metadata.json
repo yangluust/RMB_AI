@@ -1,0 +1,92 @@
+{
+  "spec_id": "consensus_alignment_signed_gap_recovered_h252",
+  "generated_at_utc": "2026-10-03T18:32:46.081451+00:00",
+  "command": "python3 Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/code/build_consensus_alignment.py",
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "input": {
+    "fe_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "fe_panel_sha256": "e82141b2c34378f08ebb446a055ae0af205f2b1a812b2e38d84fde8e3e87c14b",
+    "raw_forecast_dir": "input/original/bloomberg/invidiual_comapnies",
+    "raw_forecast_csv_count": 114,
+    "raw_forecast_bundle_sha256": "6d7e8bbc08c9843f9bc5abac96262834a6d1867003b9b03d06e33ce2f0ab07c5"
+  },
+  "sample": {
+    "rows_before_recovery": 307758,
+    "rows_complete_gap": 307089,
+    "revisions": 5868,
+    "downward_revisions": 3354,
+    "upward_revisions": 2514,
+    "institutions": 96,
+    "targets": 28,
+    "dates": 1461,
+    "date_min": "2016-01-04",
+    "date_max": "2021-12-31"
+  },
+  "recovery": {
+    "missing_before_recovery": 908,
+    "warmup_recovered": 239,
+    "first_report_structural_missing": 669,
+    "remaining_gap_missing": 669
+  },
+  "volatility_state": {
+    "source": "px_close_1d_volatility_20d_lag1_fixing_day",
+    "q25": 0.0017600482941809,
+    "q75": 0.0027994854045883,
+    "unique_dates": 1461
+  },
+  "models": {
+    "quarter": {
+      "downward": {
+        "quarters": 24,
+        "observations": 307089
+      },
+      "upward": {
+        "quarters": 24,
+        "observations": 307089
+      }
+    },
+    "horizon_state": {
+      "downward": {
+        "formula": "downward = intercept + institution FE + decision-quarter FE + horizon-state FE + cell-specific g_100bp slopes",
+        "observations": 302201,
+        "clusters": 1441,
+        "design_columns": 190,
+        "design_rank": 190,
+        "max_abs_ols_score": 1.1670466054376889e-08,
+        "critical_value": 1.9616127571316375,
+        "inference": "pointwise 95% fixing-date clustered CR1 with t(G-1)"
+      },
+      "upward": {
+        "formula": "upward = intercept + institution FE + decision-quarter FE + horizon-state FE + cell-specific g_100bp slopes",
+        "observations": 302201,
+        "clusters": 1441,
+        "design_columns": 190,
+        "design_rank": 190,
+        "max_abs_ols_score": 4.236275762473096e-09,
+        "critical_value": 1.9616127571316375,
+        "inference": "pointwise 95% fixing-date clustered CR1 with t(G-1)"
+      }
+    }
+  },
+  "fixed_effects": {
+    "institution": "company / institution_fe_id",
+    "time": "decision_quarter / time_fe_quarter_id",
+    "horizon": "horizon_month_21d / horizon_month_21d_fe_id",
+    "target": null
+  },
+  "validation": {
+    "fe_input_hash_unchanged_after_build": true,
+    "key_unique": true,
+    "recovered_rows_have_lagged_gap": true,
+    "first_reports_excluded_from_complete_gap_sample": true,
+    "all_36_horizon_state_cells": true
+  },
+  "code_sha256": "d148ddc41501c361d1af641ecd4cceefc4d8e2c9dcc1d68bc971bf27d3ba6f51",
+  "config_sha256": "40e95b7c3db3d33444abeaf16c6d962d5b8ab665834b8ed02fe94552d2539620"
+}

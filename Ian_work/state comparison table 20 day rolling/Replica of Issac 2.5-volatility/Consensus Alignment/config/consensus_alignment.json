@@ -1,0 +1,30 @@
+{
+  "spec_id": "consensus_alignment_signed_gap_recovered_h252",
+  "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "raw_forecast_dir": "input/original/bloomberg/invidiual_comapnies",
+  "sample": {
+    "start_quarter": "2016Q1",
+    "end_quarter": "2021Q4",
+    "max_horizon_fixing_days": 252,
+    "require_risk_set_observed": true,
+    "exclude_target_fixed_effect": true
+  },
+  "horizon_main": "horizon_month_21d",
+  "time_fe": "decision_quarter from observation date",
+  "volatility_source": "px_close_1d_volatility_20d_lag1_fixing_day",
+  "volatility_state_quantiles": [0.25, 0.75],
+  "gap_definition": "100 * (forecast_log_lag1 - loo_consensus_log_mean_lag1)",
+  "recovery": {
+    "warmup_cutoff": "first observation date minus one day",
+    "source_grain": "institution x target x forecast-change date",
+    "year_end_period_preference": "quarter label over annual label when both identify the same target and change date",
+    "recover_only_sample_entry_with_preexisting_forecast": true,
+    "first_reports_remain_structurally_missing": true
+  },
+  "models": {
+    "quarter": "direction = intercept + signed gap + institution FE + horizon FE, estimated separately by decision quarter",
+    "horizon_state": "direction = intercept + institution FE + decision-quarter FE + horizon-state FE + cell-specific signed-gap slopes"
+  },
+  "inference": "pointwise 95% fixing-date-clustered CR1 intervals with t(G-1) critical values",
+  "validation_tolerance": 1e-10
+}

@@ -1,0 +1,9 @@
+{
+ "command": "python3.13 code/run_models.py",
+ "c": 0.4221,
+ "parent": "output/cleaned_m2_parent.csv.gz",
+ "parent_sha256": "059897a8a05b5f1a17c0d076b6e323fca26020d85e97997352f6fb48b3fef45b",
+ "code_sha256": "821f06caf90ea08204240c7fb7681d6d2084f8174b98cbe0e8f97aaf0630432c",
+ "config_sha256": "1f0a1f84604ac301082bbaba414879cf3ba51397b73a24e2b980228c7b5ef225",
+ "randomness": "none"
+}

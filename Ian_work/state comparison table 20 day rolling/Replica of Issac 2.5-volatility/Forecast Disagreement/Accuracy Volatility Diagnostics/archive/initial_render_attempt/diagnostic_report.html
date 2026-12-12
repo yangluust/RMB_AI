@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>分歧、预测误差与波动率：数据诊断</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="report_files/libs/quarto-html/popper.min.js"></script>
+<script src="report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="report_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="report_files/libs/bootstrap/bootstrap-c2e55264ed47ce3b2e0326a2269f9400.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+<link rel="stylesheet" href="report.css">
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">分歧、预测误差与波动率：数据诊断</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="为什么分歧随波动变化准确性却变化不明显" class="level1">
+<h1>为什么分歧随波动变化，准确性却变化不明显？</h1>
+<p><strong>数据支持的解释是：机构彼此的分歧，只是预测误差的一部分。平均预测离实际值有多远，在这份样本里更关键。</strong></p>
+<ul>
+<li>对齐样本后，分歧与波动率的相关系数为 <strong>0.684</strong>；预测误差与波动率为 <strong>0.055</strong>。</li>
+<li>平均预测偏离实际值的部分，占总平方误差约 <strong>64.4%</strong>。</li>
+<li><strong>2017年是一个明显的“预测比较一致，平均方向却错了”的阶段。</strong></li>
+<li>整体低相关对年份和期限敏感，还不能推广为所有预测期限的规律。</li>
+</ul>
+<section id="先确认比较的是同一批预测" class="level2">
+<h2 class="anchored" data-anchor-id="先确认比较的是同一批预测">先确认比较的是同一批预测</h2>
+<p>Forecast Disagreement（预测分歧）衡量同一天、同一目标日期的机构预测相差多少。Forecast Accuracy（预测准确性）的现有指标是RMSE，即均方根误差；<strong>数值越大，预测越不准</strong>。</p>
+<p>“单元”就是一个日期×目标日期的预测任务。这里先在每个单元内计算分歧和RMSE，再对季度内的单元等权平均。波动率沿用项目的观察日滞后20日市场收益率标准差，对季度内不同观察日期等权平均。</p>
+<p>共同样本有285,093条机构预测记录、5,077个日期×目标日期单元、24个季度，来自2016Q1–2021Q4的96家机构。当前预测、沿用预测和实际目标中间价都可观察。只使用当前项目数据，没有补入目标覆盖以外的实际值。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>相同预测、相同样本下的指标</th>
+<th>与波动率的季度相关系数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forecast Disagreement：机构预测的离散程度</td>
+<td>0.684</td>
+</tr>
+<tr class="even">
+<td>预测误差：平均单元RMSE</td>
+<td>0.055</td>
+</tr>
+</tbody>
+</table>
+<p>改用沿用预测，或者使用原有准确性固定效应调整，仍然得到“分歧相关性较高、误差相关性较低”。因此，<strong>原图的样本、预测时点和汇总口径差别，不能解释主要现象。</strong></p>
+</section>
+<section id="误差为什么没有跟着分歧一起上升" class="level2">
+<h2 class="anchored" data-anchor-id="误差为什么没有跟着分歧一起上升">误差为什么没有跟着分歧一起上升</h2>
+<p>先想一个直观情况：所有机构都预测得很接近，但大家都偏离实际值。此时分歧很小，误差仍然可以很大。</p>
+<p>在同一单元、同一批机构中，平均平方误差可以精确拆成：</p>
+<p><strong>总平方误差 = 机构分歧部分 + 平均预测偏离实际值的部分。</strong></p>
+<p>第二部分简称“平均预测误差”。它是机构平均预测的误差，不表示每一家机构的误差完全相同。</p>
+<p>这里的平均预测误差部分占 <strong>64.4%</strong>。按机构行数加权后仍为 <strong>64.1%</strong>。占比按季度等权、季度内单元等权计算，不是每一条机构记录同权。</p>
+<p>更直接的解释来自两部分如何随波动率变化：分歧部分与波动率正相关；平均预测误差的平方与波动率为弱负相关，而且它的季度变化更大。两部分的方向抵消，使总误差与波动率的关系变弱。<strong>占比大本身并不足以解释低相关；方向和变动幅度也必须一起看。</strong></p>
+</section>
+<section id="数据里的具体例子" class="level2">
+<h2 class="anchored" data-anchor-id="数据里的具体例子">数据里的具体例子</h2>
+<p>下面两季来自同一个共同样本口径。bp是基点，这里按汇率对数乘10,000计算。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>季度</th>
+<th>波动率</th>
+<th>分歧</th>
+<th>平均单元RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2017Q2</td>
+<td>11.4</td>
+<td>243.0</td>
+<td>713.8</td>
+</tr>
+<tr class="even">
+<td>2018Q3</td>
+<td>34.7</td>
+<td>383.6</td>
+<td>524.7</td>
+</tr>
+</tbody>
+</table>
+<p>2018Q3的波动率和分歧都更高，但平均单元RMSE更低。差别主要来自：2017Q2的机构平均预测离实际值更远。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="quarter_example.png" class="img-fluid figure-img"></p>
+<figcaption>同一样本的两季对比。左图分别展示单元分歧和单元RMSE的季度均值；右图展示可相加的两部分平方误差。</figcaption>
+</figure>
+</div>
+<p>2017Q2，观察日中间价的单元均值约为 <strong>6.857</strong>，机构平均预测约为 <strong>6.989</strong>，目标日实际中间价约为 <strong>6.540</strong>。USD/CNY表示一美元对应多少人民币；数值上升代表人民币贬值。预测指向贬值，实际却升值。</p>
+<p>这些数值是季度内多个预测任务的均值，不是一条单独的预测路径。该季度 <strong>100%</strong> 的单元都出现“平均预测贬值、实际升值”。全年平均方向也如此，2017年的四季贡献了全样本季度平均预测误差平方总和的 <strong>35.9%</strong>。</p>
+</section>
+<section id="结论的适用范围" class="level2">
+<h2 class="anchored" data-anchor-id="结论的适用范围">结论的适用范围</h2>
+<p>暂不包含2017年的四季，预测误差与波动率的相关系数从 <strong>0.055</strong> 升到 <strong>0.426</strong>；分歧相关系数仍为 <strong>0.665</strong>。这是年份敏感性检查，<strong>不是建议删除2017年</strong>。</p>
+<p>期限也有差别。horizon（预测期限）是观察日至目标日剩余的定盘交易日数。例如22–42个定盘交易日的预测，误差与波动率的相关系数为 <strong>0.334</strong>，覆盖24个季度。较长期限的关系通常更弱。1–21日的相关系数更高，但只有13个有效季度，不能直接当作与全样本同范围的比较。</p>
+<p>这次揭示了数据中的误差构成与相关性差异。它还没有识别出“为什么机构会一起错”的因果机制，例如是否由政策信息、共同信念或更新行为导致。本次未给Forecast Disagreement引入horizon FE（预测期限固定效应）。</p>
+<details>
+<summary>
+查看口径、分解与敏感性核对表
+</summary>
+<section id="原图与共同样本的比较" class="level3">
+<h3 class="anchored" data-anchor-id="原图与共同样本的比较">原图与共同样本的比较</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>口径</th>
+<th>分歧与波动率</th>
+<th>预测误差与波动率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原图，原有汇总方式</td>
+<td>0.679</td>
+<td>-0.048（原有固定效应调整）</td>
+</tr>
+<tr class="even">
+<td>相同当前预测、相同单元、单元等权</td>
+<td>0.684</td>
+<td>0.055</td>
+</tr>
+<tr class="odd">
+<td>相同沿用预测、相同单元、单元等权</td>
+<td>0.682</td>
+<td>0.056</td>
+</tr>
+<tr class="even">
+<td>当前预测，误差按机构行数加权</td>
+<td>0.684（仍为单元等权分歧）</td>
+<td>0.032</td>
+</tr>
+<tr class="odd">
+<td>共同样本，复用原有准确性调整</td>
+<td>0.684（分歧未加固定效应）</td>
+<td>-0.047</td>
+</tr>
+</tbody>
+</table>
+<p>原图准确性包含机构、季度与期限的既有处理。诊断中的调整仅复用原实现，并写入独立目录；分歧没有加入固定效应。原图分歧可用记录为302,201条，原图准确性为285,664条。共同样本比原准确性少571条记录。</p>
+</section>
+<section id="两部分平方误差的方向" class="level3">
+<h3 class="anchored" data-anchor-id="两部分平方误差的方向">两部分平方误差的方向</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>平方误差的组成</th>
+<th>占总平方误差</th>
+<th>与波动率的相关系数</th>
+<th>波动率每高10 bp，对应的描述性变化（bp²）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>机构分歧部分</td>
+<td>35.6%</td>
+<td>0.679</td>
+<td>+32,067</td>
+</tr>
+<tr class="even">
+<td>平均预测偏离实际部分</td>
+<td>64.4%</td>
+<td>-0.199</td>
+<td>-50,286</td>
+</tr>
+<tr class="odd">
+<td>总平方误差</td>
+<td>100%</td>
+<td>-0.074</td>
+<td>-18,219</td>
+</tr>
+</tbody>
+</table>
+<p>最后一列是24个季度上平方误差对波动率的描述性直线斜率，不是因果效应，也没有报告显著性检验。两部分斜率之和等于总平方误差斜率。共同误差部分的季度标准差为142,498 bp²，分歧部分为26,667 bp²。</p>
+<p>主比较使用Pearson相关系数，即线性相关性。改用Spearman相关系数，即排名相关性，分歧为0.683，平均单元RMSE为0.245。因此不宜把“线性相关接近零”写成“完全没有关系”。</p>
+<p>平均单元RMSE、先平均平方误差再开根号、把机构记录全部合并后计算RMSE，是三种不同汇总。后两种与波动率的相关系数分别为0.027和0.032，主现象保持一致。</p>
+</section>
+<section id="每次暂不包含一个年份" class="level3">
+<h3 class="anchored" data-anchor-id="每次暂不包含一个年份">每次暂不包含一个年份</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>暂不包含的年份</th>
+<th>分歧与波动率</th>
+<th>平均单元RMSE与波动率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016</td>
+<td>0.648</td>
+<td>-0.050</td>
+</tr>
+<tr class="even">
+<td>2017</td>
+<td>0.665</td>
+<td>0.426</td>
+</tr>
+<tr class="odd">
+<td>2018</td>
+<td>0.551</td>
+<td>-0.040</td>
+</tr>
+<tr class="even">
+<td>2019</td>
+<td>0.737</td>
+<td>0.058</td>
+</tr>
+<tr class="odd">
+<td>2020</td>
+<td>0.836</td>
+<td>0.057</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td>0.647</td>
+<td>-0.144</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="在同一预测期限区间内比较" class="level3">
+<h3 class="anchored" data-anchor-id="在同一预测期限区间内比较">在同一预测期限区间内比较</h3>
+<p>期限区间沿用项目的每21个定盘交易日一组；不等于自然月。每一组都单独使用该组可观察季度和日期，没有加固定效应。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>剩余定盘交易日区间</th>
+<th>有效季度数</th>
+<th>分歧与波动率</th>
+<th>平均单元RMSE与波动率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–21</td>
+<td>13</td>
+<td>0.571</td>
+<td>0.628</td>
+</tr>
+<tr class="even">
+<td>22–42</td>
+<td>24</td>
+<td>0.295</td>
+<td>0.334</td>
+</tr>
+<tr class="odd">
+<td>43–63</td>
+<td>24</td>
+<td>0.343</td>
+<td>0.260</td>
+</tr>
+<tr class="even">
+<td>64–84</td>
+<td>23</td>
+<td>0.656</td>
+<td>-0.011</td>
+</tr>
+<tr class="odd">
+<td>85–105</td>
+<td>23</td>
+<td>0.328</td>
+<td>-0.070</td>
+</tr>
+<tr class="even">
+<td>106–126</td>
+<td>23</td>
+<td>0.387</td>
+<td>-0.087</td>
+</tr>
+<tr class="odd">
+<td>127–147</td>
+<td>22</td>
+<td>0.560</td>
+<td>-0.104</td>
+</tr>
+<tr class="even">
+<td>148–168</td>
+<td>22</td>
+<td>0.189</td>
+<td>-0.144</td>
+</tr>
+<tr class="odd">
+<td>169–189</td>
+<td>22</td>
+<td>0.330</td>
+<td>0.005</td>
+</tr>
+<tr class="even">
+<td>190–210</td>
+<td>21</td>
+<td>0.566</td>
+<td>-0.226</td>
+</tr>
+<tr class="odd">
+<td>211–231</td>
+<td>21</td>
+<td>0.632</td>
+<td>-0.163</td>
+</tr>
+<tr class="even">
+<td>232–252</td>
+<td>21</td>
+<td>0.297</td>
+<td>-0.092</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="全部季度" class="level3">
+<h3 class="anchored" data-anchor-id="全部季度">全部季度</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>季度</th>
+<th>波动率（bp）</th>
+<th>分歧（bp）</th>
+<th>平均单元RMSE（bp）</th>
+<th>平均预测误差占平方误差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2016Q1</td>
+<td>25.3</td>
+<td>292.4</td>
+<td>338.5</td>
+<td>31.5%</td>
+</tr>
+<tr class="even">
+<td>2016Q2</td>
+<td>21.5</td>
+<td>271.2</td>
+<td>357.8</td>
+<td>47.4%</td>
+</tr>
+<tr class="odd">
+<td>2016Q3</td>
+<td>16.9</td>
+<td>251.5</td>
+<td>315.6</td>
+<td>41.1%</td>
+</tr>
+<tr class="even">
+<td>2016Q4</td>
+<td>17.5</td>
+<td>237.7</td>
+<td>374.1</td>
+<td>64.6%</td>
+</tr>
+<tr class="odd">
+<td>2017Q1</td>
+<td>24.4</td>
+<td>289.2</td>
+<td>594.5</td>
+<td>78.1%</td>
+</tr>
+<tr class="even">
+<td>2017Q2</td>
+<td>11.4</td>
+<td>243.0</td>
+<td>713.8</td>
+<td>89.8%</td>
+</tr>
+<tr class="odd">
+<td>2017Q3</td>
+<td>19.5</td>
+<td>254.2</td>
+<td>591.1</td>
+<td>83.2%</td>
+</tr>
+<tr class="even">
+<td>2017Q4</td>
+<td>22.8</td>
+<td>263.2</td>
+<td>429.7</td>
+<td>65.0%</td>
+</tr>
+<tr class="odd">
+<td>2018Q1</td>
+<td>28.6</td>
+<td>286.0</td>
+<td>518.0</td>
+<td>71.5%</td>
+</tr>
+<tr class="even">
+<td>2018Q2</td>
+<td>23.5</td>
+<td>300.5</td>
+<td>662.0</td>
+<td>80.0%</td>
+</tr>
+<tr class="odd">
+<td>2018Q3</td>
+<td>34.7</td>
+<td>383.6</td>
+<td>524.7</td>
+<td>48.0%</td>
+</tr>
+<tr class="even">
+<td>2018Q4</td>
+<td>30.7</td>
+<td>390.7</td>
+<td>427.4</td>
+<td>18.6%</td>
+</tr>
+<tr class="odd">
+<td>2019Q1</td>
+<td>25.8</td>
+<td>329.5</td>
+<td>419.8</td>
+<td>40.7%</td>
+</tr>
+<tr class="even">
+<td>2019Q2</td>
+<td>21.4</td>
+<td>305.6</td>
+<td>496.2</td>
+<td>62.6%</td>
+</tr>
+<tr class="odd">
+<td>2019Q3</td>
+<td>28.9</td>
+<td>346.5</td>
+<td>434.4</td>
+<td>36.9%</td>
+</tr>
+<tr class="even">
+<td>2019Q4</td>
+<td>19.3</td>
+<td>318.4</td>
+<td>391.6</td>
+<td>40.9%</td>
+</tr>
+<tr class="odd">
+<td>2020Q1</td>
+<td>30.8</td>
+<td>272.4</td>
+<td>427.5</td>
+<td>66.5%</td>
+</tr>
+<tr class="even">
+<td>2020Q2</td>
+<td>28.2</td>
+<td>253.0</td>
+<td>544.9</td>
+<td>81.2%</td>
+</tr>
+<tr class="odd">
+<td>2020Q3</td>
+<td>21.1</td>
+<td>232.6</td>
+<td>630.6</td>
+<td>87.1%</td>
+</tr>
+<tr class="even">
+<td>2020Q4</td>
+<td>31.3</td>
+<td>298.8</td>
+<td>457.9</td>
+<td>59.2%</td>
+</tr>
+<tr class="odd">
+<td>2021Q1</td>
+<td>25.9</td>
+<td>303.0</td>
+<td>312.8</td>
+<td>8.7%</td>
+</tr>
+<tr class="even">
+<td>2021Q2</td>
+<td>19.2</td>
+<td>270.5</td>
+<td>283.1</td>
+<td>10.8%</td>
+</tr>
+<tr class="odd">
+<td>2021Q3</td>
+<td>18.1</td>
+<td>249.5</td>
+<td>270.2</td>
+<td>16.9%</td>
+</tr>
+<tr class="even">
+<td>2021Q4</td>
+<td>18.3</td>
+<td>225.8</td>
+<td>277.6</td>
+<td>35.0%</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="quarter_series.png" class="img-fluid figure-img"></p>
+<figcaption>完整的24个季度。第三幅的柱高为平均平方误差，蓝色与橙色精确相加。</figcaption>
+</figure>
+</div>
+</section></details>
+<details>
+<summary>
+查看分解公式、来源与实际验证
+</summary>
+</details></section>
+<section id="分解为什么成立" class="level3">
+<h3 class="anchored" data-anchor-id="分解为什么成立">分解为什么成立</h3>
+<p>在一个单元内，把实际值记为y，第i家机构预测记为fᵢ。两者都先取对数，再乘10,000。平均预测记为f̄，机构数记为N。</p>
+<ol type="1">
+<li>第i家的误差可以写成：y − fᵢ = (y − f̄) − (fᵢ − f̄)。这只是加上再减去同一个平均预测。</li>
+<li>两边平方，得到：(y − f̄)² + (fᵢ − f̄)² − 2(y − f̄)(fᵢ − f̄)。</li>
+<li>对机构求平均。由于f̄就是机构均值，平均的fᵢ − f̄等于0，交叉项消失。</li>
+<li>所以平均平方误差等于：(y − f̄)² + 机构预测的总体方差。</li>
+</ol>
+<p>原分歧使用分母为N−1的样本标准差。将它平方，再乘(N−1)/N，才得到上面分母为N的总体方差。不能直接把原分歧的平方塞进公式。</p>
+<p>两个组成部分在平方误差尺度可以相加。开根号后，两个组成部分的根号不能直接相加。这里没有做这类错误的RMSE分解。</p>
+</section>
+<section id="来源与本次实际完成" class="level3">
+<h3 class="anchored" data-anchor-id="来源与本次实际完成">来源与本次实际完成</h3>
+<ul>
+<li>输入是当前项目的机构/季度/期限分析面板与Consensus Alignment恢复沿用预测后的面板。目标实际值来自前者的目标日中间价。未读取旧项目数据或结果。</li>
+<li>实际重算了共同样本的分歧、误差、两部分分解和敏感性。原有准确性加权固定效应实现只在诊断目录重跑。它不是分歧的新规格。</li>
+<li>原两张季度图的分歧和未经固定效应调整的RMSE已经独立复算，与已存数值一致。原运行的输入、代码和配置身份也一致。</li>
+<li>所有30个受保护原文件保持不变。完整逐行独立复核覆盖两种预测时点的285,093行、各5,077个单元。平方误差恒等式、行键与单元键、共同样本和相关系数核对已通过。</li>
+<li>当前Python和包版本已记录；没有安装新环境，也没有把当前无依赖锁的运行称为锁定环境下完整重建。原始数据的上游构造本次未重新复制。</li>
+</ul>
+<p>机器结果：<a href="results.json">results.json</a>、<a href="quarterly_diagnostics.csv">季度表</a>、<a href="sensitivities.csv">全部敏感性</a>、<a href="independent_validation.json">实际验证</a>、<a href="runtime.json">运行与输入身份</a>。</p>
+<p>变量定义：<a href="common_cells_codebook.csv">单元数据字典</a>、<a href="common_observations_codebook.csv">逐行数据字典</a>、<a href="sample_membership_codebook.csv">样本成员数据字典</a>。完整规格在模块docs/specification.md。</p>
+
+</section>
+</section>
+
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

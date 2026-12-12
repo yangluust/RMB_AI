@@ -1,0 +1,22 @@
+# Values are the April 2026 Reis calibration, translated in Section 6 of
+# docs/full-information-equilibrium-computation.md. The two tolerances are
+# not in that paper. They are the residual pass rule for this computation.
+beta: 0.9803921568627451   # 1/1.02
+iota: 0.25
+y_NT: 1
+# Set so that the steady state at S = 1 and x_bar has his foreign deposits,
+# 0.7 * 0.15 * 1.2 = 0.126: gamma = (1 - R_d_bar / R_dollar) * 0.126.
+gamma: 0.0007172950459188856
+R_dollar: 1.02
+# CNH reserve ratio. For reis_fitted it must exceed 1 / (1 + lambda_1).
+x_bar: 0.27
+phi:
+  # reis_fitted is Reis (33). rational_zero_reserve_lambda is option A.
+  family: reis_fitted
+  # Shape exponents from his Table 1. rho is his lambda_2 / lambda_4.
+  lambda_1: 7.251
+  lambda_3: 10.50
+  rho: 65.51724137931033   # 1.900/0.029
+solver:
+  absolute_residual_tolerance: 1.0e-12
+  scaled_residual_tolerance: 1.0e-10

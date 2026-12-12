@@ -1,0 +1,67 @@
+{
+  "spec_id": "revision_frequency_lpm_fe_observation_quarter_h252_step1_corrected",
+  "input_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "sample": {
+    "start_quarter": "2016Q1",
+    "end_quarter": "2021Q4",
+    "max_horizon_fixing_days": 252,
+    "require_risk_set_observed": true,
+    "outcome": "revision_event",
+    "first_reports_excluded_by_source_definition": true,
+    "same_value_events_are_nonrevisions": true
+  },
+  "time_index": "decision_quarter from observation date",
+  "horizon_main": "horizon_month_21d",
+  "volatility_source": "px_close_1d_volatility_20d_lag1_fixing_day",
+  "volatility_state_quantiles": [
+    0.25,
+    0.75
+  ],
+  "models": {
+    "quarter": {
+      "formula": "revision_event = intercept + institution FE + horizon FE + quarter FE + error",
+      "aggregation": [
+        "company",
+        "horizon_month_21d",
+        "quarter"
+      ],
+      "controls": [
+        "company",
+        "horizon_month_21d"
+      ],
+      "display_effect": "quarter"
+    },
+    "horizon_state": {
+      "formula": "revision_event = intercept + institution FE + quarter FE + horizon-state FE + error",
+      "aggregation": [
+        "company",
+        "quarter",
+        "horizon_state"
+      ],
+      "controls": [
+        "company",
+        "quarter"
+      ],
+      "display_effect": "horizon_state"
+    }
+  },
+  "estimation": {
+    "method": "treatment-coded WLS on cell means, weighted by underlying row counts",
+    "reference_company": "lexicographically first observed company",
+    "reference_quarter": "earliest observed quarter",
+    "reference_horizon_state": "01_low",
+    "post_estimation_clipping": false,
+    "post_estimation_recentering": false,
+    "inference": "descriptive point estimates; no confidence bands"
+  },
+  "fixed_effects": {
+    "institution": "company / institution_fe_id",
+    "time": "decision_quarter / time_fe_quarter_id",
+    "horizon": "horizon_month_21d / horizon_month_21d_fe_id",
+    "target": null
+  },
+  "volatility_state_sample": "cutoffs are computed from unique observation dates in the primary sample; rows on dates without lagged volatility are excluded only from the horizon-state model",
+  "validation_tolerance": 1e-10,
+  "corrected_revision_audit": "Two-Part Process Validation/Step 1 Zero Nonzero Revision Distribution/output/audited_distribution_panel.csv.gz",
+  "revision_definition": "Step 1 corrected: first reports excluded; exact same-value updates are non-revisions; panel-entry priors recovered from immutable history"
+}

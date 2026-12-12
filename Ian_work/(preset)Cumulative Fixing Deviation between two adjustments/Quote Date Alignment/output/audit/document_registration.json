@@ -1,0 +1,34 @@
+{
+  "updated_at_utc": "2026-10-08T12:08:04.492749+00:00",
+  "scope": "Register completed source audit and pending quotation-dependent repair; no FD or regression changes.",
+  "root_agents": {
+    "before_sha256": "481a0583595896bd802e1b10a314a343b958f438f3c0f392bdd8990b33670515",
+    "after_sha256": "d7854691502996c60d221300e380f065425251c2540798d3b5b11026650ad03f"
+  },
+  "meeting_handoff": {
+    "before_sha256": "bff453d7a48997a77ee5fedeaeed5d6f09872474d632f0a871200e6676bf29a5",
+    "after_sha256": "d847c402ae0d3c80dcc1d463350f5fbb6b9e2152cd125ed2412be97e712c928d"
+  },
+  "fe_followup_inventory": {
+    "before_sha256": "2e4ac152e8a04d80a5297c26d00135f58f1b7a76ae84d91f0f12a52ea83bcdb0",
+    "after_sha256": "4c4d24cc36957fb321bb553b7a3faefa744f06eb337bbd913195f957e6ebe839",
+    "changed_document_rows": [
+      "AGENTS.md",
+      "docs/meeting_20261008_handoff.md"
+    ]
+  },
+  "preset_inventory": {
+    "before_sha256": "7036643c2e75b4157687b8ea12dee5619860207d46da9982c24c481d1700c70c",
+    "after_sha256": "c80c1b50f508ca76ab7fcef65101c2517474816c5733a5f71150c8b28ec5a23d",
+    "changed_rows": [
+      "../AGENTS.md"
+    ]
+  },
+  "meeting_inventory": {
+    "before_sha256": "b185b2b79e002e7cbbfe5d6c21f1135a3e66278556216360f31b920158d5d1b3",
+    "after_sha256": "36604701d1bceb978ef8a8c172d7b474bb6031b9c7814b01d9a4cdd8fa970d3a",
+    "changed_rows": [
+      "docs/meeting_20261008_handoff.md"
+    ]
+  }
+}

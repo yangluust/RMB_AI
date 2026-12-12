@@ -1,0 +1,34 @@
+PROPRIETARY — ALL RIGHTS RESERVED
+
+Copyright (c) 2026. All rights reserved.
+
+This repository is private and is shared for research review and collaboration
+only. No licence is granted to copy, modify, redistribute, sublicense or sell
+any part of it, in source or derived form, without the prior written permission
+of the copyright holder.
+
+THIRD-PARTY MATERIAL CARRIED IN THIS REPOSITORY
+
+1. input/original/bloomberg/ — 116 files mirrored from the public repository
+   https://github.com/yangluust/RMB_AI at commit
+   a11d4e82feadda4236a93a7c7678ef7c9ebf8ffc (2026-10-27). These files remain
+   subject to that repository's terms. Their content appears to derive from
+   Bloomberg forecast histories; Bloomberg redistribution restrictions may
+   apply to the underlying data irrespective of this repository.
+   Provenance: input/SOURCE_MANIFEST.csv and input/SOURCE_MANIFEST_download.json.
+
+2. input/received/cpr_memo/new_pillar1724.xlsx — received from an external
+   party. No origin, date or licence was recorded. Do not redistribute.
+
+3. reference/cpr_memo_source/ and reference/rmb_slides_derived/ — analysis
+   material derived from the received memo in item 2; same restriction.
+
+4. reference/SOURCE_MANIFEST.csv lists third-party papers by URL only. The PDFs
+   themselves are not included precisely so that this repository does not
+   redistribute them.
+
+NO WARRANTY
+
+This material is provided "as is", without warranty of any kind. The numbers,
+panels and estimates it contains are research output, not investment advice, and
+carry no guarantee of accuracy or fitness for any purpose.

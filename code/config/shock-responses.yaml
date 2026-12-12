@@ -1,0 +1,11 @@
+# Shock responses of memo Section 2.7. The economy starts from the steady
+# state of Section 2.6. One innovation arrives at date 0, and the shocked
+# path then decays at its persistence. Each shock is run once at each
+# listed persistence. The values are illustrative: neither Reis nor the
+# model source states a persistence or a shock size.
+horizon: 20            # last date J of each response
+persistence: [0, 0.9]
+relative_innovation:   # the innovation as a fraction of a steady-state level
+  y_T: 0.01            # of y_T_bar
+  n: 0.01              # of steady-state deposits D
+  mu: 0.01             # of mu_bar

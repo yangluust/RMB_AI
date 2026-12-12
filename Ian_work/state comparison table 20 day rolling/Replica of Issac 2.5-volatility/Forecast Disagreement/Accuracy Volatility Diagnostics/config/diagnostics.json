@@ -1,0 +1,64 @@
+{
+  "spec_id": "disagreement_accuracy_volatility_accounting_diagnostic",
+  "input_fe_panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+  "input_consensus_panel": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz",
+  "input_accuracy_quarters": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/output/forecast_accuracy_across_quarters_h252.csv",
+  "input_disagreement_quarters": "archive/disagreement_before_quarter_horizon_fe_20261008/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement/output/forecast_disagreement_across_quarters_h252.csv",
+  "shared_accuracy_code": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy/code/build_forecast_accuracy.py",
+  "protected_modules": [
+    "Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Accuracy",
+    "archive/disagreement_before_quarter_horizon_fe_20261008/Replica of Issac‘s 2.5——Prediction influenced by volatility/Forecast Disagreement"
+  ],
+  "sample": {
+    "start_quarter": "2016Q1",
+    "end_quarter": "2021Q4",
+    "max_horizon_fixing_days": 252,
+    "risk_set_observed": true,
+    "minimum_institutions_per_cell": 2
+  },
+  "volatility_column": "px_close_1d_volatility_20d_lag1_fixing_day",
+  "bp_per_log_unit": 10000.0,
+  "primary_forecast_basis": "current",
+  "common_sample_requirements": [
+    "current forecast available",
+    "recovered inherited forecast available",
+    "target fixing available in active panel",
+    "lagged observation volatility available",
+    "at least two institutions within date x target cell"
+  ],
+  "cell_grain": [
+    "date",
+    "target_id"
+  ],
+  "quarter_aggregation": "equal-weight date x target cells; volatility equal-weight unique dates",
+  "accuracy_adjusted_bridge": {
+    "aggregation": [
+      "company",
+      "quarter",
+      "horizon_month_21d"
+    ],
+    "controls": [
+      "company",
+      "horizon_month_21d"
+    ],
+    "display": "quarter",
+    "cell_weights": "underlying observations",
+    "no_new_disagreement_fixed_effects": true
+  },
+  "covariance_diagnostic": "descriptive OLS slopes on quarterly volatility; no FE, significance test or causal interpretation",
+  "sensitivity": [
+    "current versus inherited forecasts",
+    "institution-count versus cell weights",
+    "leave one quarter out",
+    "leave one calendar year out",
+    "within-horizon quarterly correlations"
+  ],
+  "example_quarters": [
+    "2017Q2",
+    "2018Q3"
+  ],
+  "identity_absolute_tolerance_bp2": 1e-06,
+  "reference_absolute_tolerance_bp": 1e-07,
+  "randomness": "none; no random seed required",
+  "pre_fe_snapshot": "archive/disagreement_before_quarter_horizon_fe_20261008"
+}

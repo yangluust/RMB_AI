@@ -1,0 +1,22 @@
+# OS / editor / bytecode noise
+.DS_Store
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.Rhistory
+.ipynb_checkpoints/
+
+# Generated layers: rebuilt from code, not committed
+**/output/**/*.csv.gz
+**/output/**/*.npz
+**/output/**/*.parquet
+
+# Build intermediates
+.pdf_build/
+*.synctex.gz
+~$*
+
+# Personal material and third-party documents
+output/handwritten_notes/IMG_*.png
+reference/**/*.pdf

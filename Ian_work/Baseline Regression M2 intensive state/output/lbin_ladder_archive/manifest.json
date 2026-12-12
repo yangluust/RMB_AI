@@ -1,0 +1,91 @@
+{
+ "archived_at": "2026-12-02T18:33:04",
+ "reason": "Intensive-state ladder before replacing Lbin with the C-kink L spline. Replication I0 and the no-vol_z ladder both use Lbin. vol_z is already out of the ladder.",
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "04aaba633c7422dfedfe4041a9c3c3350f9e2e7ba8aecce97aa897b52fdc5667",
+   "bytes": 1886
+  },
+  {
+   "path": "REGRESSION_SPECIFICATION.md",
+   "sha256": "911527bddb4d32a4c6285e4cfe84a897ad00bfeee6b46e5edc3ce546f4af115f",
+   "bytes": 6764
+  },
+  {
+   "path": "RESULTS.md",
+   "sha256": "22e43509d76d1c31c2809e2877cbafb446edbc54f09db46b59bbf38e93719e0a",
+   "bytes": 6004
+  },
+  {
+   "path": "results/I0_intensive_m2/results.json",
+   "sha256": "831b2e599bb49b61f3adc507d4a834dd3223c46e8f142513e2d20b3a643df274",
+   "bytes": 6768
+  },
+  {
+   "path": "results/I0_state_baseline/results.json",
+   "sha256": "1c24abc1fc94aa7b8e87a0fa405a878288181eb60f841e93dfb3129ff0322fa9",
+   "bytes": 6441
+  },
+  {
+   "path": "results/I1_state_main/results.json",
+   "sha256": "83d1cc51f086cd0bd00cbd1bb7285ff36d318817affac78f6dffbdc060ceb1ca",
+   "bytes": 6795
+  },
+  {
+   "path": "results/I2_state_interactions/results.json",
+   "sha256": "ebc7e974c0abbd78797a2e1e27ab0b9832daab959a6878b2e6bef68d33f939d6",
+   "bytes": 7574
+  },
+  {
+   "path": "results/I3_kink_extension/results.json",
+   "sha256": "e39a79248786b504e7cf46a0b9db233a15aa68938f95e73f7b57b63d3b44ed30",
+   "bytes": 7553
+  },
+  {
+   "path": "results/coefficients_all.csv",
+   "sha256": "6333043ae5efb6135866bfc43d14d545f75f0275de3f2e707753ab3ebde90e44",
+   "bytes": 21673
+  },
+  {
+   "path": "results/direction_composition.csv",
+   "sha256": "a0b39efecf17f25aa020d9f9ef755b04689076f6f682220ba716b5411b2a60c5",
+   "bytes": 1043
+  },
+  {
+   "path": "results/i0_validation.json",
+   "sha256": "673e81cdb91a899793d7445b8a38455b1d26dad9098e0911dbee18f9f683678f",
+   "bytes": 347
+  },
+  {
+   "path": "results/run_record.json",
+   "sha256": "68a8c06fcde54309deaab153ec4d5e56ff7f759d98b12f449d160fcf7d798bdc",
+   "bytes": 1220
+  },
+  {
+   "path": "results/state_interactions.csv",
+   "sha256": "8b8ffa1764b921c9009dcb76ce332b039aded4ef47c15c4ab50ad9043cc1d42a",
+   "bytes": 2307
+  },
+  {
+   "path": "results/state_robustness.csv",
+   "sha256": "a270f8aa22abc4841e8a0ec08acd6f6602f8db38d116095d29125c90ab1774d5",
+   "bytes": 3577
+  },
+  {
+   "path": "results/state_robustness_record.json",
+   "sha256": "bd486c85579d778baba8580a318c4bc82c17059f18f0dcbb9ac17fa7ab9aba11",
+   "bytes": 196
+  },
+  {
+   "path": "run_models.py",
+   "sha256": "dcb81fe8253aa11794ddedefae388d0250d046a0b6bd0ec4c494e3d55738ce5f",
+   "bytes": 10102
+  },
+  {
+   "path": "specs.json",
+   "sha256": "ae6293d921d4c7abcf330b897188fce26f6ebe42067086eee3aee07aab7dd18a",
+   "bytes": 1991
+  }
+ ]
+}

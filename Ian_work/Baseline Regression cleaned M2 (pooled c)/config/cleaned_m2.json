@@ -1,0 +1,19 @@
+{
+  "spec_id": "cleaned_m2_pooled_c_0p4221",
+  "c": 0.4221,
+  "m2_parent": "Baseline Regression extensive margin/output/parent_diagnostics.csv.gz",
+  "report_availability": "input/report_availability.csv.gz",
+  "daily_availability": "input/daily_availability.csv.gz",
+  "output": "output/cleaned_m2_parent.csv.gz",
+  "sample": {
+    "start": "2017-01-04",
+    "end": "2021-12-31",
+    "max_horizon_fixing_days": 252
+  },
+  "cleaning": {
+    "formula": "(raw_report_level - c * reference_consensus) / (1 - c)",
+    "prior_control": "log(cleaned held level at previous fixing day)",
+    "directions": "Du_clean = 1{cleaned_revision_bp > 0}; Dd_clean = 1{cleaned_revision_bp < 0}",
+    "zero_rule": "cleaned exactly-zero revision stays D=1 in overall/signed/absolute; excluded from cleaned directional groups"
+  }
+}

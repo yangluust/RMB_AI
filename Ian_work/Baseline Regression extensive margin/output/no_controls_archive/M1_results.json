@@ -1,0 +1,119 @@
+{
+ "model": "M1",
+ "terms": [
+  "Zcumplus",
+  "Zcumminus"
+ ],
+ "controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus",
+  "vol_z"
+ ],
+ "lbin_reference": "1-10",
+ "sample_rule": "base sample (Zcum + controls; old-baseline window)",
+ "sample": {
+  "n": 232178,
+  "dates": 1216,
+  "first": "2017-01-04",
+  "last": "2021-12-31"
+ },
+ "results": {
+  "Du": {
+   "n": 232178,
+   "dates": 1216,
+   "clusters": 1216,
+   "r2_within": 0.0005025739907731364,
+   "params": {
+    "const": 8.278702655134711e-19,
+    "Zcumplus": 0.0016902307125081445,
+    "Zcumminus": 0.0026625599601729044
+   },
+   "bse": {
+    "const": 0.0003687880833035688,
+    "Zcumplus": 0.0018872167667992636,
+    "Zcumminus": 0.0004659392784913035
+   },
+   "tvalues": {
+    "const": 2.2448400666786396e-15,
+    "Zcumplus": 0.8956208646740622,
+    "Zcumminus": 5.71439258951121
+   },
+   "pvalues": {
+    "const": 0.9999999999999982,
+    "Zcumplus": 0.3706326874630389,
+    "Zcumminus": 1.3838001012479482e-08
+   }
+  },
+  "Dd": {
+   "n": 232178,
+   "dates": 1216,
+   "clusters": 1216,
+   "r2_within": 0.0004960575789868527,
+   "params": {
+    "const": 1.7062983983428244e-18,
+    "Zcumplus": 0.016004437293533368,
+    "Zcumminus": 0.0013335721544048007
+   },
+   "bse": {
+    "const": 0.0004921817503584202,
+    "Zcumplus": 0.003028714677183631,
+    "Zcumminus": 0.00037174109411854404
+   },
+   "tvalues": {
+    "const": 3.4668054983758565e-15,
+    "Zcumplus": 5.284234072658083,
+    "Zcumminus": 3.5873681320245416
+   },
+   "pvalues": {
+    "const": 0.9999999999999972,
+    "Zcumplus": 1.4950606938610486e-07,
+    "Zcumminus": 0.0003473110890551802
+   }
+  },
+  "Dminus": {
+   "n": 232178,
+   "dates": 1216,
+   "clusters": 1216,
+   "r2_within": 0.000332303375058296,
+   "params": {
+    "const": 1.2573518030337613e-18,
+    "Zcumplus": -0.0143142065810252,
+    "Zcumminus": 0.0013289878057681078
+   },
+   "bse": {
+    "const": 0.0005724595644710116,
+    "Zcumplus": 0.0033697303802016393,
+    "Zcumminus": 0.0005839176794141498
+   },
+   "tvalues": {
+    "const": 2.196402822259827e-15,
+    "Zcumplus": -4.247878900082403,
+    "Zcumminus": 2.275984873589534
+   },
+   "pvalues": {
+    "const": 0.9999999999999982,
+    "Zcumplus": 2.322793587423533e-05,
+    "Zcumminus": 0.023020337101970066
+   }
+  },
+  "Du_minus_Dd_derived": {
+   "n": 232178,
+   "dates": 1216,
+   "params": {
+    "const": -8.784281328293534e-19,
+    "Zcumplus": -0.014314206581025224,
+    "Zcumminus": 0.0013289878057681037
+   },
+   "bse": {},
+   "tvalues": {},
+   "pvalues": {},
+   "r2_within": NaN,
+   "max_abs_diff_vs_direct": 2.42861286636753e-17
+  }
+ }
+}

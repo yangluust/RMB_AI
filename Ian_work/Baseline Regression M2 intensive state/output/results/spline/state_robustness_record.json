@@ -1,0 +1,20 @@
+{
+ "controls": [
+  "Gplus",
+  "Gminus",
+  "prior_log",
+  "Rplus",
+  "Rminus",
+  "Bplus",
+  "Bminus"
+ ],
+ "duration": "spline",
+ "duration_terms": [
+  "L_spline_1",
+  "L_spline_2",
+  "L_spline_3",
+  "L_spline_4",
+  "L_spline_5"
+ ],
+ "note": "Same controls and L spline as the state ladder. vol_z is excluded. Lbin is not used."
+}

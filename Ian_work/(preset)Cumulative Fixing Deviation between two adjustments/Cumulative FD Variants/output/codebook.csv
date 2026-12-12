@@ -1,0 +1,130 @@
+table,field,definition,unit,dtype,rows,missing,unique,min,max,mean,std
+daily_primary,fixing_date,Canonical central-bank fixing date.,date,str,1251,0,1251,,,,
+daily_primary,actual_fixing_usdcny,"Observed central-bank fixing, inherited from the canonical panel.",RMB per USD,float64,1251,0,1111,6.2764,7.1316,6.712997122302158,0.2427115948934295
+daily_primary,previous_fixing_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,0,1251,,,,
+daily_primary,previous_fixing_usdcny,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,0,1111,6.2764,7.1316,6.713498800959233,0.24255174495880494
+daily_primary,regime,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,0,3,,,,
+daily_primary,regime_segment_id,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,int64,1251,0,7,1.0,7.0,4.685851318944844,1.3174337382488195
+daily_primary,predicted_fixing_usdcny_base,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,19,1232,6.276119494555967,7.133572687122383,6.713543055057263,0.24344637428981278
+daily_primary,predicted_fixing_usdcny,Upstream model-implied or interpolated fixing level; copied unchanged from the adopted daily file.,RMB per USD,float64,1251,1,1250,6.276119494555967,7.133572687122383,6.713600030245649,0.24336643453729298
+daily_primary,daily_fd_log_base,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,19,1232,-0.003899115368766077,0.005260806053560848,-5.780203144454945e-05,0.0006150818763348191
+daily_primary,daily_fd_bp_base,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,19,1232,-38.99115368766077,52.60806053560848,-0.5780203144454945,6.150818763348191
+daily_primary,daily_fd_log,Actual log fixing minus model-implied log fixing; selected interpolated and short-segment-filled primary.,log units,float64,1251,1,1250,-0.003899115368766077,0.005260806053560848,-6.615547060839988e-05,0.0006359891864849648
+daily_primary,daily_fd_bp,"daily_fd_log multiplied by 10,000.",log bp,float64,1251,1,1250,-38.99115368766077,52.60806053560848,-0.661554706083999,6.359891864849648
+daily_primary,is_interpolated,Daily FD comes from the protected CPR-level interpolation supplement.,boolean,bool,1251,0,2,,,,
+daily_primary,fd_origin,"Original rolling residual, in-sample warm-up residual, level interpolation, or unavailable.",category,str,1251,0,5,,,,
+daily_primary,base_information_available_fixing_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,19,1031,,,,
+daily_primary,information_available_fixing_date,"Latest input information date needed for this daily residual, including future interpolation anchors and in-sample fitting.",date,str,1251,1,1031,,,,
+daily_primary,uses_future_anchor,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,bool,1251,0,2,,,,
+daily_primary,case_id,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,9,,,,
+daily_primary,missing_reason_before,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1204,4,,,,
+daily_primary,anchor_left_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,9,,,,
+daily_primary,anchor_right_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,9,,,,
+daily_primary,anchor_left_information_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,9,,,,
+daily_primary,anchor_right_information_date,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,9,,,,
+daily_primary,anchor_left_prediction_usdcny,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,1233,9,6.307377269218733,7.049767238188568,6.7242969017874445,0.24311258962182994
+daily_primary,anchor_right_prediction_usdcny,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,1233,9,6.283004499422553,7.0335205419160545,6.7124805808580765,0.2452768368882374
+daily_primary,weight_right,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,1233,7,0.16666666666666666,0.8333333333333334,0.5222222222222223,0.27912093567489016
+daily_primary,anchor_span_calendar_days,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,float64,1251,1233,3,3.0,6.0,4.666666666666667,0.9701425001453318
+daily_primary,anchor_left_origin,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,1,,,,
+daily_primary,anchor_right_origin,Unchanged upstream provenance field; see the archived short-segment/interpolation specification.,inherited,str,1251,1233,1,,,,
+daily_primary,is_short_segment_fill,Daily FD is the explicitly authorized 28-observation R1 in-sample residual.,boolean,bool,1251,0,2,,,,
+interval_ledger,interval_id,Stable identifier built from the previous reset index and current observation index.,identifier,str,82281,0,82281,,,,
+interval_ledger,date,Institution/target observation date.,date,str,82281,0,1496,,,,
+interval_ledger,fixing_day_index,Zero-based position on the inherited fixing calendar.,fixing-day index,int64,82281,0,1496,0.0,1495.0,774.5217243349011,414.5912712071127
+interval_ledger,previous_forecast_reset_fixing_day_index,Canonical index of the previous forecast reset; missing if undefined.,fixing-day index,float64,82281,829,1065,1.0,1494.0,694.1248097038747,411.2170773878661
+interval_ledger,previous_forecast_reset_date,Inherited previous institution/target forecast-reset date.,date,str,82281,829,1065,,,,
+interval_ledger,interval_expected_days,Number of required fixing days strictly after reset and before observation.,fixing days,Int64,82281,829,1033,0.0,1103.0,81.53502676422924,105.51345044905422
+interval_ledger,interval_observed_days,Required daily FD values available in this treatment.,fixing days,Int64,82281,829,926,0.0,1102.0,71.69750282374896,103.51686760535098
+interval_ledger,interval_missing_days,Required daily FD values unavailable in this treatment.,fixing days,Int64,82281,829,225,0.0,237.0,9.837523940480283,30.23117800559469
+interval_ledger,interval_is_complete,Inherited whole-interval availability including reset and first-residual rules.,0/1,int8,82281,0,2,0.0,1.0,0.7606494816543309,0.4266896535236895
+interval_ledger,interval_end_fixing_date,"Previous canonical fixing date, the final included date.",date,str,82281,1,1495,,,,
+interval_ledger,interval_availability_status,"Complete, no previous reset, before first daily FD, or missing daily FD.",category,str,82281,0,4,,,,
+interval_ledger,interval_in_sample_warmup_days,"Included available daily in-sample warm-up residuals, even in incomplete intervals.",fixing days,Int64,82281,829,122,0.0,148.0,9.793731277316702,19.784442441934342
+interval_ledger,interval_interpolated_days,"Included interpolated daily points, even in incomplete intervals.",fixing days,Int64,82281,829,16,0.0,16.0,1.1760177773412561,1.8847319760069052
+interval_ledger,interval_short_segment_filled_days,Included authorized short-segment residuals; a subset of in-sample days.,fixing days,Int64,82281,829,29,0.0,28.0,1.3460197416883564,5.645363389720316
+interval_ledger,interval_contains_ex_post_components,Known included warm-up residuals or interpolated points; missing without a reset.,boolean,boolean,82281,829,2,,,,
+interval_ledger,interval_information_available_fixing_date,Latest component information date for a complete interval; empty intervals use the end date.,date,str,82281,19694,1185,,,,
+interval_ledger,uses_information_after_interval_end,A complete interval uses information dated after its last included fixing; missing for incomplete intervals.,boolean,boolean,82281,19694,2,,,,
+net,date,Institution/target observation date.,date,str,314633,0,1496,,,,
+net,company,Inherited institution identifier/label.,identifier,str,314633,0,97,,,,
+net,target_id,Inherited forecast-target identifier; not the observation date.,identifier,str,314633,0,28,,,,
+net,fixing_day_index,Zero-based position on the inherited fixing calendar.,fixing-day index,int64,314633,0,1496,0.0,1495.0,716.9413856779169,428.291908316832
+net,previous_forecast_reset_date,Inherited previous institution/target forecast-reset date.,date,str,314633,11261,1065,,,,
+net,previous_forecast_reset_fixing_day_index,Canonical index of the previous forecast reset; missing if undefined.,fixing-day index,float64,314633,11261,1065,1.0,1494.0,692.2304991891143,414.78603238282875
+net,horizon_fixing_days,Inherited remaining fixing-day forecast horizon.,fixing days,float64,314633,0,234,19.0,252.0,130.1645504444861,65.50467738601145
+net,revision_event,Inherited packaged numerical-revision indicator; not reclassified here.,0/1,int8,314633,0,2,0.0,1.0,0.01901580571650145,0.13658061406516014
+net,interval_expected_days,Number of required fixing days strictly after reset and before observation.,fixing days,Int64,314633,11261,1033,0.0,1103.0,45.709053571193124,66.52797989404544
+net,interval_observed_days,Required daily FD values available in this treatment.,fixing days,Int64,314633,11261,926,0.0,1102.0,39.57968434792927,64.83400971589862
+net,interval_missing_days,Required daily FD values unavailable in this treatment.,fixing days,Int64,314633,11261,225,0.0,237.0,6.129369223263848,20.631862209897612
+net,interval_is_complete,Inherited whole-interval availability including reset and first-residual rules.,0/1,int8,314633,0,2,0.0,1.0,0.759198812584821,0.42757052821915315
+net,cumulative_fd_log,"Whole-interval signed sum or daily-absolute sum, selected by accumulation.",log units,float64,314633,75764,61730,-0.07709688502011097,0.012548576581884116,-0.003174454966523521,0.009299257067163698
+net,cumulative_fd_bp,Selected cumulative measure in basis points.,bp,float64,314633,75764,61730,-770.9688502011097,125.48576581884116,-31.74454966523521,92.99257067163697
+net,interval_id,Stable identifier built from the previous reset index and current observation index.,identifier,str,314633,0,82281,,,,
+net,daily_treatment,non_interpolated or interpolated; both have the same in-sample warm-up policy.,category,str,314633,0,1,,,,
+net,accumulation,net or daily_absolute; the latter takes daily absolute values before summation.,category,str,314633,0,1,,,,
+net,interval_end_fixing_date,"Previous canonical fixing date, the final included date.",date,str,314633,239,1495,,,,
+net,interval_availability_status,"Complete, no previous reset, before first daily FD, or missing daily FD.",category,str,314633,0,4,,,,
+net,interval_in_sample_warmup_days,"Included available daily in-sample warm-up residuals, even in incomplete intervals.",fixing days,Int64,314633,11261,122,0.0,148.0,5.613280065398257,13.28695835273191
+net,interval_interpolated_days,"Included interpolated daily points, even in incomplete intervals.",fixing days,Int64,314633,11261,16,0.0,16.0,0.6749634112574661,1.3181313851422172
+net,interval_short_segment_filled_days,Included authorized short-segment residuals; a subset of in-sample days.,fixing days,Int64,314633,11261,29,0.0,28.0,0.8141588544756932,4.246842441178596
+net,interval_contains_ex_post_components,Known included warm-up residuals or interpolated points; missing without a reset.,boolean,boolean,314633,11261,2,,,,
+net,interval_information_available_fixing_date,Latest component information date for a complete interval; empty intervals use the end date.,date,str,314633,75764,1185,,,,
+net,uses_information_after_interval_end,A complete interval uses information dated after its last included fixing; missing for incomplete intervals.,boolean,boolean,314633,75764,2,,,,
+net,fd_measure,"Selected adopted measure: net, daily_absolute or daily_absolute_intensity.",category,str,314633,0,1,,,,
+daily_absolute,date,Institution/target observation date.,date,str,314633,0,1496,,,,
+daily_absolute,company,Inherited institution identifier/label.,identifier,str,314633,0,97,,,,
+daily_absolute,target_id,Inherited forecast-target identifier; not the observation date.,identifier,str,314633,0,28,,,,
+daily_absolute,fixing_day_index,Zero-based position on the inherited fixing calendar.,fixing-day index,int64,314633,0,1496,0.0,1495.0,716.9413856779169,428.291908316832
+daily_absolute,previous_forecast_reset_date,Inherited previous institution/target forecast-reset date.,date,str,314633,11261,1065,,,,
+daily_absolute,previous_forecast_reset_fixing_day_index,Canonical index of the previous forecast reset; missing if undefined.,fixing-day index,float64,314633,11261,1065,1.0,1494.0,692.2304991891143,414.78603238282875
+daily_absolute,horizon_fixing_days,Inherited remaining fixing-day forecast horizon.,fixing days,float64,314633,0,234,19.0,252.0,130.1645504444861,65.50467738601145
+daily_absolute,revision_event,Inherited packaged numerical-revision indicator; not reclassified here.,0/1,int8,314633,0,2,0.0,1.0,0.01901580571650145,0.13658061406516014
+daily_absolute,interval_expected_days,Number of required fixing days strictly after reset and before observation.,fixing days,Int64,314633,11261,1033,0.0,1103.0,45.709053571193124,66.52797989404544
+daily_absolute,interval_observed_days,Required daily FD values available in this treatment.,fixing days,Int64,314633,11261,926,0.0,1102.0,39.57968434792927,64.83400971589862
+daily_absolute,interval_missing_days,Required daily FD values unavailable in this treatment.,fixing days,Int64,314633,11261,225,0.0,237.0,6.129369223263848,20.631862209897612
+daily_absolute,interval_is_complete,Inherited whole-interval availability including reset and first-residual rules.,0/1,int8,314633,0,2,0.0,1.0,0.759198812584821,0.42757052821915315
+daily_absolute,cumulative_fd_log,"Whole-interval signed sum or daily-absolute sum, selected by accumulation.",log units,float64,314633,75764,61730,0.0,0.381731490859782,0.01779342526646124,0.026909224607521914
+daily_absolute,cumulative_fd_bp,Selected cumulative measure in basis points.,bp,float64,314633,75764,61730,0.0,3817.31490859782,177.93425266461236,269.0922460752191
+daily_absolute,interval_id,Stable identifier built from the previous reset index and current observation index.,identifier,str,314633,0,82281,,,,
+daily_absolute,daily_treatment,non_interpolated or interpolated; both have the same in-sample warm-up policy.,category,str,314633,0,1,,,,
+daily_absolute,accumulation,net or daily_absolute; the latter takes daily absolute values before summation.,category,str,314633,0,1,,,,
+daily_absolute,interval_end_fixing_date,"Previous canonical fixing date, the final included date.",date,str,314633,239,1495,,,,
+daily_absolute,interval_availability_status,"Complete, no previous reset, before first daily FD, or missing daily FD.",category,str,314633,0,4,,,,
+daily_absolute,interval_in_sample_warmup_days,"Included available daily in-sample warm-up residuals, even in incomplete intervals.",fixing days,Int64,314633,11261,122,0.0,148.0,5.613280065398257,13.28695835273191
+daily_absolute,interval_interpolated_days,"Included interpolated daily points, even in incomplete intervals.",fixing days,Int64,314633,11261,16,0.0,16.0,0.6749634112574661,1.3181313851422172
+daily_absolute,interval_short_segment_filled_days,Included authorized short-segment residuals; a subset of in-sample days.,fixing days,Int64,314633,11261,29,0.0,28.0,0.8141588544756932,4.246842441178596
+daily_absolute,interval_contains_ex_post_components,Known included warm-up residuals or interpolated points; missing without a reset.,boolean,boolean,314633,11261,2,,,,
+daily_absolute,interval_information_available_fixing_date,Latest component information date for a complete interval; empty intervals use the end date.,date,str,314633,75764,1185,,,,
+daily_absolute,uses_information_after_interval_end,A complete interval uses information dated after its last included fixing; missing for incomplete intervals.,boolean,boolean,314633,75764,2,,,,
+daily_absolute,fd_measure,"Selected adopted measure: net, daily_absolute or daily_absolute_intensity.",category,str,314633,0,1,,,,
+daily_absolute_intensity,date,Institution/target observation date.,date,str,314633,0,1496,,,,
+daily_absolute_intensity,company,Inherited institution identifier/label.,identifier,str,314633,0,97,,,,
+daily_absolute_intensity,target_id,Inherited forecast-target identifier; not the observation date.,identifier,str,314633,0,28,,,,
+daily_absolute_intensity,fixing_day_index,Zero-based position on the inherited fixing calendar.,fixing-day index,int64,314633,0,1496,0.0,1495.0,716.9413856779169,428.291908316832
+daily_absolute_intensity,previous_forecast_reset_date,Inherited previous institution/target forecast-reset date.,date,str,314633,11261,1065,,,,
+daily_absolute_intensity,previous_forecast_reset_fixing_day_index,Canonical index of the previous forecast reset; missing if undefined.,fixing-day index,float64,314633,11261,1065,1.0,1494.0,692.2304991891143,414.78603238282875
+daily_absolute_intensity,horizon_fixing_days,Inherited remaining fixing-day forecast horizon.,fixing days,float64,314633,0,234,19.0,252.0,130.1645504444861,65.50467738601145
+daily_absolute_intensity,revision_event,Inherited packaged numerical-revision indicator; not reclassified here.,0/1,int8,314633,0,2,0.0,1.0,0.01901580571650145,0.13658061406516014
+daily_absolute_intensity,interval_expected_days,Number of required fixing days strictly after reset and before observation.,fixing days,Int64,314633,11261,1033,0.0,1103.0,45.709053571193124,66.52797989404544
+daily_absolute_intensity,interval_observed_days,Required daily FD values available in this treatment.,fixing days,Int64,314633,11261,926,0.0,1102.0,39.57968434792927,64.83400971589862
+daily_absolute_intensity,interval_missing_days,Required daily FD values unavailable in this treatment.,fixing days,Int64,314633,11261,225,0.0,237.0,6.129369223263848,20.631862209897612
+daily_absolute_intensity,interval_is_complete,Inherited whole-interval availability including reset and first-residual rules.,0/1,int8,314633,0,2,0.0,1.0,0.759198812584821,0.42757052821915315
+daily_absolute_intensity,cumulative_fd_log,"Whole-interval signed sum or daily-absolute sum, selected by accumulation.",log units,float64,314633,75764,61730,0.0,0.381731490859782,0.01779342526646124,0.026909224607521914
+daily_absolute_intensity,cumulative_fd_bp,Selected cumulative measure in basis points.,bp,float64,314633,75764,61730,0.0,3817.31490859782,177.93425266461236,269.0922460752191
+daily_absolute_intensity,interval_id,Stable identifier built from the previous reset index and current observation index.,identifier,str,314633,0,82281,,,,
+daily_absolute_intensity,daily_treatment,non_interpolated or interpolated; both have the same in-sample warm-up policy.,category,str,314633,0,1,,,,
+daily_absolute_intensity,accumulation,net or daily_absolute; the latter takes daily absolute values before summation.,category,str,314633,0,1,,,,
+daily_absolute_intensity,interval_end_fixing_date,"Previous canonical fixing date, the final included date.",date,str,314633,239,1495,,,,
+daily_absolute_intensity,interval_availability_status,"Complete, no previous reset, before first daily FD, or missing daily FD.",category,str,314633,0,4,,,,
+daily_absolute_intensity,interval_in_sample_warmup_days,"Included available daily in-sample warm-up residuals, even in incomplete intervals.",fixing days,Int64,314633,11261,122,0.0,148.0,5.613280065398257,13.28695835273191
+daily_absolute_intensity,interval_interpolated_days,"Included interpolated daily points, even in incomplete intervals.",fixing days,Int64,314633,11261,16,0.0,16.0,0.6749634112574661,1.3181313851422172
+daily_absolute_intensity,interval_short_segment_filled_days,Included authorized short-segment residuals; a subset of in-sample days.,fixing days,Int64,314633,11261,29,0.0,28.0,0.8141588544756932,4.246842441178596
+daily_absolute_intensity,interval_contains_ex_post_components,Known included warm-up residuals or interpolated points; missing without a reset.,boolean,boolean,314633,11261,2,,,,
+daily_absolute_intensity,interval_information_available_fixing_date,Latest component information date for a complete interval; empty intervals use the end date.,date,str,314633,75764,1185,,,,
+daily_absolute_intensity,uses_information_after_interval_end,A complete interval uses information dated after its last included fixing; missing for incomplete intervals.,boolean,boolean,314633,75764,2,,,,
+daily_absolute_intensity,fd_measure,"Selected adopted measure: net, daily_absolute or daily_absolute_intensity.",category,str,314633,0,1,,,,
+daily_absolute_intensity,cumulative_fd_intensity_log_per_fixing_day,"Daily-absolute cumulative log FD / interval_expected_days; undefined for missing cumulative FD, incomplete intervals, or nonpositive length.",log units per fixing day,Float64,314633,81152,61729,1.9087221551084e-06,0.005260806053560885,0.00041473520907521933,0.00023715893709967545
+daily_absolute_intensity,cumulative_fd_intensity_bp_per_fixing_day,Daily-absolute cumulative bp FD / interval_expected_days; never uses observed/partial days.,bp per fixing day,Float64,314633,81152,61729,0.019087221551084,52.60806053560885,4.14735209075216,2.371589370996764
+daily_absolute_intensity,intensity_is_defined,"Complete, available daily-absolute cumulative FD and strictly positive expected interval length.",boolean,bool,314633,0,2,,,,
+daily_absolute_intensity,intensity_status,"defined, zero_length_interval, missing_cumulative_fd or missing_interval_length.",category,str,314633,0,3,,,,

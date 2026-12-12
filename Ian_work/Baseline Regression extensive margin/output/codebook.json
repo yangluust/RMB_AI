@@ -1,0 +1,38 @@
+{
+ "grain": "institution x target x fixing day",
+ "key": [
+  "date",
+  "company",
+  "target_id"
+ ],
+ "base_sample": "Zcum and controls available; old-baseline window and prior rule",
+ "common_sample": "base sample with Lbin and daily Z available (intersection)",
+ "outcomes": {
+  "Y": "10000*(log current - log audited prior), bp",
+  "D": "1 if Y != 0",
+  "Du": "1 if Y > 0",
+  "Dd": "1 if Y < 0"
+ },
+ "exposures": {
+  "Zcum": "sum of daily_fd_bp over (reset,t-1], /100",
+  "Zdaily": "daily_fd_bp at t-1, /100"
+ },
+ "L": "fixing days since previous forecast reset",
+ "Lbin": [
+  "1-10",
+  "11-15",
+  "16-21",
+  "22-42",
+  "43-63",
+  "64-105",
+  "106-147",
+  "148+"
+ ],
+ "controls": {
+  "G": "pre_revision_consensus_gap_log * 100; split G+/G-",
+  "R21/B21": "21-day rolling market/basket log change ending t-1, *100; split",
+  "prior_log": "log audited prior forecast",
+  "vol_z": "lagged 20-day volatility, standardized on unique sample dates"
+ },
+ "basket_missing_rule": "zero_contribution"
+}

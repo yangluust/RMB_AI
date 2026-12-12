@@ -1,0 +1,35 @@
+[
+  {
+    "filename": "01_Cukierman_Tommasi_When_Does_It_Take_a_Nixon_to_Go_to_China_Working_Paper_1997.pdf",
+    "title": "When Does It Take a Nixon to Go to China?",
+    "authors": "Alex Cukierman and Mariano Tommasi",
+    "downloaded_version": "1997 CentER Discussion Paper 1997-91; working paper preceding AER 1998",
+    "source_url": "https://repository.tilburguniversity.edu/bitstreams/e344e6e8-a98b-42ba-9771-36d832212452/download",
+    "pages": 49,
+    "bytes": 10988599,
+    "sha256": "c01eb20ba75bb36cb3db307bab8f4e53bde94809b45ffbc0655d1f40ff892e13",
+    "downloaded_utc": "2026-10-16T15:20:02.954550+00:00"
+  },
+  {
+    "filename": "02_Ellingsen_Soderstrom_Monetary_Policy_and_Market_Interest_Rates_Working_Paper_1998.pdf",
+    "title": "Monetary Policy and Market Interest Rates",
+    "authors": "Tore Ellingsen and Ulf Soderstrom",
+    "downloaded_version": "August 1998 working paper, Riksbank WP 56; preceding AER 2001",
+    "source_url": "https://archive.riksbank.se/pagefolders/1022/WP_56.pdf",
+    "pages": 49,
+    "bytes": 872360,
+    "sha256": "c6fd11c40dac3726386c2e88be68dc73ab7ce77a085af272490f346efdeccb10",
+    "downloaded_utc": "2026-10-16T15:20:02.964658+00:00"
+  },
+  {
+    "filename": "03_Drazen_Masson_1994_Credibility_of_Policies_Versus_Credibility_of_Policymakers_Published.pdf",
+    "title": "Credibility of Policies Versus Credibility of Policymakers",
+    "authors": "Allan Drazen and Paul R. Masson",
+    "downloaded_version": "QJE 1994 published article, pp. 735-754; PDF includes archive cover and linked citations",
+    "source_url": "https://people.ucsc.edu/~hutch/Econ241a/Articles/DrazenMason_QJE1994.pdf",
+    "pages": 23,
+    "bytes": 439566,
+    "sha256": "b1b9daf7a638f3cac22c723532cdf0504f504ee3dff0eb35813e2a0dba1ce779",
+    "downloaded_utc": "2026-10-16T15:20:03.153298+00:00"
+  }
+]

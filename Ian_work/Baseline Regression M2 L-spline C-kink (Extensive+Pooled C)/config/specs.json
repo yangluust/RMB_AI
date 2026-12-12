@@ -1,0 +1,49 @@
+{
+  "parent": "Baseline Regression cleaned M2 (pooled c)/output/cleaned_m2_parent.csv.gz",
+  "validation_results": "Baseline Regression cleaned M2 (pooled c)/output/results.json",
+  "validation_models": {
+    "Du_clean": "E_clean_dir_Du_clean",
+    "Dd_clean": "E_clean_dir_Dd_clean",
+    "Dminus_clean": "E_clean_dir_Dminus_clean"
+  },
+  "consensus_c": 0.4221,
+  "analysis_sample_rule": "base_sample == True and lbin_ok == True and cleaned_available == True",
+  "outcomes": ["Du_clean", "Dd_clean", "Dminus_clean"],
+  "outcome_definition": "Du_clean = 1{cleaned revision bp > 0}; Dd_clean = 1{cleaned revision bp < 0}; Dminus_clean = Du_clean - Dd_clean. Full-sample LPM. A raw up that becomes a cleaned down is Dd_clean=1 and stays in the full sample.",
+  "fixed_effects": ["company", "decision_quarter", "horizon_bin"],
+  "controls": ["Gplus", "Gminus", "cleaned_prior_log", "Rplus", "Rminus", "Bplus", "Bminus", "vol_z"],
+  "lbin_labels": ["1-10", "11-15", "16-21", "22-42", "43-63", "64-105", "106-147", "148+"],
+  "specs": {
+    "S0_cleaned_replication": {
+      "L": "Lbin dummies",
+      "C": "linear Zplus/Zminus",
+      "purpose": "replicate cleaned extensive M2 (cleaned direction, cleaned prior)"
+    },
+    "S1_lspline_only": {
+      "L": "natural cubic spline, knots 10/30/70/150",
+      "C": "linear Zplus/Zminus",
+      "purpose": "does the cumulative coefficient survive a flexible duration baseline?"
+    },
+    "S2_kinkC_only": {
+      "L": "Lbin dummies",
+      "C": "kink Wplus/Wminus/Xplus/Xminus at 1.96*sigma_LR*sqrt(L-1)",
+      "purpose": "no response inside band; extra response beyond band"
+    },
+    "S3_both": {
+      "L": "natural cubic spline, knots 10/30/70/150",
+      "C": "kink W/X at 1.96*sigma_LR*sqrt(L-1)",
+      "purpose": "main test: kink survives flexible duration baseline"
+    },
+    "S4_l_invariance": {
+      "L": "natural cubic spline",
+      "C": "kink W/X interacted with coarse L groups, negative side",
+      "purpose": "are kink slopes homogeneous across duration groups?"
+    }
+  },
+  "inference": "date-clustered CR1, t(G-1)",
+  "validation": {
+    "S0_tolerance": 1e-8,
+    "regressor_identities": ["Wplus+Xplus=Zplus", "Wminus+Xminus=Zminus", "knot=1.96*sigma_lr_bp/100*sqrt(L-1)"],
+    "reference": "full coefficient vector of E_clean_dir_* in the cleaned M2 results"
+  }
+}

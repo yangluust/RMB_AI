@@ -1,0 +1,148 @@
+{
+  "spec_id": "behavior_fe_quarter_h252",
+  "generated_at_utc": "2026-10-03T13:29:32.794112+00:00",
+  "command": "python3 code/build_behavior_fe_panel.py",
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "input": {
+    "path": "preset：Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz",
+    "sha256": "0b6208fbd82f152969787e3eccabcea7d4ae3bf25c66546de4f52bb63ec9e08f",
+    "rows": 479931
+  },
+  "output": {
+    "panel": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_panel_h252.csv.gz",
+    "levels": "Fixed Effects: institution, quarter and horizon/output/behavior_fe_level_support_h252.csv"
+  },
+  "sample": {
+    "max_horizon_fixing_days": 252,
+    "require_risk_set_observed": true,
+    "rows": 314633,
+    "revision_event_rows": 5983,
+    "nonrevision_rows": 308650,
+    "date_min": "2016-01-04",
+    "date_max": "2022-02-28"
+  },
+  "time_fe": {
+    "source_column": "date",
+    "frequency": "calendar_quarter",
+    "column": "decision_quarter",
+    "levels": [
+      "2016Q1",
+      "2016Q2",
+      "2016Q3",
+      "2016Q4",
+      "2017Q1",
+      "2017Q2",
+      "2017Q3",
+      "2017Q4",
+      "2018Q1",
+      "2018Q2",
+      "2018Q3",
+      "2018Q4",
+      "2019Q1",
+      "2019Q2",
+      "2019Q3",
+      "2019Q4",
+      "2020Q1",
+      "2020Q2",
+      "2020Q3",
+      "2020Q4",
+      "2021Q1",
+      "2021Q2",
+      "2021Q3",
+      "2021Q4",
+      "2022Q1"
+    ],
+    "level_count": 25,
+    "rows_with_decision_year_different_from_target_year": 119370,
+    "excluded_sources": [
+      "change_date",
+      "previous_forecast_reset_date",
+      "target_fixing_date",
+      "target_id"
+    ]
+  },
+  "institution_fe": {
+    "column": "company",
+    "id_column": "institution_fe_id",
+    "level_count": 97
+  },
+  "horizon_fe": {
+    "main": {
+      "column": "horizon_month_21d",
+      "id_column": "horizon_month_21d_fe_id",
+      "fixing_days_per_bin": 21,
+      "level_count": 12
+    },
+    "robustness": {
+      "column": "horizon_week_5d",
+      "id_column": "horizon_week_5d_fe_id",
+      "fixing_days_per_bin": 5,
+      "level_count": 48
+    }
+  },
+  "support": {
+    "horizon_main": {
+      "cells": 12,
+      "min_observations": 1460,
+      "median_observations": 28909.0,
+      "max_observations": 31551,
+      "cells_le_5_observations": 0
+    },
+    "horizon_robustness": {
+      "cells": 48,
+      "min_observations": 666,
+      "median_observations": 6893.5,
+      "max_observations": 7620,
+      "cells_le_5_observations": 0
+    },
+    "institution": {
+      "cells": 97,
+      "min_observations": 120,
+      "median_observations": 3230.0,
+      "max_observations": 5710,
+      "cells_le_5_observations": 0
+    },
+    "institution_x_time": {
+      "cells": 1641,
+      "min_observations": 4,
+      "median_observations": 220.0,
+      "max_observations": 253,
+      "cells_le_5_observations": 2
+    },
+    "time": {
+      "cells": 25,
+      "min_observations": 6875,
+      "median_observations": 12907.0,
+      "max_observations": 15430,
+      "cells_le_5_observations": 0
+    },
+    "time_x_horizon_main": {
+      "cells": 288,
+      "min_observations": 47,
+      "median_observations": 1140.5,
+      "max_observations": 1807,
+      "cells_le_5_observations": 0
+    }
+  },
+  "fixed_effects": {
+    "institution": "company",
+    "time": "decision_quarter",
+    "horizon_main": "horizon_month_21d",
+    "horizon_robustness": "horizon_week_5d",
+    "target": null
+  },
+  "validation": {
+    "key": [
+      "date",
+      "company",
+      "target_id"
+    ],
+    "key_unique": true,
+    "time_source_is_current_date": true,
+    "target_fe_constructed": false,
+    "all_horizon_bins_positive": true,
+    "source_panel_unchanged": true
+  },
+  "code_sha256": "175ed36b84e61799b6b1c8f366461d9ab0b4551cb1a1ae7a5f1f43b93fc697cd"
+}

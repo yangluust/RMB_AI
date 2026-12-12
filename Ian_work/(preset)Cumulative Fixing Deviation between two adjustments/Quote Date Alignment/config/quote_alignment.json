@@ -1,0 +1,31 @@
+{
+  "spec_id": "fd_quote_date_alignment_audit",
+  "sample_start_fixing_date": "2017-01-04",
+  "sample_end_fixing_date": "2022-02-28",
+  "expected_mismatched_intervals": 9,
+  "quote_timezone": "Asia/Tokyo",
+  "source_morning_clock": "08:30:00",
+  "source_evening_clock": "17:30:00",
+  "identity_atol": 1e-11,
+  "close_comparison_atol": 1e-08,
+  "inputs": {
+    "received_pillar": "input/received/cpr_memo/new_pillar1724.xlsx",
+    "original_fixing": "input/original/bloomberg/cpr_2016_2023.xlsx",
+    "original_close": "input/original/bloomberg/close_rate_2010_2023.xlsx",
+    "canonical_calendar": "(preset)Cumulative Fixing Deviation between two adjustments/input/daily_fixing_event_panel_exposure_20bp.csv.gz",
+    "filled_daily": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/output/in_sample_filled/daily_residuals.csv",
+    "transition_status": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/output/in_sample_filled/transition_status.csv",
+    "filled_metadata": "(preset)Cumulative Fixing Deviation between two adjustments/appendix/retired_versions/output/in_sample_filled/diagnostics.json",
+    "memo": "reference/20250513CPR_RA_Memo.pdf",
+    "meeting_transcript": "output/meeting_review_20261008/transcript_timestamped.txt"
+  },
+  "missing_quote_policy": "leave_missing",
+  "repair_status": "awaiting_source_quotes",
+  "external_quote_input": null,
+  "user_source_availability": "User confirmed no CleanedCFETS or 830/1730 source files available on 2026-10-08.",
+  "excluded_from_scope": [
+    "initial_R1_short_training",
+    "2020-12-31_pillar_missing",
+    "downstream_regression_refits"
+  ]
+}

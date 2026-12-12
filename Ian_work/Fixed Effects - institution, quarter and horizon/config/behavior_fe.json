@@ -1,0 +1,35 @@
+{
+  "spec_id": "behavior_fe_quarter_h252",
+  "sample": {
+    "max_horizon_fixing_days": 252,
+    "require_risk_set_observed": true
+  },
+  "time_fe": {
+    "source_column": "date",
+    "frequency": "calendar_quarter",
+    "output_column": "decision_quarter",
+    "exclude_columns": [
+      "change_date",
+      "previous_forecast_reset_date",
+      "target_fixing_date",
+      "target_id"
+    ]
+  },
+  "horizon_fe": {
+    "main": {
+      "output_column": "horizon_month_21d",
+      "fixing_days_per_bin": 21
+    },
+    "robustness": {
+      "output_column": "horizon_week_5d",
+      "fixing_days_per_bin": 5
+    }
+  },
+  "fixed_effects": {
+    "institution": "company",
+    "time": "decision_quarter",
+    "horizon_main": "horizon_month_21d",
+    "horizon_robustness": "horizon_week_5d",
+    "target": null
+  }
+}

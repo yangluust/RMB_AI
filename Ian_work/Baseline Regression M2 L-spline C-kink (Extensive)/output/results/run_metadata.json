@@ -1,0 +1,92 @@
+{
+ "run_at": "2026-11-22T03:54:25",
+ "analysis_n": 232178,
+ "analysis_dates": 1216,
+ "inputs": {
+  "parent": "/Users/ianwang/Desktop/lumpy forecast CNY:USD Nov 2026/Baseline Regression extensive margin/output/parent_diagnostics.csv.gz",
+  "parent_sha256": "179a1bd418ce07e37e40c96e70b6bbfe0e87dc9340d9e553c762711385d3c772",
+  "regressors": "/Users/ianwang/Desktop/lumpy forecast CNY:USD Nov 2026/Baseline Regression M2 L-spline C-kink (Extensive)/output/regressors/parent_with_regressors.csv.gz",
+  "regressors_sha256": "98fee2a6999d8f539d51e409bf53cd6ece274f9ec3cc2d81880a0468eda24eb8",
+  "m2_results": "/Users/ianwang/Desktop/lumpy forecast CNY:USD Nov 2026/Baseline Regression extensive margin/M2 Cumulative Z plus L/output/results.json",
+  "m2_results_sha256": "209bc9a2dc5efb65b798b6710005b18a7d969e50f90927e7d70ae1a1221446e6"
+ },
+ "specs": {
+  "S0_m2_replication": {
+   "purpose": "M2 replication",
+   "terms": [
+    "Zcumplus",
+    "Zcumminus",
+    "Lbin_11-15",
+    "Lbin_16-21",
+    "Lbin_22-42",
+    "Lbin_43-63",
+    "Lbin_64-105",
+    "Lbin_106-147",
+    "Lbin_148+"
+   ]
+  },
+  "S1_lspline_only": {
+   "purpose": "L-spline + linear C",
+   "terms": [
+    "Zcumplus",
+    "Zcumminus",
+    "L_spline_1",
+    "L_spline_2",
+    "L_spline_3",
+    "L_spline_4",
+    "L_spline_5"
+   ]
+  },
+  "S2_kinkC_only": {
+   "purpose": "Lbin + kink C",
+   "terms": [
+    "Wplus",
+    "Xplus",
+    "Wminus",
+    "Xminus",
+    "Lbin_11-15",
+    "Lbin_16-21",
+    "Lbin_22-42",
+    "Lbin_43-63",
+    "Lbin_64-105",
+    "Lbin_106-147",
+    "Lbin_148+"
+   ]
+  },
+  "S3_both": {
+   "purpose": "L-spline + kink C",
+   "terms": [
+    "Wplus",
+    "Xplus",
+    "Wminus",
+    "Xminus",
+    "L_spline_1",
+    "L_spline_2",
+    "L_spline_3",
+    "L_spline_4",
+    "L_spline_5"
+   ]
+  }
+ },
+ "s0_validation": {
+  "tolerance": 1e-08,
+  "max_abs_diff": 0.0,
+  "passed": true,
+  "n": 232178,
+  "dates": 1216,
+  "top_diffs": {
+   "Du:const": 0.0,
+   "Du:Zcumplus": 0.0,
+   "Du:Zcumminus": 0.0,
+   "Du:Lbin_11-15": 0.0,
+   "Du:Lbin_16-21": 0.0,
+   "Du:Lbin_22-42": 0.0,
+   "Du:Lbin_43-63": 0.0,
+   "Du:Lbin_64-105": 0.0,
+   "Du:Lbin_106-147": 0.0,
+   "Du:Lbin_148+": 0.0
+  }
+ },
+ "primary_kink_test": "negative side",
+ "positive_side": "appendix/descriptive; X+>0 is 481 rows, 21 dates, two episodes"
+}

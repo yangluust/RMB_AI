@@ -1,0 +1,16 @@
+三篇理论论文已下载。
+
+01 Cukierman & Tommasi：1997 年工作论文版；正式发表于 AER 1998。建议先读，最贴近“为什么某个方向的行动更可信”。
+02 Ellingsen & Soderstrom：1998 年 8 月工作论文版；正式发表于 AER 2001。
+03 Drazen & Masson：QJE 1994 正式发表版，含数据库封面和附加引文页。
+
+前两篇为发表前版本，可能与正式发表版有差异。文件保持下载原样。
+来源链接：
+01_Cukierman_Tommasi_When_Does_It_Take_a_Nixon_to_Go_to_China_Working_Paper_1997.pdf
+https://repository.tilburguniversity.edu/bitstreams/e344e6e8-a98b-42ba-9771-36d832212452/download
+
+02_Ellingsen_Soderstrom_Monetary_Policy_and_Market_Interest_Rates_Working_Paper_1998.pdf
+https://archive.riksbank.se/pagefolders/1022/WP_56.pdf
+
+03_Drazen_Masson_1994_Credibility_of_Policies_Versus_Credibility_of_Policymakers_Published.pdf
+https://people.ucsc.edu/~hutch/Econ241a/Articles/DrazenMason_QJE1994.pdf

@@ -1,0 +1,41 @@
+{
+  "parent": "Baseline Regression extensive margin/output/parent_diagnostics.csv.gz",
+  "analysis_sample_rule": "base_sample == True and lbin_ok == True",
+  "outcomes": ["Du", "Dd", "Dminus"],
+  "fixed_effects": ["company", "decision_quarter", "horizon_bin"],
+  "controls": ["Gplus", "Gminus", "prior_log", "Rplus", "Rminus", "Bplus", "Bminus", "vol_z"],
+  "lbin_labels": ["1-10", "11-15", "16-21", "22-42", "43-63", "64-105", "106-147", "148+"],
+  "specs": {
+    "S0_m2_replication": {
+      "L": "Lbin dummies",
+      "C": "linear Zplus/Zminus",
+      "purpose": "exact M2 replication / validation gate"
+    },
+    "S1_lspline_only": {
+      "L": "natural cubic spline, knots 10/30/70/150",
+      "C": "linear Zplus/Zminus",
+      "purpose": "does the cumulative coefficient survive a flexible duration baseline?"
+    },
+    "S2_kinkC_only": {
+      "L": "Lbin dummies",
+      "C": "kink Wplus/Wminus/Xplus/Xminus at 1.96*sigma_LR*sqrt(L-1)",
+      "purpose": "no response inside band; extra response beyond band"
+    },
+    "S3_both": {
+      "L": "natural cubic spline, knots 10/30/70/150",
+      "C": "kink W/X at 1.96*sigma_LR*sqrt(L-1)",
+      "purpose": "main test: kink survives flexible duration baseline"
+    },
+    "S4_l_invariance": {
+      "L": "natural cubic spline",
+      "C": "kink W/X interacted with Lbin",
+      "purpose": "are kink slopes homogeneous across duration bins?"
+    }
+  },
+  "inference": "date-clustered CR1; two-way date x company robustness",
+  "validation": {
+    "S0_tolerance": 1e-8,
+    "regressor_identities": ["Wplus+Xplus=Zplus", "Wminus+Xminus=Zminus", "knot=1.96*sigma_lr_bp/100*sqrt(L-1)"],
+    "independent_verifier": true
+  }
+}

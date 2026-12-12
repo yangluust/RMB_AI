@@ -1,0 +1,54 @@
+{
+  "spec_id": "forecast_disagreement_quarter_horizon_fe_h252",
+  "input_panel": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_panel_h252.csv.gz",
+  "sample": {
+    "start_quarter": "2016Q1",
+    "end_quarter": "2021Q4",
+    "max_horizon_fixing_days": 252,
+    "require_risk_set_observed": true,
+    "require_lagged_forecast": true
+  },
+  "horizon_main": "horizon_month_21d",
+  "dispersion_definition": "10000 * sample standard deviation of inherited institution log forecasts within date x target cells",
+  "aggregation": "equal-weight date x target cell means",
+  "fixed_effects": [
+    "quarter",
+    "horizon_month_21d"
+  ],
+  "volatility_source": "px_close_1d_volatility_20d_lag1_fixing_day",
+  "volatility_state_quantiles": [
+    0.25,
+    0.75
+  ],
+  "first_report_rule": "exclude rows without inherited forecast from date x target cells",
+  "validation_tolerance": 1e-07,
+  "input_metadata": "Replica of Issac‘s 2.5——Prediction influenced by volatility/Consensus Alignment/output/consensus_alignment_metadata.json",
+  "bp_per_log_unit": 10000,
+  "models": {
+    "quarterly": {
+      "display": "quarter",
+      "controls": [
+        "horizon_month_21d"
+      ],
+      "formula": "disagreement_bp ~ quarter FE + horizon FE"
+    },
+    "horizon_state": {
+      "display": "horizon_state",
+      "controls": [
+        "quarter"
+      ],
+      "formula": "disagreement_bp ~ quarter FE + horizon FE * volatility state",
+      "display_definition": "joint horizon × volatility-state categories; retain interactions"
+    }
+  },
+  "standardization": {
+    "estimation_weights": "one per date × target cell",
+    "control_distribution": "pooled across the same retained cells",
+    "quarterly": "display quarter effects at the common pooled horizon mix",
+    "horizon_state": "display horizon × state effects at the common pooled quarter mix",
+    "post_adjustment_transform": "none",
+    "institution_fe": false,
+    "target_fe": false
+  },
+  "history_snapshot": "archive/disagreement_before_quarter_horizon_fe_20261008"
+}

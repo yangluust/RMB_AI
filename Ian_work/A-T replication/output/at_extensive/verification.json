@@ -1,0 +1,26 @@
+{
+ "status": "passed",
+ "daily_panel_diff": {
+  "common_days": 1141,
+  "max_abs_active_diff": 0.0,
+  "max_abs_up_diff": 0.0,
+  "max_abs_down_diff": 0.0,
+  "max_abs_a_minus_t_diff": 9.71445146547012e-17,
+  "n_a_minus_t_diff_gt_1e_10": 0
+ },
+ "negative_fit": {
+  "n": 328,
+  "beta_dev": -0.9949021977260942,
+  "se_dev": 0.3546711965911694,
+  "saved_beta_dev": -0.9949021977260917,
+  "saved_se_dev": 0.3546711965911673,
+  "max_abs_beta_diff": 2.55351295663786e-15,
+  "max_abs_se_diff": 2.1094237467877974e-15
+ },
+ "checks": {
+  "a_minus_t_within_bounds": true,
+  "active_equals_up_down_plus_zero": true,
+  "no_dev_zero_days": true,
+  "panel_has_1141_days": true
+ }
+}

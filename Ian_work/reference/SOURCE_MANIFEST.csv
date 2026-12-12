@@ -1,0 +1,3 @@
+path,role,version_date,source_url,bytes,sha256
+reference/Lumpy Forecasts - Baley and Turen (2026-08).pdf,current_lumpy_forecasts,2026-08-06,https://www.isaacbaley.com/uploads/6/7/3/5/6735245/lumpyforecasts_baleyturen_aug2026.pdf,2073575,4712e5179e5eb2ce90c05acc43c1cbfb8f8c58914bd33838ab1ab33af1d3be0c
+archive/lumpy_forecasts_reference_update_20261009/Lumpy Forecasts - Baley and Turen (2025-12).pdf,archived_lumpy_forecasts,2025-12-23,original source snapshot recorded in project SOURCE_MANIFEST.csv,2054287,8086559a1e72866a4dcf85b557dae0b4c294c7e159e494765d7267cb7682faae
