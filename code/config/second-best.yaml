@@ -4,14 +4,14 @@
 # exogenous-path.yaml, and steady-state.yaml.
 
 persistence_cases:
-  - name: case_1
+  - name: transitory
+    rho_y: 0.0
+    rho_n: 0.0
+    rho_mu: 0.0
+  - name: persistent
     rho_y: 0.9
-    rho_n: 0.5
-    rho_mu: 0.7
-  - name: case_2
-    rho_y: 0.995
     rho_n: 0.9
-    rho_mu: 0.7
+    rho_mu: 0.9
 
 # Standard deviation of each innovation as a fraction of its steady-state scale:
 # y_T_bar for y_T, steady-state deposits D for n, mu_bar for mu.
@@ -43,7 +43,7 @@ time_consistency:
   seed: 17
   deviation_size: 1.0e-3
 
-impulse_dates: 4
+impulse_dates: 21
 long_run_horizon: 200
 
 sign_scan:

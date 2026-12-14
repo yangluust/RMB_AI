@@ -21,6 +21,7 @@ from second_best_policy.policies import (
     build_policy_matrices,
     compute_path_loss,
     filter_step,
+    first_order_conditions,
     run_policy_path,
     solve_policy_plan,
 )
@@ -47,6 +48,8 @@ IMPULSE_COLUMNS = (
     "S_hat",
     "E_hat",
     "c_p",
+    "B",
+    "M",
     "B_next",
     "M_next",
     "fi_c",
@@ -511,25 +514,112 @@ def _check_sb7_gain(*, system, tolerance):
     return gap
 
 
+def compute_full_information_impulse(*, system, shock_vec, dates, tolerance):
+    """First-order full-information impulse response, verified against market clearing."""
+    m = system
+    eps_y, eps_n, eps_mu = float(shock_vec[0]), float(shock_vec[1]), float(shock_vec[2])
+    fi_c = float(m.fi_loadings @ shock_vec)
+    S_hat = -fi_c / m.c
+    d_f_fi = m.d_f * S_hat
+
+    path = []
+    for date in range(dates + 1):
+        y_t = (m.rho_y**date) * eps_y
+        n_t = (m.rho_n**date) * eps_n
+        mu_t = (m.rho_mu**date) * eps_mu
+        M_t = m.x * (mu_t / m.psi + n_t + d_f_fi)
+        net_assets = (
+            fi_c / (m.R - 1.0)
+            - (m.rho_y ** (date + 1)) * eps_y / (m.R - m.rho_y)
+            - m.R * m.psi / (m.R - m.rho_n) * (m.rho_n**date) * (eps_n / m.S)
+        )
+        B_t = net_assets + n_t / m.S
+        path.append({"y": y_t, "n": n_t, "mu": mu_t, "B": float(B_t), "M": float(M_t)})
+
+    B_prev = d_f_prev = n_prev = 0.0
+    records = []
+    for date in range(dates):
+        cur = path[date]
+        nxt = path[date + 1]
+        state_vec = np.array([cur["y"], cur["n"], cur["mu"], n_prev], dtype=float)
+        given = {
+            "y": cur["y"],
+            "n": cur["n"],
+            "mu": cur["mu"],
+            "Y": float(m.surplus_weights @ state_vec),
+            "B_now": cur["B"],
+            "B_prev": B_prev,
+            "M_now": cur["M"],
+            "d_f_prev": d_f_prev,
+            "n_prev": n_prev,
+            "Rd_prev": 0.0,
+        }
+        residuals, _vars = first_order_conditions(
+            system=m,
+            unknowns=np.array([fi_c, 0.0, fi_c], dtype=float),
+            given=given,
+        )
+        max_res = float(np.max(np.abs(residuals)))
+        stop_unless(
+            check=max_res <= tolerance,
+            name=f"FI impulse clearing ({m.case_name} date={date}, res={max_res:.2e})",
+        )
+        records.append(
+            {
+                "date": date,
+                "c_T": fi_c,
+                "S_hat": float(S_hat),
+                "E_hat": 0.0,
+                "c_p": fi_c,
+                "B": cur["B"],
+                "M": cur["M"],
+                "B_next": nxt["B"],
+                "M_next": nxt["M"],
+                "fi_c": fi_c,
+            }
+        )
+        B_prev = cur["B"]
+        d_f_prev = d_f_fi
+        n_prev = cur["n"]
+    return records
+
+
 def compute_impulses_and_rules(*, system, mpe, settings):
-    """Compute unit-dollar impulses, long-run consumption, and first-date rules."""
+    """Compute 1%-innovation impulses (FI, SB-0, SB-C, MPE), long-run c, and first-date rules."""
     m = system
     w_report = settings["report_basis_weight"]
     n_dates = settings["impulse_dates"]
     lr_horizon = settings["long_run_horizon"]
+    tol = settings["tolerances"]["gap"]
 
-    sb7_gap = _check_sb7_gain(system=m, tolerance=settings["tolerances"]["gap"])
+    sb7_gap = _check_sb7_gain(system=m, tolerance=tol)
 
-    unit_shocks = {
-        "endowment": np.array([1.0, 0.0, 0.0], dtype=float),
-        "noise_inflow": np.array([0.0, m.S, 0.0], dtype=float),
-        "household_deposits": np.array([0.0, 0.0, m.psi * m.S], dtype=float),
+    # 1% relative innovations matching code/config/shock-responses.yaml:
+    # 0.01 * y_T_bar for endowment, 0.01 * D_bar for noise, 0.01 * mu_bar for liquidity.
+    shocks = {
+        "endowment": np.array([m.sd[0], 0.0, 0.0], dtype=float),
+        "noise_inflow": np.array([0.0, m.sd[1], 0.0], dtype=float),
+        "household_deposits": np.array([0.0, 0.0, m.sd[2]], dtype=float),
     }
 
     impulse_rows = []
     long_run = []
-    for shock_name, shock_vec in unit_shocks.items():
+    for shock_name, shock_vec in shocks.items():
         fi_c = float(m.fi_loadings @ shock_vec)
+        fi_records = compute_full_information_impulse(
+            system=m, shock_vec=shock_vec, dates=n_dates, tolerance=tol
+        )
+        for rec in fi_records:
+            impulse_rows.append(
+                {
+                    "case": m.case_name,
+                    "shock": shock_name,
+                    "information": "full_information",
+                    "policy": "FI",
+                    **rec,
+                }
+            )
+
         draws = np.zeros((n_dates, 3), dtype=float)
         draws[0] = shock_vec
         for information, policy in itertools.product(INFORMATION_SETS[::-1], POLICIES):
@@ -553,6 +643,8 @@ def compute_impulses_and_rules(*, system, mpe, settings):
                         "S_hat": rec["S_hat"],
                         "E_hat": rec["basis"],
                         "c_p": rec["c_p"],
+                        "B": rec["dollar_reserves"],
+                        "M": rec["cnh_reserves"],
                         "B_next": rec["next_dollar_reserves"],
                         "M_next": rec["next_cnh_reserves"],
                         "fi_c": fi_c,

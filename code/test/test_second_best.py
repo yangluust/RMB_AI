@@ -14,6 +14,7 @@ from second_best_policy import (
     build_first_order_system,
     check_time_consistency,
     compute_expected_losses,
+    compute_full_information_impulse,
     cost_derivatives_at_parity,
     run_policy_path,
     second_best_policy,
@@ -171,6 +172,28 @@ class SecondBestPolicyTests(unittest.TestCase):
                 )
             self.assertFalse((root / "output" / "losses.csv").exists())
 
+    def test_full_information_impulse_satisfies_first_order_conditions(self):
+        tol = self.settings["tolerances"]["gap"]
+        for persistence in self.settings["persistence_cases"]:
+            sys_case = build_first_order_system(
+                parameters=self.parameters,
+                continuation=self.continuation,
+                steady=self.steady,
+                persistence=persistence,
+                relative_sd=self.settings["relative_sd"],
+            )
+            for idx in range(3):
+                shock_vec = np.zeros(3, dtype=float)
+                shock_vec[idx] = sys_case.sd[idx]
+                records = compute_full_information_impulse(
+                    system=sys_case,
+                    shock_vec=shock_vec,
+                    dates=self.settings["impulse_dates"],
+                    tolerance=tol,
+                )
+                self.assertEqual(len(records), self.settings["impulse_dates"])
+                self.assertTrue(all(r["E_hat"] == 0.0 for r in records))
+
     def test_end_to_end_pipeline_writes_outputs_and_record(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -206,6 +229,10 @@ class SecondBestPolicyTests(unittest.TestCase):
                 self.assertTrue((out_dir / name).exists(), msg=f"missing {name}")
             self.assertIn("timestamp_utc", result["run_record"])
             self.assertIn("second_best", result["run_record"]["config"])
+            policies_in_impulses = {row["policy"] for row in result["impulses"]}
+            self.assertEqual(policies_in_impulses, {"FI", *POLICIES})
+            self.assertIn("B", result["impulses"][0])
+            self.assertIn("M", result["impulses"][0])
 
 
 if __name__ == "__main__":

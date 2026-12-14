@@ -1146,18 +1146,28 @@ $(\alpha_B,\alpha_{BE})$ removes:
   price rule has no stock term.
 
 **Persistence of inference errors.** Under a memoryless purchase rule
-$\Delta B^{\$}_{t+1}=-\alpha_B\widehat S_t+\alpha_{BE}\widehat E_t$, a
-mistaken purchase stays in the reserve stock permanently. Under (SB-3)
-most of a mistaken transaction is reversed as subsequent prices correct
-the posterior, and a much smaller gap remains permanently. In case 1 of
-Section 7.2, after a household deposit innovation of one dollar, the
-reserve stock under $P$ less that under $O$ is $-0.86$ at date 1,
-$-0.04$ at date 2, and $+0.04$ from about date 20 on. By (SB-1), the
-permanent gap is the difference between the two paths in consumption and
-in the revaluation of foreign deposits, accumulated with interest over
-the dates at which the posterior was wrong; long-run consumption under
-$P$ exceeds that under $O$ by $R^{\$}-1$ times this permanent net-asset
-gap.
+$\Delta B^{\$}_{t+1}=-\alpha_B\widehat S_t+\alpha_{BE}\widehat E_t$, no
+stock-gap feedback reverses a mistaken purchase: if calibrated to the
+first-date coefficients (SB-6), it makes the same date-1 reserve mistake
+$q^B_1\equiv\tilde B^P_1-\tilde B^O_1$ as (SB-3), and under the
+unreversed-mistake benchmark that gap $q^B_1$ remains in the reserve
+stock permanently. (The memoryless rule is not simulated dynamically for
+$t\geq1$ below, where responding to the exchange-rate level $\widehat S_t$
+would alter expectations and require solving a separate
+rational-expectations equilibrium.) Under (SB-3), by contrast,
+subsequent prices update the posterior and unwind most of the mistake,
+leaving a much smaller permanent reserve gap
+$q^B_\infty\equiv\tilde B^P_\infty-\tilde B^O_\infty$. By (SB-1),
+$q^B_\infty$ is the difference between paths $P$ and $O$ in consumption
+and foreign-deposit revaluation, accumulated with interest over the
+dates at which the posterior was wrong; long-run consumption under $P$
+exceeds that under $O$ by $(R^{\$}-1)q^B_\infty$. Section 7.2 tabulates
+$q^B_1$ against $q^B_\infty$ for both persistence cases: after a 1
+percent household deposit innovation, $q^B_1=-4.48\times10^{-4}$ shrinks
+to $q^B_\infty=+6.09\times10^{-6}$ ($-1.4$ percent of $q^B_1$) in the
+transitory case, and $q^B_1=-2.78\times10^{-4}$ shrinks to
+$q^B_\infty=+7.76\times10^{-5}$ ($-27.9$ percent of $q^B_1$) in the
+persistent case.
 
 **Linearity of expected exchange-rate changes.** To first order, the
 expected next-period exchange rate is linear in the two prices, as in
@@ -1447,61 +1457,134 @@ no output files.
 
 ## 7. Computation results
 
+This section reports the numerical exercises that evaluate the model and
+compare the four policies ($FI$, (SB-0), commitment (SB-C), and
+Markov-perfect MPE):
+
+- **Section 7.1** sets the shared baseline calibration—two persistence
+  cases (transitory $\rho=0$ and persistent $\rho=0.9$) and 1 percent
+  innovations, matching Section 6.2 of the full-information draft.
+- **Section 7.2** examines the baseline flat-path rule (SB-0) on its
+  own. Impact and date-1 tables separate the effect of the one-period
+  policy delay ($O$ versus $FI$) from the effect of incomplete
+  information ($P$ versus $O$); a long-run table reports the small
+  permanent consumption shifts left behind by date-0 errors; and a
+  400-point grid scan tests how often the date-0 price rule (SB-6)
+  preserves standard leaning-against-the-wind signs.
+- **Section 7.3** conducts the three-way comparison across (SB-0),
+  (SB-C), and MPE: the Markov-perfect Riccati parameters, the expected
+  discounted losses (SB-E) and their impact-versus-continuation split,
+  the date-0 price-rule coefficients (SB-6) at $w=0$, and the full
+  21-date impulse-response figures alongside full information ($FI$).
+
 ### 7.1 Illustrative configuration
 
 The full-information model specifies no stochastic persistence or
 innovation variances. Every number in this section is produced by
 `code/scripts/pipeline/run_second_best.py` from
 `code/config/second-best.yaml` together with the steady-state and
-parameter files in `code/config/` (cost option B). Each innovation has a
-standard deviation of one percent: of $\bar y_T$ for the endowment, of
-$\bar D$ for the noise position, and of $\bar\mu$ for the liquidity
-coefficient. Case 1 has $(\rho_y,\rho_n,\rho_\mu)=(0.9,0.5,0.7)$ and
-case 2 has $(0.995,0.9,0.7)$. Responses are per dollar of innovation
-from the steady state: $\varepsilon^y=1$, $\varepsilon^n=\bar S$, and
-$\varepsilon^\mu=\bar\psi\bar S$, which raises household deposit demand
-by one dollar. The dollar is a unit of account here. Steady-state
-consumption is $0.25$ dollars.
+parameter files in `code/config/` (cost option B), and the shock-response
+figures are drawn by `code/scripts/report/plot_second_best_impulses.py`.
+
+To match Section 6.2 of the full-information draft
+(`code/config/shock-responses.yaml`), all numerical exercises use two
+persistence parameterizations across the three shocks
+$(y_T,n,\mu)$: a **transitory** case $(\rho_y,\rho_n,\rho_\mu)=(0,0,0)$
+and a **persistent** case $(\rho_y,\rho_n,\rho_\mu)=(0.9,0.9,0.9)$, over
+dates $t=0,\dots,20$. Each innovation has a standard deviation equal to
+one percent of its steady-state scale—$\varepsilon^y=0.01\bar y_T=0.002$
+for the endowment, $\varepsilon^n=0.01\bar D=0.0018$ for the noise
+position, and $\varepsilon^\mu=0.01\bar\mu=3.074\times10^{-6}$ for the
+liquidity coefficient (which raises household deposits by
+$0.01\bar d^h=5.4\times10^{-4}$). Impulse responses below are reported
+for these one-standard-deviation (1 percent) innovations, as differences
+from the steady state (where $\bar c_T=0.25$).
 
 ### 7.2 Second-best (SB-0) responses and sign scan
 
-Date 0 and the settings for date 1 under (SB-0), case 1:
+Date 0 and the settings for date 1 under (SB-0), compared with
+full information ($FI$), for 1 percent innovations (in units of
+$10^{-3}$):
 
-| Innovation | Path | $\widehat S_0$ | $\widehat E_0$ | $\tilde c_0$ | $\tilde c^p_0$ | $\tilde B_1$ | $\tilde M_1$ |
-|---|---|---|---|---|---|---|---|
-| Endowment | $P$ | $-0.672$ | $-0.121$ | $0.168$ | $0.155$ | $1.434$ | $-0.024$ |
-| Endowment | $O$ | $-0.712$ | $-0.120$ | $0.178$ | $0.165$ | $1.496$ | $-0.022$ |
-| Noise inflow | $P$ | $-0.094$ | $0.003$ | $0.023$ | $0.013$ | $0.566$ | $0.137$ |
-| Noise inflow | $O$ | $-0.044$ | $0.002$ | $0.011$ | $-0.000$ | $0.489$ | $0.135$ |
-| Household deposits | $P$ | $0.578$ | $0.125$ | $-0.144$ | $-0.142$ | $-0.868$ | $0.162$ |
-| Household deposits | $O$ | $0.024$ | $0.145$ | $-0.006$ | $-0.000$ | $-0.010$ | $0.189$ |
+**Transitory case ($\rho=0$):**
 
-Under full information the three innovations move consumption at date 0
-by $0.165$, $0.000$, and $0$, and reserves are bought at date 0 itself:
-$0.751$ after the endowment innovation and $1.000$ after the noise
-inflow.
+| Innovation | Path | $\widehat S_0$ | $\widehat E_0$ | $\tilde c_0$ | $\tilde c^p_0$ | $\tilde B_0$ | $\tilde B_1$ | $\tilde M_1$ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Endowment | $FI$ | $-0.155$ | $0$ | $0.039$ | $0.039$ | $1.941$ | $1.941$ | $-0.005$ |
+| Endowment | $P$ | $-0.276$ | $-0.282$ | $0.069$ | $0.036$ | $0$ | $1.807$ | $-0.005$ |
+| Endowment | $O$ | $-0.285$ | $-0.281$ | $0.071$ | $0.039$ | $0$ | $1.928$ | $-0.005$ |
+| Noise inflow | $FI$ | $-0.001$ | $0$ | $0.000$ | $0.000$ | $1.800$ | $0.010$ | $-0.000$ |
+| Noise inflow | $P$ | $-0.089$ | $0.003$ | $0.022$ | $0.002$ | $0$ | $0.115$ | $-0.000$ |
+| Noise inflow | $O$ | $-0.078$ | $0.003$ | $0.020$ | $-0.000$ | $0$ | $-0.020$ | $0.000$ |
+| Household deposits | $FI$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+| Household deposits | $P$ | $0.048$ | $0.077$ | $-0.012$ | $-0.009$ | $0$ | $-0.454$ | $0.001$ |
+| Household deposits | $O$ | $0.013$ | $0.078$ | $-0.003$ | $-0.000$ | $0$ | $-0.005$ | $0.000$ |
 
-Three features of the table are properties of the model at these values.
+**Persistent case ($\rho=0.9$):**
 
-- **A noise inflow hardly moves the basis under the delay.** Foreign
-  deposits fall almost one for one, because their demand is elastic.
-  The basis mostly reflects household deposit demand and the endowment.
+| Innovation | Path | $\widehat S_0$ | $\widehat E_0$ | $\tilde c_0$ | $\tilde c^p_0$ | $\tilde B_0$ | $\tilde B_1$ | $\tilde M_1$ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Endowment | $FI$ | $-1.320$ | $0$ | $0.330$ | $0.330$ | $1.501$ | $3.001$ | $-0.045$ |
+| Endowment | $P$ | $-1.344$ | $-0.242$ | $0.336$ | $0.309$ | $0$ | $2.917$ | $-0.042$ |
+| Endowment | $O$ | $-1.424$ | $-0.239$ | $0.356$ | $0.330$ | $0$ | $2.993$ | $-0.045$ |
+| Noise inflow | $FI$ | $-0.007$ | $0$ | $0.002$ | $0.002$ | $1.797$ | $1.626$ | $0.437$ |
+| Noise inflow | $P$ | $-0.174$ | $0.006$ | $0.043$ | $0.024$ | $0$ | $1.680$ | $0.434$ |
+| Noise inflow | $O$ | $-0.084$ | $0.003$ | $0.021$ | $0.001$ | $0$ | $1.597$ | $0.437$ |
+| Household deposits | $FI$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0.131$ |
+| Household deposits | $P$ | $0.311$ | $0.067$ | $-0.078$ | $-0.076$ | $0$ | $-0.284$ | $0.142$ |
+| Household deposits | $O$ | $0.013$ | $0.078$ | $-0.003$ | $-0.000$ | $0$ | $-0.005$ | $0.131$ |
+
+The full-information columns reproduce Section 6.2 of the
+full-information draft (where $\Delta M_0$ is $-5.28\times10^{-6}$ for
+transitory endowment, $-4.49\times10^{-5}$ for persistent endowment,
+$4.86\times10^{-4}$ for noise, and $1.46\times10^{-4}$ for household
+liquidity). Three features stand out under the delay:
+
+- **A noise inflow hardly moves the basis.** Foreign deposits fall
+  almost one for one because their demand is elastic, so the basis
+  mostly reflects household deposit demand and the endowment.
 - **The household deposit innovation has the largest gap between $P$
-  and $O$.** At these variances the posterior reads a rise in deposit
-  demand as a noise inflow of $0.86$ dollars and an endowment fall of
-  $0.86$ dollars. Private agents share that reading, so consumption
-  falls at date 0 itself.
-- **The oracle's reserve stock at date 1 is close to the
-  full-information stock at date 1**, which is $1.501$ after the
-  endowment innovation and $0.505$ after the noise inflow.
+  and $O$.** By (SB-7), the date-0 gain depends only on the innovation
+  variances and not on persistence: the posterior reads a rise in
+  household deposits as a noise inflow of $0.86$ times its dollar size
+  and an endowment fall of the same size. Private agents share that
+  reading, so consumption falls at date 0 and dollar reserves are sold
+  for date 1.
+- **The oracle's reserve stock at date 1 closely tracks full
+  information**, whereas in the transitory case the noise inflow is
+  already repaid by date 1 so $\tilde B_1$ drops back near zero under
+  both $FI$ and $O$.
 
-Long-run consumption under (SB-0):
+Long-run consumption under (SB-0) (in units of $10^{-5}$):
 
-| Long-run $\tilde c$ per dollar | Case 1, $P$ | Case 1, $O$ | Case 1, $FI$ | Case 2, $P$ | Case 2, $O$ | Case 2, $FI$ |
-|---|---|---|---|---|---|---|
-| Endowment | $0.16499$ | $0.16493$ | $0.16501$ | $0.79229$ | $0.79217$ | $0.79206$ |
-| Noise inflow | $-0.00019$ | $-0.00011$ | $0.00022$ | $0.00045$ | $0.00061$ | $0.00094$ |
-| Household deposits | $0.00066$ | $-0.00019$ | $0$ | $0.00155$ | $-0.00019$ | $0$ |
+| Long-run $\tilde c$ ($\times 10^5$) | Trans., $P$ | Trans., $O$ | Trans., $FI$ | Pers., $P$ | Pers., $O$ | Pers., $FI$ |
+|---|---:|---:|---:|---:|---:|---:|
+| Endowment | $3.860$ | $3.856$ | $3.883$ | $33.027$ | $32.985$ | $33.003$ |
+| Noise inflow | $-0.043$ | $-0.039$ | $0.020$ | $0.063$ | $0.110$ | $0.169$ |
+| Household deposits | $0.002$ | $-0.010$ | $0$ | $0.145$ | $-0.010$ | $0$ |
+
+**Unreversed date-1 mistake ($q^B_1$) versus permanent (SB-3) reserve
+gap ($q^B_\infty$).** Comparing the date-1 reserve mistake
+$q^B_1=\tilde B^P_1-\tilde B^O_1$ (which stays permanently if never
+reversed, as in the memoryless-rule benchmark of Section 5.2) with the
+permanent reserve gap under (SB-3),
+$q^B_\infty=(\tilde c^P_\infty-\tilde c^O_\infty)/(R^{\$}-1)$ (in units
+of $10^{-4}$):
+
+| Innovation | Trans. $q^B_1$ | Trans. $q^B_\infty$ | Trans. $q^B_\infty/q^B_1$ | Pers. $q^B_1$ | Pers. $q^B_\infty$ | Pers. $q^B_\infty/q^B_1$ |
+|---|---:|---:|---:|---:|---:|---:|
+| Endowment | $-1.210$ | $+0.016$ | $-0.014$ | $-0.752$ | $+0.210$ | $-0.279$ |
+| Noise inflow | $+1.345$ | $-0.018$ | $-0.014$ | $+0.835$ | $-0.233$ | $-0.279$ |
+| Household deposits | $-4.483$ | $+0.061$ | $-0.014$ | $-2.785$ | $+0.776$ | $-0.279$ |
+
+Because two signals leave a one-dimensional unobserved direction among
+the three shocks, the inference error $\xi_0-\xi_{0|0}$ lies on the same
+ray for every shock, so the ratio $q^B_\infty/q^B_1$ is identical across
+all three innovations ($-1.4$ percent when $\rho=0$; $-27.9$ percent
+when $\rho=0.9$). In both cases (SB-3) reverses the entire date-1
+mistake and leaves a smaller permanent gap of the opposite sign; the
+permanent gap is much larger when shocks are persistent because date-0
+consumption responds more strongly to a misclassified persistent shock.
 
 **Signs of the first-date coefficients.** Under a leaning-against-the-wind
 FX rule ($\alpha_B=-b_S>0$) with a positive basis response
@@ -1525,10 +1608,11 @@ These benchmark signs hold on most of the grid and not on all of it. A
 purchase against an appreciation fails when the endowment is close to
 permanent. Full information itself sells dollars then, by the condition
 after (FI-23). A larger purchase at a premium fails when the noise
-position lasts one date. The purchase is made one date late, when none
-of the position remains. $e_S>0$ at every point: an appreciation is
-expected to continue. Where $e_E>0$, less of it is expected to continue
-at a premium.
+position lasts one date ($\rho_n=0$, as seen directly in the transitory
+case of Section 7.3 below), because the purchase is made one date late
+when none of the noise position remains. $e_S>0$ at every point: an
+appreciation is expected to continue. Where $e_E>0$, less of it is
+expected to continue at a premium.
 
 ### 7.3 Three-way comparison: (SB-0), commitment (SB-C), and Markov-perfect (MPE)
 
@@ -1550,80 +1634,119 @@ dates, times $10^6$, by basis weight $w$:
 
 | Case and $w$ | $O$: (SB-0) | $O$: (SB-C) | $O$: MPE | $O$: MPE/(SB-0) | $P$: (SB-0) | $P$: (SB-C) | $P$: MPE | $P$: MPE/(SB-0) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Case 1, $w=0$ | $0.8834$ | $0.4627$ | $0.8649$ | $0.979$ | $0.9710$ | $0.5243$ | $0.9728$ | $1.002$ |
-| Case 1, $w=1$ | $4.1178$ | $3.7403$ | $4.0997$ | $0.996$ | $4.4793$ | $4.0800$ | $4.4803$ | $1.000$ |
-| Case 1, $w=10$ | $33.2278$ | $33.0552$ | $33.2136$ | $1.000$ | $36.0548$ | $35.8819$ | $36.0472$ | $1.000$ |
-| Case 2, $w=0$ | $0.3338$ | $0.1730$ | $0.3215$ | $0.963$ | $0.5610$ | $0.4265$ | $0.6251$ | $1.114$ |
-| Case 2, $w=1$ | $0.8259$ | $0.6652$ | $0.8132$ | $0.985$ | $0.9488$ | $0.8100$ | $1.0097$ | $1.064$ |
-| Case 2, $w=10$ | $5.2544$ | $5.0671$ | $5.2391$ | $0.997$ | $4.4389$ | $4.2409$ | $4.4711$ | $1.007$ |
+| Transitory, $w=0$ | $1.1940$ | $0.6254$ | $1.1701$ | $0.980$ | $1.2505$ | $0.6566$ | $1.2280$ | $0.982$ |
+| Transitory, $w=1$ | $5.5384$ | $5.0329$ | $5.5153$ | $0.996$ | $5.8506$ | $5.3237$ | $5.8288$ | $0.996$ |
+| Transitory, $w=10$ | $44.6383$ | $44.4538$ | $44.6229$ | $1.000$ | $47.2519$ | $47.0664$ | $47.2366$ | $1.000$ |
+| Persistent, $w=0$ | $0.8825$ | $0.4623$ | $0.8640$ | $0.979$ | $0.9343$ | $0.5036$ | $0.9326$ | $0.998$ |
+| Persistent, $w=1$ | $4.1170$ | $3.7399$ | $4.0989$ | $0.996$ | $4.3471$ | $3.9615$ | $4.3444$ | $0.999$ |
+| Persistent, $w=10$ | $33.2275$ | $33.0550$ | $33.2132$ | $1.000$ | $35.0619$ | $34.8901$ | $35.0506$ | $1.000$ |
 
 On path $P$ the whole loss adds the policy-invariant estimation floor,
-times $10^6$: $5.9942$ in case 1 and $145.7755$ in case 2. With $w=0$,
-that floor is 6 times the policy part under (SB-0) in case 1 and 260
-times in case 2; commitment lowers the whole loss by $6.4$ percent in
-case 1 and $0.09$ percent in case 2, while MPE raises the whole loss in
-case 2 by $0.04$ percent.
+times $10^6$: $0.0780$ in the transitory case and $5.6323$ in the
+persistent case. With $w=0$, the estimation floor is only $6.2$ percent
+of the (SB-0) policy part in the transitory case (where transitory
+shocks barely move permanent consumption $c^{FI}$), so commitment lowers
+the whole loss by $44.7$ percent. In the persistent case, the floor is
+$6.0$ times the policy part under (SB-0), so commitment lowers the whole
+loss by $6.6$ percent.
 
 Impact versus continuation decomposition at $w=0$ (times $10^6$):
 
 | Case and path | (SB-0) impact | (SB-0) cont. | (SB-C) impact | (SB-C) cont. | MPE impact | MPE cont. |
 |---|---:|---:|---:|---:|---:|---:|
-| Case 1, $O$ | $0.8673$ | $0.0161$ | $0.2399$ | $0.2228$ | $0.8447$ | $0.0202$ |
-| Case 1, $P$ | $0.9619$ | $0.0091$ | $0.2766$ | $0.2478$ | $0.9614$ | $0.0114$ |
-| Case 2, $O$ | $0.3172$ | $0.0166$ | $0.0843$ | $0.0887$ | $0.3007$ | $0.0208$ |
-| Case 2, $P$ | $0.2313$ | $0.3296$ | $0.0591$ | $0.3674$ | $0.2113$ | $0.4138$ |
+| Transitory, $O$ | $1.1764$ | $0.0176$ | $0.3264$ | $0.2990$ | $1.1479$ | $0.0222$ |
+| Transitory, $P$ | $1.2337$ | $0.0168$ | $0.3436$ | $0.3131$ | $1.2068$ | $0.0211$ |
+| Persistent, $O$ | $0.8664$ | $0.0160$ | $0.2397$ | $0.2226$ | $0.8438$ | $0.0201$ |
+| Persistent, $P$ | $0.9177$ | $0.0167$ | $0.2615$ | $0.2420$ | $0.9117$ | $0.0209$ |
 
-**First-date price-rule coefficients (SB-6) at $w=0$:**
+**First-date price-rule coefficients (SB-6) at $w=0$.** Starting from
+the steady state, date-1 reserves and expected depreciation are linear
+in the two date-0 prices: $\tilde B_1=b_S\widehat S_0+b_E\widehat E_0$,
+$\tilde M_1=m_S\widehat S_0+m_E\widehat E_0$, and
+$\mathbb E_0^P\widehat S_1=e_S\widehat S_0+e_E\widehat E_0$. The table
+evaluates (SB-C) at $w=0$ (no extra weight on the date-0 basis in
+(SB-L)); (SB-0) and MPE do not depend on $w$.
 
 | Case and policy | $b_S$ | $b_E$ | $m_S$ | $m_E$ | $e_S$ | $e_E$ |
 |---|---:|---:|---:|---:|---:|---:|
-| Case 1, (SB-0) | $-5.37$ | $17.95$ | $-1.21$ | $6.91$ | $0.603$ | $1.758$ |
-| Case 1, (SB-C) | $-12.60$ | $50.11$ | $-3.09$ | $15.28$ | $0.488$ | $2.272$ |
-| Case 1, MPE | $-5.45$ | $18.37$ | $-1.23$ | $7.01$ | $0.598$ | $1.785$ |
-| Case 2, (SB-0) | $-0.74$ | $57.79$ | $-0.18$ | $17.07$ | $0.966$ | $2.762$ |
-| Case 2, (SB-C) | $-1.20$ | $95.59$ | $-0.30$ | $27.12$ | $0.963$ | $2.983$ |
-| Case 2, MPE | $-0.74$ | $58.15$ | $-0.18$ | $17.15$ | $0.966$ | $2.775$ |
+| Transitory, (SB-0) | $-1.47$ | $-4.98$ | $0.00$ | $0.01$ | $0.118$ | $0.398$ |
+| Transitory, (SB-C) | $-19.87$ | $3.43$ | $-4.61$ | $2.12$ | $-0.543$ | $0.700$ |
+| Transitory, MPE | $-1.54$ | $-4.92$ | $-0.00$ | $0.02$ | $0.096$ | $0.416$ |
+| Persistent, (SB-0) | $-8.41$ | $34.58$ | $-2.07$ | $11.66$ | $0.614$ | $1.699$ |
+| Persistent, (SB-C) | $-16.22$ | $69.12$ | $-4.13$ | $20.74$ | $0.506$ | $2.178$ |
+| Persistent, MPE | $-8.52$ | $35.18$ | $-2.10$ | $11.81$ | $0.610$ | $1.724$ |
 
-**Example impulse (case 1, path $O$, endowment dollar, $w=0$).**
-Full-information consumption is $0.16501$. Under (SB-0), consumption is
-$0.17802$ at date 0 and $0.16493$ afterwards, and $\tilde B_1=1.496$.
-Under (SB-C), consumption is $0.17193$ at date 0, $0.15869$ at date 1,
-and $0.16524$ afterwards, and $\tilde B_1=2.088$ (within $0.02$ of the
-(SB-0) stock from date 2 on). Under MPE, consumption is $0.17794$ at
-date 0 and $0.16485$ at date 1 (decaying geometrically back toward
-$0.16501$), and $\tilde B_1=1.497$.
+**Example impulse (persistent case, path $O$, 1 percent endowment
+innovation $\varepsilon^y=0.002$, $w=0$).** Full-information consumption
+is $3.300\times10^{-4}$ and $\tilde B^{FI}_1=3.001\times10^{-3}$. Under
+(SB-0), consumption is $3.560\times10^{-4}$ at date 0 and
+$3.299\times10^{-4}$ afterwards, with $\tilde B_1=2.993\times10^{-3}$.
+Under (SB-C), consumption is $3.439\times10^{-4}$ at date 0,
+$3.174\times10^{-4}$ at date 1, and $3.305\times10^{-4}$ afterwards,
+with $\tilde B_1=4.177\times10^{-3}$ (within $3.2\times10^{-5}$ of the
+(SB-0) stock from date 2 on). Under MPE, consumption is
+$3.559\times10^{-4}$ at date 0 and $3.297\times10^{-4}$ at date 1
+(decaying geometrically back toward $3.300\times10^{-4}$), with
+$\tilde B_1=2.994\times10^{-3}$.
+
+**Shock-response paths under price information ($P$) versus full
+information ($FI$).** The six figures below plot $\tilde c_{T,t}$,
+$\widehat E_t=E_t-1$, $\tilde B^{\$}_t$, and $\tilde M_t$ over
+$t=0,\dots,20$ for 1 percent innovations at $w=0$, comparing $FI$
+against (SB-0), commitment (SB-C), and MPE on path $P$. In every figure,
+the one-period delay holds $\tilde B^{\$}_0=\tilde M_0=0$ (while $FI$
+intervenes immediately) and opens a date-0 basis gap $\widehat E_0\neq0$
+(while $FI$ holds $\widehat E_t\equiv0$). Under commitment (SB-C),
+dollar and CNH reserves overshoot sharply at date 1 to deliver the
+promised one-period consumption reversal, pulling date-0 consumption
+closer to $FI$ before returning near the (SB-0) path from date 2 onward.
+MPE remains visually indistinguishable from (SB-0) on the scale of the
+shocks.
+
+![Transitory case ($\rho=0$), path $P$: responses to a 1 percent endowment innovation ($\varepsilon^y=0.002$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/transitory_endowment.pdf){width=92%}
+
+![Transitory case ($\rho=0$), path $P$: responses to a 1 percent noise innovation ($\varepsilon^n=0.0018$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/transitory_noise_inflow.pdf){width=92%}
+
+![Transitory case ($\rho=0$), path $P$: responses to a 1 percent household liquidity innovation ($\varepsilon^\mu=3.074\times10^{-6}$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/transitory_household_deposits.pdf){width=92%}
+
+![Persistent case ($\rho=0.9$), path $P$: responses to a 1 percent endowment innovation ($\varepsilon^y=0.002$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/persistent_endowment.pdf){width=92%}
+
+![Persistent case ($\rho=0.9$), path $P$: responses to a 1 percent noise innovation ($\varepsilon^n=0.0018$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/persistent_noise_inflow.pdf){width=92%}
+
+![Persistent case ($\rho=0.9$), path $P$: responses to a 1 percent household liquidity innovation ($\varepsilon^\mu=3.074\times10^{-6}$) under $FI$, (SB-0), commitment (SB-C, $w=0$), and MPE.](../code/output/second_best/figures/persistent_household_deposits.pdf){width=92%}
 
 **Two notable findings.**
 
-1. **Why MPE slightly beats (SB-0) on the oracle path yet loses on the
-   prices path in case 2.** When date-$t$ consumption overshoots
-   $c^{FI}_{T,t}$, the extra spending and revaluation lower net foreign
-   assets so $G_t<0$. Under MPE, $\phi=1.97>1$ pushes expected
-   consumption at $t+1$ below $\tilde c^p_t$, which acts as a small
-   accidental reversal in the same direction as (SB-C) and slightly
-   trims the date-$t$ impact loss (for instance from $0.8673$ to
-   $0.8447$ in case 1, path $O$). On the oracle path $G_t$ is small, so
-   that impact gain outweighs the higher continuation cost ($P=66.34$
-   versus $50.00$), leaving MPE $2.1$ percent below (SB-0) in case 1 and
-   $3.7$ percent below in case 2 at $w=0$. Under price information in
-   case 2, inference errors generate much larger innovations to $G_t$,
-   so the Barro–Gordon continuation penalty dominates ($0.4138$ versus
-   $0.3296$) and MPE raises the policy-dependent loss by $11.4$ percent
-   at $w=0$ ($6.4$ percent at $w=1$).
+1. **Commitment cuts the policy-dependent loss roughly in half at $w=0$,
+   while MPE stays close to (SB-0).** Across both persistence cases,
+   (SB-C) cuts the policy-dependent loss by $46$–$48$ percent at $w=0$
+   by splitting the date-0 impact gap across dates 0 and 1. Under MPE,
+   when date-$t$ consumption overshoots $c^{FI}_{T,t}$, the extra
+   spending and revaluation lower net foreign assets so $G_t<0$;
+   $\phi=1.97>1$ then pushes expected consumption at $t+1$ below
+   $\tilde c^p_t$, acting as a small accidental reversal in the same
+   direction as (SB-C). Because $G_t$ innovations are modest at
+   $\rho\in\{0,0.9\}$, that slight impact reduction outweighs the
+   higher continuation cost ($P=66.34$ versus $50.00$), leaving MPE
+   about $2$ percent below (SB-0) on path $O$ and $0.2$–$1.8$ percent
+   below on path $P$ at $w=0$. (At near-unit persistence, where
+   inference errors generate much larger innovations to $G_t$, the
+   Barro–Gordon continuation penalty reverses the ranking on path $P$.)
 2. **MPE stays close to (SB-0) in observables and reserve rules, while
-   only (SB-C) moves them substantially.** Across both cases, the
-   first-date reserve-rule coefficients of MPE lie within $2.4$ percent
-   of (SB-0), whereas commitment (SB-C) more than doubles $(b_S,b_E)$
-   in case 1 and raises them by over 60 percent in case 2. Practically,
-   (SB-0) is a close approximation to the time-consistent MPE while
-   avoiding both the counterfactual state variable $\hat c^{FI}_t$ and
-   the Barro–Gordon continuation bias.
+   only (SB-C) moves them substantially.** In the persistent case, the
+   first-date reserve-rule coefficients of MPE lie within $1.8$ percent
+   of (SB-0), whereas commitment (SB-C) roughly doubles $(b_S,b_E)$ in
+   the persistent case and reverses the sign of $b_E$ and $e_S$ in the
+   transitory case. Practically, (SB-0) is a close approximation to the
+   time-consistent MPE while avoiding both the counterfactual state
+   variable $\hat c^{FI}_t$ and the Barro–Gordon continuation bias.
 
 ## 8. What was checked and what was not
 
 The computation is implemented in `code/src/second_best_policy/`,
 configured by `code/config/second-best.yaml`, executed by
-`code/scripts/pipeline/run_second_best.py`, and tested by
+`code/scripts/pipeline/run_second_best.py`, plotted by
+`code/scripts/report/plot_second_best_impulses.py`, and tested by
 `code/test/test_second_best.py`. The earlier exploratory scripts in
 `scripts/temporary/` (`check_second_best.py`,
 `check_second_best_loss.py`, `check_second_best_mpe.py`) remain
@@ -1633,22 +1756,25 @@ is right.
 
 **Checked.**
 
-- *Market clearing across all three policies.* Over 2,000 dates of random
-  innovations in both cases, for paths $P$ and $O$ and for (SB-0),
-  (SB-C), and MPE, date-by-date market clearing from (SB-P1)–(SB-P7)
-  agrees with the closed-form surprise systems (SB-5), Section 4.1, and
-  (SB-M4), the state law of motion, and the reserve rules (SB-3) and
-  (SB-4) (with step adjustments) to $\leq 2.2\times 10^{-14}$.
+- *Market clearing across all four policies.* Over 2,000 dates of random
+  innovations in both persistence cases, for paths $P$ and $O$ and for
+  (SB-0), (SB-C), and MPE, date-by-date market clearing from
+  (SB-P1)–(SB-P7) agrees with the closed-form surprise systems (SB-5),
+  Section 4.1, and (SB-M4), the state law of motion, and the reserve
+  rules (SB-3) and (SB-4) (with step adjustments) to
+  $\leq 5.3\times 10^{-15}$. First-order full-information ($FI$) impulse
+  paths likewise satisfy (SB-P6)–(SB-P7) with $\widehat E_t=0$ at every
+  date $t=0,\dots,20$ to machine precision.
 - *Riccati and time-consistency checks.* The Riccati identities (SB-M2)
   hold to $1.3\times 10^{-15}$. Injecting an unannounced deviation at
   date 49 confirms that: (i) under (SB-0), a one-dollar surprise lowers
   the present value of consumption by $\theta_0=0.511$ and the
   continuation-loss derivative matches $-2\beta\theta_0g_t/\bar c$; and
   (ii) under MPE, the first derivative of the expected continuation loss
-  is zero ($\leq 1.6\times 10^{-16}$ on both paths $O$ and $P$), the
+  is zero ($\leq 3.4\times 10^{-17}$ on both paths $O$ and $P$), the
   second derivative matches the analytic formula ($33.273744$), and the
   baseline continuation loss matches $P(G_{t_{\text{dev}}}/\bar c)^2$ to
-  $\leq 3.3\times 10^{-20}$.
+  $\leq 1.6\times 10^{-21}$.
 - *Expected loss and Monte Carlo.* Exact expected discounted losses
   (SB-E) for all three policies agree with simulated losses over 150
   paths of 150 dates within sampling error, against both $\tilde c^{FI}$
@@ -1666,10 +1792,11 @@ is right.
   2.2 agree with complex-step differentiation to $10^{-13}$ for both
   cost options A and B.
 - *Unit and property tests.* `uv run python -m unittest discover -s test`
-  in `code/` passes all 31 tests, including Riccati root bounds, the
+  in `code/` passes all 32 tests, including Riccati root bounds, the
   $\theta_0\to0$ limit, monotonicity of $(\lambda,\phi,P)$ in
-  $\theta_0$, commitment dominance over (SB-0), and `CheckFailed`
-  rejection of invalid inputs without writing output files.
+  $\theta_0$, commitment dominance over (SB-0), first-order $FI$ impulse
+  clearing, and `CheckFailed` rejection of invalid inputs without
+  writing output files.
 
 **Not checked.**
 
@@ -1689,8 +1816,8 @@ is right.
   distinct from uniqueness of the stable Riccati root in (SB-M3), which
   is proved in Section 4.2).
 - The size of the approximation error. Under (SB-0) consumption is a
-  martingale, so it drifts from the steady state (by up to 8 percent in
-  case 1 and 38 percent in case 2 over 2,000 dates in
-  `check_second_best.py`).
+  martingale, so it drifts from the steady state (by up to $1.2$ percent
+  in the transitory case and $10.2$ percent in the persistent case over
+  2,000 dates).
 - The persistence parameters and the variances. No number in Section 7
   is an estimate.

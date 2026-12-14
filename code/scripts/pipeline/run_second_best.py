@@ -16,7 +16,8 @@ def main():
     )
     record = result["run_record"]
     print("second_best_policy completed; all checks passed.")
-    print("Riccati:", record["riccati"]["case_1"])
+    for case_name, riccati in record["riccati"].items():
+        print(f"Riccati ({case_name}):", riccati)
     print("Sign scan:", record["sign_scan_summary"])
 
 
