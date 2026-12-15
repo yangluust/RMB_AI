@@ -229,6 +229,9 @@ class SecondBestPolicyTests(unittest.TestCase):
                 self.assertTrue((out_dir / name).exists(), msg=f"missing {name}")
             self.assertIn("timestamp_utc", result["run_record"])
             self.assertIn("second_best", result["run_record"]["config"])
+            ss = result["run_record"]["steady_state"]
+            for key in ("c_T", "S", "E", "B_dollar", "M", "D"):
+                self.assertGreater(ss[key], 0.0)
             policies_in_impulses = {row["policy"] for row in result["impulses"]}
             self.assertEqual(policies_in_impulses, {"FI", *POLICIES})
             self.assertIn("B", result["impulses"][0])
