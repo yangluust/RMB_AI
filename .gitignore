@@ -51,3 +51,6 @@ collected_artifacts/
 # Orchestrator review notices, acks and decisions, and the local trial journal
 review_bridge/
 *.trial-journal.jsonl
+
+# Local external data / analysis directory
+Xilei_HKAM_Liquidity_Extend_to2024/

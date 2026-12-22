@@ -1,0 +1,228 @@
+{
+  "timestamp_utc": "2026-12-22T09:16:23.223383+00:00",
+  "config_path": "D:\\RMB_AI\\code\\config\\pillar-construction.yaml",
+  "config": {
+    "paths": {
+      "fx_830_workbook": "../rawdata/pillar_construction/830_concat_check_nocomment.xlsx",
+      "fx_1730_workbook": "../rawdata/pillar_construction/1730_concat_check_nocomment.xlsx",
+      "weights_1720_workbook": "../rawdata/pillar_construction/exponential term.xlsx",
+      "weights_2124_workbook": "../rawdata/pillar_construction/exponential term_2124.xlsx",
+      "s_cp_directory": "../rawdata/pillar_construction/s_cp",
+      "close_workbook": "../rawdata/pillar_construction/close rate (new).xlsx",
+      "cleaned_directory": "../cleaned_data/pillar_construction"
+    },
+    "sheets": {
+      "weights_1720": "correct order match",
+      "weights_2124": "correct order match",
+      "close": "Sheet3"
+    },
+    "basket": {
+      "currency_count": 23,
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "weight_sources": {
+        "2017": {
+          "workbook": "weights_1720",
+          "column_index": 1
+        },
+        "2018": {
+          "workbook": "weights_1720",
+          "column_index": 1
+        },
+        "2019": {
+          "workbook": "weights_1720",
+          "column_index": 1
+        },
+        "2020": {
+          "workbook": "weights_1720",
+          "column_index": 2
+        },
+        "2021": {
+          "workbook": "weights_2124",
+          "column_index": 1
+        },
+        "2022": {
+          "workbook": "weights_2124",
+          "column_index": 2
+        },
+        "2023": {
+          "workbook": "weights_2124",
+          "column_index": 3
+        },
+        "2024": {
+          "workbook": "weights_2124",
+          "column_index": 4
+        }
+      },
+      "rescale_anchors": {
+        "2020": "2019-12-31",
+        "2021": "2020-12-31",
+        "2022": "2021-12-31",
+        "2023": "2022-12-30",
+        "2024": "2023-12-29"
+      },
+      "w_usd": {
+        "2017": 0.224,
+        "2018": 0.224,
+        "2019": 0.224,
+        "2020": 0.2159,
+        "2021": 0.1879498246,
+        "2022": 0.1988,
+        "2023": 0.1983113,
+        "2024": 0.1946
+      }
+    },
+    "holiday_moves": [
+      {
+        "source_date": "2017-01-02",
+        "target_date": "2017-01-03"
+      },
+      {
+        "source_date": "2017-04-14",
+        "target_date": "2017-04-17"
+      },
+      {
+        "source_date": "2017-12-25",
+        "target_date": "2017-12-26"
+      },
+      {
+        "source_date": "2018-01-01",
+        "target_date": "2018-01-02"
+      },
+      {
+        "source_date": "2018-03-30",
+        "target_date": "2018-04-02"
+      },
+      {
+        "source_date": "2018-12-25",
+        "target_date": "2018-12-26"
+      },
+      {
+        "source_date": "2019-01-01",
+        "target_date": "2019-01-02"
+      },
+      {
+        "source_date": "2019-04-19",
+        "target_date": "2019-04-22"
+      },
+      {
+        "source_date": "2019-12-25",
+        "target_date": "2019-12-26"
+      },
+      {
+        "source_date": "2020-01-01",
+        "target_date": "2020-01-02"
+      },
+      {
+        "source_date": "2020-04-10",
+        "target_date": "2020-04-13"
+      },
+      {
+        "source_date": "2020-12-25",
+        "target_date": "2020-12-28"
+      },
+      {
+        "source_date": "2021-01-01",
+        "target_date": "2021-01-04"
+      },
+      {
+        "source_date": "2021-04-02",
+        "target_date": "2021-04-05"
+      },
+      {
+        "source_date": "2022-04-15",
+        "target_date": "2022-04-18"
+      },
+      {
+        "source_date": "2022-12-26",
+        "target_date": "2022-12-27"
+      },
+      {
+        "source_date": "2023-01-02",
+        "target_date": "2023-01-03"
+      },
+      {
+        "source_date": "2023-04-07",
+        "target_date": "2023-04-10"
+      },
+      {
+        "source_date": "2023-12-25",
+        "target_date": "2023-12-26"
+      },
+      {
+        "source_date": "2024-01-01",
+        "target_date": "2024-01-02"
+      },
+      {
+        "source_date": "2024-03-29",
+        "target_date": "2024-04-01"
+      }
+    ],
+    "validation": {
+      "identity_tolerance": 1e-12
+    }
+  },
+  "input_sha256": {
+    "fx_830_workbook": "55bd890ece96ef3d2ce896457d90368dcfe0d9ade7bcc78ddb265f472af46dcd",
+    "fx_1730_workbook": "88b85ceb551392c5a2a74762ce64afbc6570baf0acc152cb75c0b6fabf5c699e",
+    "weights_1720_workbook": "e09c528e01ff1f8e7b374e21c740178657d196c9de49236bd067af75c3374bd0",
+    "weights_2124_workbook": "05a95cd5259efb274551a4a7f5dcbb30b672ac5e85717381ae293d9285d0dbd6",
+    "close_workbook": "1b27fdc6d53e68b7580ee4b6af05ce14132a4c63556eb0233b6892423e8240a7",
+    "s_cp_files": {
+      "Central_Parity_Historical_Data2016.xlsx": "c3fc3c594a299813ee80be06c43845827e7c9c164ad99e8d726cd7ebaeb88991",
+      "Central_Parity_Historical_Data2017.xlsx": "493364c906ccd7d417738065332ffc2771a6b0ef0f3df129bd37e7ae75882fc6",
+      "Central_Parity_Historical_Data2018.xlsx": "79b220d6b82133f854fa9454a2f24335c79b21f5c374e30b7a1fed6576eaefc6",
+      "Central_Parity_Historical_Data2019.xlsx": "544f78b0a8d91cc2c707c808daf89b827091e2d3f3db216ef7efcd1dff4ca6a0",
+      "Central_Parity_Historical_Data2020.xlsx": "1847a21a2c1e8fc5596be539574517c365425010bd5f608cd84a19491811d08e",
+      "Central_Parity_Historical_Data2021.xlsx": "1c3b398da9686107b3cd608b829b9c01421ef21685fcdf715475f8d29ea7f71a",
+      "Central_Parity_Historical_Data2022.xlsx": "eef0fa3d9769f189c3d1837097b42d3d7c2a7f482dbfdf4ae606d739abbf18eb",
+      "Central_Parity_Historical_Data2023.xlsx": "b96083b933a9ae294286700657dbe0bc084bb59de7263768e33f17a7c63fdf92",
+      "Central_Parity_Historical_Data2024.xlsx": "d13e4455df0eb98bfa4b101275f5d89f566e90ea8176a9508a0690cc86df0dec"
+    }
+  },
+  "rescaling_multipliers": {
+    "Xt830": {
+      "2017": 1.0,
+      "2018": 1.0,
+      "2019": 1.0,
+      "2020": 1.0112167358750122,
+      "2021": 1.1324232138564077,
+      "2022": 1.1432537705691985,
+      "2023": 1.1806129029323416,
+      "2024": 1.2364573341525633
+    },
+    "Xt1730": {
+      "2017": 1.0,
+      "2018": 1.0,
+      "2019": 1.0,
+      "2020": 1.0111627684595894,
+      "2021": 1.1323981785109658,
+      "2022": 1.1432325813150614,
+      "2023": 1.180471333083559,
+      "2024": 1.236347876008135
+    }
+  },
+  "artifacts": {
+    "xt_830_rescaled": "D:\\RMB_AI\\cleaned_data\\pillar_construction\\xt_830_rescaled.xlsx",
+    "xt_1730_rescaled": "D:\\RMB_AI\\cleaned_data\\pillar_construction\\xt_1730_rescaled.xlsx",
+    "xt_aligned_cleaned": "D:\\RMB_AI\\cleaned_data\\pillar_construction\\xt_aligned_cleaned.xlsx",
+    "new_pillar1724": "D:\\RMB_AI\\cleaned_data\\pillar_construction\\new_pillar1724.xlsx"
+  },
+  "summary": {
+    "xt_830_rows": 1984,
+    "xt_1730_rows": 1984,
+    "aligned_rows": 1811,
+    "pillar_rows": 1811,
+    "complete_pillar_rows": 1808,
+    "first_date": "2017-01-03",
+    "last_date": "2024-07-09"
+  }
+}

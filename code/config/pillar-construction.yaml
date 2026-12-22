@@ -1,0 +1,67 @@
+paths:
+  fx_830_workbook: "../rawdata/pillar_construction/830_concat_check_nocomment.xlsx"
+  fx_1730_workbook: "../rawdata/pillar_construction/1730_concat_check_nocomment.xlsx"
+  weights_1720_workbook: "../rawdata/pillar_construction/exponential term.xlsx"
+  weights_2124_workbook: "../rawdata/pillar_construction/exponential term_2124.xlsx"
+  s_cp_directory: "../rawdata/pillar_construction/s_cp"
+  close_workbook: "../rawdata/pillar_construction/close rate (new).xlsx"
+  cleaned_directory: "../cleaned_data/pillar_construction"
+
+sheets:
+  weights_1720: "correct order match"
+  weights_2124: "correct order match"
+  close: "Sheet3"
+
+basket:
+  currency_count: 23
+  years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  weight_sources:
+    2017: { workbook: "weights_1720", column_index: 1 }
+    2018: { workbook: "weights_1720", column_index: 1 }
+    2019: { workbook: "weights_1720", column_index: 1 }
+    2020: { workbook: "weights_1720", column_index: 2 }
+    2021: { workbook: "weights_2124", column_index: 1 }
+    2022: { workbook: "weights_2124", column_index: 2 }
+    2023: { workbook: "weights_2124", column_index: 3 }
+    2024: { workbook: "weights_2124", column_index: 4 }
+  rescale_anchors:
+    2020: "2019-12-31"
+    2021: "2020-12-31"
+    2022: "2021-12-31"
+    2023: "2022-12-30"
+    2024: "2023-12-29"
+  w_usd:
+    2017: 0.224
+    2018: 0.224
+    2019: 0.224
+    2020: 0.2159
+    2021: 0.1879498246
+    2022: 0.1988
+    2023: 0.1983113
+    2024: 0.19460
+
+holiday_moves:
+  - { source_date: "2017-01-02", target_date: "2017-01-03" }
+  - { source_date: "2017-04-14", target_date: "2017-04-17" }
+  - { source_date: "2017-12-25", target_date: "2017-12-26" }
+  - { source_date: "2018-01-01", target_date: "2018-01-02" }
+  - { source_date: "2018-03-30", target_date: "2018-04-02" }
+  - { source_date: "2018-12-25", target_date: "2018-12-26" }
+  - { source_date: "2019-01-01", target_date: "2019-01-02" }
+  - { source_date: "2019-04-19", target_date: "2019-04-22" }
+  - { source_date: "2019-12-25", target_date: "2019-12-26" }
+  - { source_date: "2020-01-01", target_date: "2020-01-02" }
+  - { source_date: "2020-04-10", target_date: "2020-04-13" }
+  - { source_date: "2020-12-25", target_date: "2020-12-28" }
+  - { source_date: "2021-01-01", target_date: "2021-01-04" }
+  - { source_date: "2021-04-02", target_date: "2021-04-05" }
+  - { source_date: "2022-04-15", target_date: "2022-04-18" }
+  - { source_date: "2022-12-26", target_date: "2022-12-27" }
+  - { source_date: "2023-01-02", target_date: "2023-01-03" }
+  - { source_date: "2023-04-07", target_date: "2023-04-10" }
+  - { source_date: "2023-12-25", target_date: "2023-12-26" }
+  - { source_date: "2024-01-01", target_date: "2024-01-02" }
+  - { source_date: "2024-03-29", target_date: "2024-04-01" }
+
+validation:
+  identity_tolerance: 1.0e-12

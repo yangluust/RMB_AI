@@ -1,0 +1,61 @@
+paths:
+  input_workbook: "../cleaned_data/pillar_construction/new_pillar1724.xlsx"
+  cleaned_directory: "../cleaned_data/cpr_deviation"
+  output_directory: "output/cpr_deviation"
+
+estimation:
+  window_size: 30
+  include_intercept: true
+  identity_tolerance: 1.0e-12
+
+regimes:
+  regime_2:
+    - name: "CL/CP"
+      source_column: "close"
+    - name: "NTt+1/CP"
+      source_column: "St+1NT"
+  regime_3:
+    - name: "CL/CP"
+      source_column: "close"
+    - name: "NTt+1/CP"
+      source_column: "St+1NT"
+    - name: "DT/CP"
+      source_column: "StDT"
+
+subperiods:
+  - start_date: "2017-02-20"
+    end_date: "2017-05-25"
+    regime: "regime_2"
+  - start_date: "2017-05-26"
+    end_date: "2018-01-08"
+    regime: "regime_3"
+  - start_date: "2018-01-09"
+    end_date: "2018-08-23"
+    regime: "regime_2"
+  - start_date: "2018-08-24"
+    end_date: "2020-10-26"
+    regime: "regime_3"
+  - start_date: "2020-10-27"
+    end_date: "2021-12-08"
+    regime: "regime_2"
+  - start_date: "2021-12-09"
+    end_date: "2022-03-17"
+    regime: "regime_3"
+  - start_date: "2022-03-18"
+    end_date: "2022-08-31"
+    regime: "regime_2"
+  - start_date: "2022-09-01"
+    end_date: "2022-12-04"
+    regime: "regime_3"
+  - start_date: "2022-12-05"
+    end_date: "2023-06-28"
+    regime: "regime_2"
+
+plot:
+  figure_width: 12.0
+  figure_height: 6.0
+  dpi: 150
+  show_grid: false
+  line_color: "#0000cc"
+  boundary_color: "#007a2f"
+  filename: "combined_deviation_plot.png"
