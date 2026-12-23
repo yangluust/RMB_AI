@@ -4,13 +4,16 @@ paths:
   weights_1720_workbook: "../rawdata/pillar_construction/exponential term.xlsx"
   weights_2124_workbook: "../rawdata/pillar_construction/exponential term_2124.xlsx"
   s_cp_directory: "../rawdata/pillar_construction/s_cp"
-  close_workbook: "../rawdata/pillar_construction/close rate (new).xlsx"
+  close_workbook: "../cleaned_data/bloomberg_t173_alignment/cny_cnh_tokyo1730_aligned.xlsx"
   cleaned_directory: "../cleaned_data/pillar_construction"
 
 sheets:
   weights_1720: "correct order match"
   weights_2124: "correct order match"
-  close: "Sheet3"
+  close: "CNY_CNH_Tokyo1730"
+
+columns:
+  close: "usdcny_t173"
 
 basket:
   currency_count: 23

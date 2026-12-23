@@ -1,7 +1,10 @@
 from cpr_deviation.pipeline import (
     CheckFailed,
+    compute_bloomberg_surprise_comparison,
+    compute_within_regime_autocorrelations,
     construct_cpr_deviation,
     estimate_regime_rolling_deviations,
+    load_bloomberg_consensus_workbook,
     replicate_cpr_deviation,
     run_regime_rolling_regression,
     save_artifacts,
@@ -13,8 +16,11 @@ from cpr_deviation.pipeline import (
 
 __all__ = [
     "CheckFailed",
+    "compute_bloomberg_surprise_comparison",
+    "compute_within_regime_autocorrelations",
     "construct_cpr_deviation",
     "estimate_regime_rolling_deviations",
+    "load_bloomberg_consensus_workbook",
     "replicate_cpr_deviation",
     "run_regime_rolling_regression",
     "save_artifacts",

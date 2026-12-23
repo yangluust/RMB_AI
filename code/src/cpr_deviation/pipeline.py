@@ -469,6 +469,671 @@ def construct_cpr_deviation(*, combined_rows, identity_tolerance):
     return cpr_rows
 
 
+def _pearson_pair_stats(*, x_values, y_values):
+    n_pairs = len(x_values)
+    if n_pairs < 2:
+        return {
+            "n_pairs": n_pairs,
+            "autocorrelation": None,
+            "se": None,
+            "z_stat": None,
+            "p_value": None,
+        }
+    x_arr = np.asarray(x_values, dtype=float)
+    y_arr = np.asarray(y_values, dtype=float)
+    x_centered = x_arr - float(np.mean(x_arr))
+    y_centered = y_arr - float(np.mean(y_arr))
+    denom = math.sqrt(float(np.dot(x_centered, x_centered)) * float(np.dot(y_centered, y_centered)))
+    if denom == 0.0:
+        return {
+            "n_pairs": n_pairs,
+            "autocorrelation": None,
+            "se": 1.0 / math.sqrt(n_pairs),
+            "z_stat": None,
+            "p_value": None,
+        }
+    rho = float(np.dot(x_centered, y_centered) / denom)
+    se = 1.0 / math.sqrt(n_pairs)
+    z_stat = rho / se
+    p_value = math.erfc(abs(z_stat) / math.sqrt(2.0))
+    return {
+        "n_pairs": n_pairs,
+        "autocorrelation": rho,
+        "se": se,
+        "z_stat": z_stat,
+        "p_value": p_value,
+    }
+
+
+def compute_within_regime_autocorrelations(
+    *,
+    cpr_rows,
+    combined_rows,
+    subperiods,
+    regimes,
+    window_size,
+    include_intercept,
+    lags,
+):
+    stop_unless(check=len(cpr_rows) > 0, message="cpr_rows must be non-empty")
+    stop_unless(
+        check=len(combined_rows) == len(cpr_rows),
+        message=f"combined_rows length ({len(combined_rows)}) must match cpr_rows length ({len(cpr_rows)})",
+    )
+    stop_unless(check=len(subperiods) > 0, message="subperiods must be non-empty")
+    stop_unless(check=isinstance(regimes, dict) and len(regimes) > 0, message="regimes must be non-empty")
+    stop_unless(
+        check=isinstance(window_size, int) and not isinstance(window_size, bool) and window_size >= 3,
+        message=f"window_size must be an integer >= 3: {window_size}",
+    )
+    stop_unless(check=isinstance(include_intercept, bool), message="include_intercept must be boolean")
+    stop_unless(check=len(lags) > 0, message="lags must be non-empty")
+
+    regime_param_counts = {}
+    for regime_name, specs in regimes.items():
+        p_count = len(specs) + (1 if include_intercept else 0)
+        stop_unless(
+            check=window_size > p_count,
+            message=f"window_size ({window_size}) must exceed parameter count ({p_count}) for {regime_name}",
+        )
+        regime_param_counts[regime_name] = p_count
+
+    validated_lags = []
+    seen_lags = set()
+    for lag in lags:
+        stop_unless(
+            check=isinstance(lag, int) and not isinstance(lag, bool) and lag >= 1,
+            message=f"lag must be a positive integer: {lag}",
+        )
+        stop_unless(check=lag not in seen_lags, message=f"duplicate lag: {lag}")
+        seen_lags.add(lag)
+        validated_lags.append(lag)
+
+    parsed_subperiods = []
+    for idx, entry in enumerate(subperiods, start=1):
+        start_d = _parse_iso_date(value=entry["start_date"], field_name=f"subperiods[{idx}].start_date")
+        end_d = _parse_iso_date(value=entry["end_date"], field_name=f"subperiods[{idx}].end_date")
+        regime = entry["regime"]
+        stop_unless(check=start_d <= end_d, message=f"subperiod {idx} has start_date > end_date")
+        stop_unless(check=regime in regime_param_counts, message=f"subperiod {idx} references unknown regime: {regime}")
+        parsed_subperiods.append(
+            {
+                "segment": idx,
+                "start_date": start_d,
+                "end_date": end_d,
+                "regime": regime,
+            }
+        )
+
+    parsed_dates = [
+        _parse_iso_date(value=row["Date"], field_name=f"cpr_rows[{k}].Date")
+        for k, row in enumerate(cpr_rows)
+    ]
+    combined_dates = [
+        _parse_iso_date(value=row["Date"], field_name=f"combined_rows[{k}].Date")
+        for k, row in enumerate(combined_rows)
+    ]
+    stop_unless(check=parsed_dates == combined_dates, message="cpr_rows and combined_rows dates do not match")
+
+    values = [
+        _to_optional_float(value=row["CPR_deviation"], field_name=f"cpr_rows[{k}].CPR_deviation")
+        for k, row in enumerate(cpr_rows)
+    ]
+    adj_r2_values = [
+        _to_optional_float(value=row["Adj_R2"], field_name=f"combined_rows[{k}].Adj_R2")
+        for k, row in enumerate(combined_rows)
+    ]
+
+    # Map each non-missing CPR_deviation[k] to the subperiod of its generating predictor row k - 1,
+    # and collect the rolling training window Adj_R2 / R2 from row k - 2 (the window that produced y_hat[k - 1]).
+    row_segment = [None] * len(cpr_rows)
+    segment_obs = {seg["segment"]: [] for seg in parsed_subperiods}
+    for k, val in enumerate(values):
+        if val is None:
+            continue
+        stop_unless(
+            check=k >= 2,
+            message=f"non-missing CPR_deviation at row {k} lacks both predictor row k-1 and training window row k-2",
+        )
+        gen_date = parsed_dates[k - 1]
+        matched = [
+            seg
+            for seg in parsed_subperiods
+            if seg["start_date"] <= gen_date <= seg["end_date"]
+        ]
+        stop_unless(
+            check=len(matched) == 1,
+            message=f"generating date {gen_date} (for realization {parsed_dates[k]}) matched {len(matched)} subperiods",
+        )
+        seg = matched[0]
+        seg_id = seg["segment"]
+        train_date = parsed_dates[k - 2]
+        stop_unless(
+            check=seg["start_date"] <= train_date <= seg["end_date"],
+            message=f"training window endpoint {train_date} falls outside subperiod {seg_id}",
+        )
+        adj_r2 = adj_r2_values[k - 2]
+        stop_unless(
+            check=adj_r2 is not None,
+            message=f"missing Adj_R2 on training window row {k - 2} ({train_date})",
+        )
+        p_count = regime_param_counts[seg["regime"]]
+        r2 = 1.0 - (1.0 - adj_r2) * (window_size - p_count) / (window_size - 1)
+        row_segment[k] = seg_id
+        segment_obs[seg_id].append((k, parsed_dates[k], val, adj_r2, r2))
+
+    regime_order = []
+    for seg in parsed_subperiods:
+        if seg["regime"] not in regime_order:
+            regime_order.append(seg["regime"])
+
+    pooled_pairs_by_regime = {
+        regime: {lag: ([], []) for lag in validated_lags}
+        for regime in regime_order
+    }
+    pooled_pairs_all = {lag: ([], []) for lag in validated_lags}
+
+    segment_results = []
+    for seg in parsed_subperiods:
+        seg_id = seg["segment"]
+        regime = seg["regime"]
+        obs = segment_obs[seg_id]
+        obs_vals = [item[2] for item in obs]
+        obs_adj_r2 = [item[3] for item in obs]
+        obs_r2 = [item[4] for item in obs]
+        lag_stats = {}
+        for lag in validated_lags:
+            x_vals = []
+            y_vals = []
+            for k, _, val, _, _ in obs:
+                if k >= lag and row_segment[k - lag] == seg_id and values[k - lag] is not None:
+                    x_vals.append(values[k - lag])
+                    y_vals.append(val)
+            lag_stats[str(lag)] = _pearson_pair_stats(x_values=x_vals, y_values=y_vals)
+            pooled_pairs_by_regime[regime][lag][0].extend(x_vals)
+            pooled_pairs_by_regime[regime][lag][1].extend(y_vals)
+            pooled_pairs_all[lag][0].extend(x_vals)
+            pooled_pairs_all[lag][1].extend(y_vals)
+
+        segment_results.append(
+            {
+                "segment": seg_id,
+                "regime": regime,
+                "start_date": seg["start_date"].isoformat(),
+                "end_date": seg["end_date"].isoformat(),
+                "first_realization_date": obs[0][1].isoformat() if obs else None,
+                "last_realization_date": obs[-1][1].isoformat() if obs else None,
+                "n_obs": len(obs_vals),
+                "mean": float(np.mean(obs_vals)) if obs_vals else None,
+                "std": float(np.std(obs_vals, ddof=1)) if len(obs_vals) >= 2 else None,
+                "mean_adj_r2": float(np.mean(obs_adj_r2)) if obs_adj_r2 else None,
+                "mean_r2": float(np.mean(obs_r2)) if obs_r2 else None,
+                "lags": lag_stats,
+            }
+        )
+
+    by_regime = {}
+    for regime in regime_order:
+        regime_segments = [item for item in segment_results if item["regime"] == regime]
+        regime_items = [
+            item
+            for seg in parsed_subperiods
+            if seg["regime"] == regime
+            for item in segment_obs[seg["segment"]]
+        ]
+        regime_vals = [item[2] for item in regime_items]
+        regime_adj_r2 = [item[3] for item in regime_items]
+        regime_r2 = [item[4] for item in regime_items]
+        by_regime[regime] = {
+            "segments": [item["segment"] for item in regime_segments],
+            "n_obs": len(regime_vals),
+            "mean": float(np.mean(regime_vals)) if regime_vals else None,
+            "std": float(np.std(regime_vals, ddof=1)) if len(regime_vals) >= 2 else None,
+            "mean_adj_r2": float(np.mean(regime_adj_r2)) if regime_adj_r2 else None,
+            "mean_r2": float(np.mean(regime_r2)) if regime_r2 else None,
+            "lags": {
+                str(lag): _pearson_pair_stats(
+                    x_values=pooled_pairs_by_regime[regime][lag][0],
+                    y_values=pooled_pairs_by_regime[regime][lag][1],
+                )
+                for lag in validated_lags
+            },
+        }
+
+    all_items = [item for obs in segment_obs.values() for item in obs]
+    all_vals = [item[2] for item in all_items]
+    all_adj_r2 = [item[3] for item in all_items]
+    all_r2 = [item[4] for item in all_items]
+    pooled_all = {
+        "segments": [seg["segment"] for seg in parsed_subperiods],
+        "n_obs": len(all_vals),
+        "mean": float(np.mean(all_vals)) if all_vals else None,
+        "std": float(np.std(all_vals, ddof=1)) if len(all_vals) >= 2 else None,
+        "mean_adj_r2": float(np.mean(all_adj_r2)) if all_adj_r2 else None,
+        "mean_r2": float(np.mean(all_r2)) if all_r2 else None,
+        "lags": {
+            str(lag): _pearson_pair_stats(
+                x_values=pooled_pairs_all[lag][0],
+                y_values=pooled_pairs_all[lag][1],
+            )
+            for lag in validated_lags
+        },
+    }
+
+    return {
+        "lags": validated_lags,
+        "by_subperiod": segment_results,
+        "by_regime": by_regime,
+        "pooled_within_subperiod": pooled_all,
+    }
+
+
+def load_bloomberg_consensus_workbook(*, path, sheet_name="bloomberg consensus"):
+    workbook_path = Path(path).resolve()
+    stop_unless(
+        check=workbook_path.exists(),
+        message=f"missing Bloomberg consensus workbook: {workbook_path}",
+    )
+    workbook = openpyxl.load_workbook(filename=workbook_path, read_only=True, data_only=True)
+    try:
+        stop_unless(
+            check=sheet_name in workbook.sheetnames,
+            message=f"sheet '{sheet_name}' not found in {workbook_path}",
+        )
+        sheet = workbook[sheet_name]
+        rows = list(sheet.iter_rows(values_only=True))
+    finally:
+        workbook.close()
+
+    stop_unless(check=len(rows) >= 2, message=f"Bloomberg workbook is empty: {workbook_path}")
+    header = [str(col).strip() if col is not None else "" for col in rows[0][:4]]
+    stop_unless(
+        check=header == ["Date", "Bloomberg consensus", "Date", "CPR"],
+        message=f"unexpected Bloomberg header columns: {header}",
+    )
+
+    def _parse_series(*, date_col, value_col, series_name):
+        series = {}
+        previous_date = None
+        skipped_anchors = []
+        for excel_row, raw_row in enumerate(rows[1:], start=2):
+            d_cell = raw_row[date_col] if len(raw_row) > date_col else None
+            v_cell = raw_row[value_col] if len(raw_row) > value_col else None
+            if d_cell is None and v_cell is None:
+                continue
+            val = _to_optional_float(value=v_cell, field_name=f"{series_name}[row {excel_row}]")
+            stop_unless(
+                check=val is not None and val > 0.0,
+                message=f"non-positive or missing {series_name} rate at row {excel_row}: {v_cell}",
+            )
+            if excel_row == 2 and isinstance(d_cell, str) and d_cell.strip() == "#NAME?":
+                skipped_anchors.append(
+                    {
+                        "series": series_name,
+                        "excel_row": excel_row,
+                        "raw_date_cell": d_cell,
+                        "value": val,
+                    }
+                )
+                continue
+            parsed_d = _parse_iso_date(value=d_cell, field_name=f"{series_name}_Date[row {excel_row}]")
+            stop_unless(
+                check=parsed_d not in series,
+                message=f"duplicate {series_name} date: {parsed_d}",
+            )
+            if previous_date is not None:
+                stop_unless(
+                    check=previous_date < parsed_d,
+                    message=f"{series_name} dates are not strictly increasing at {parsed_d}",
+                )
+            previous_date = parsed_d
+            series[parsed_d] = val
+        stop_unless(check=len(series) > 0, message=f"no valid dated rows in {series_name}")
+        return series, skipped_anchors
+
+    forecast_by_date, skipped_fc = _parse_series(
+        date_col=0,
+        value_col=1,
+        series_name="FCCNYFIX",
+    )
+    cpr_by_date, skipped_cpr = _parse_series(
+        date_col=2,
+        value_col=3,
+        series_name="CNYMUSD",
+    )
+
+    missing_cpr = sorted(set(forecast_by_date) - set(cpr_by_date))
+    stop_unless(
+        check=not missing_cpr,
+        message=f"FCCNYFIX contains dates absent from CNYMUSD: {missing_cpr[:5]}",
+    )
+    return {
+        "forecast_by_date": forecast_by_date,
+        "cpr_by_date": cpr_by_date,
+        "skipped_anchor_rows": skipped_fc + skipped_cpr,
+    }
+
+
+def _summarize_surprise_pair(*, records, bbg_key, cpr_key):
+    x = np.asarray([rec[bbg_key] for rec in records], dtype=float)
+    y = np.asarray([rec[cpr_key] for rec in records], dtype=float)
+    n_obs = len(x)
+    if n_obs == 0:
+        return {
+            "n_obs": 0,
+            "bbg_mean": None,
+            "bbg_std": None,
+            "cpr_mean": None,
+            "cpr_std": None,
+            "pearson_r": None,
+            "pearson_p_value": None,
+            "sign_agreement": None,
+        }
+    corr = _pearson_pair_stats(x_values=x, y_values=y)
+    nonzero_mask = (x != 0.0) & (y != 0.0)
+    sign_agree = (
+        float(np.mean(np.sign(x[nonzero_mask]) == np.sign(y[nonzero_mask])))
+        if np.any(nonzero_mask)
+        else None
+    )
+    return {
+        "n_obs": n_obs,
+        "bbg_mean": float(np.mean(x)),
+        "bbg_std": float(np.std(x, ddof=1)) if n_obs >= 2 else None,
+        "cpr_mean": float(np.mean(y)),
+        "cpr_std": float(np.std(y, ddof=1)) if n_obs >= 2 else None,
+        "pearson_r": corr["autocorrelation"],
+        "pearson_p_value": corr["p_value"],
+        "sign_agreement": sign_agree,
+    }
+
+
+def _within_segment_autocorr_for_records(*, records, value_key, lags, regime_order):
+    by_seg = {}
+    for rec in records:
+        by_seg.setdefault(rec["segment"], []).append(rec)
+
+    pooled_all = {lag: ([], []) for lag in lags}
+    pooled_regime = {reg: {lag: ([], []) for lag in lags} for reg in regime_order}
+    by_subperiod = {}
+
+    for seg_id in sorted(by_seg):
+        seg_recs = by_seg[seg_id]
+        regime = seg_recs[0]["regime"]
+        by_k = {rec["k"]: rec[value_key] for rec in seg_recs}
+        seg_lags = {}
+        for lag in lags:
+            xs = []
+            ys = []
+            for rec in seg_recs:
+                k = rec["k"]
+                if (k - lag) in by_k:
+                    xs.append(by_k[k - lag])
+                    ys.append(rec[value_key])
+            seg_lags[str(lag)] = _pearson_pair_stats(x_values=xs, y_values=ys)
+            pooled_all[lag][0].extend(xs)
+            pooled_all[lag][1].extend(ys)
+            pooled_regime[regime][lag][0].extend(xs)
+            pooled_regime[regime][lag][1].extend(ys)
+        by_subperiod[str(seg_id)] = seg_lags
+
+    return {
+        "by_subperiod": by_subperiod,
+        "by_regime": {
+            reg: {
+                str(lag): _pearson_pair_stats(
+                    x_values=pooled_regime[reg][lag][0],
+                    y_values=pooled_regime[reg][lag][1],
+                )
+                for lag in lags
+            }
+            for reg in regime_order
+        },
+        "pooled_within_subperiod": {
+            str(lag): _pearson_pair_stats(
+                x_values=pooled_all[lag][0],
+                y_values=pooled_all[lag][1],
+            )
+            for lag in lags
+        },
+    }
+
+
+def compute_bloomberg_surprise_comparison(
+    *,
+    cpr_rows,
+    combined_rows,
+    subperiods,
+    bloomberg_data,
+    lags,
+    cpr_identity_tolerance=1e-9,
+    sensitivity_exclude_segment=None,
+):
+    stop_unless(check=len(cpr_rows) > 0, message="cpr_rows must be non-empty")
+    stop_unless(
+        check=len(combined_rows) == len(cpr_rows),
+        message=f"combined_rows length ({len(combined_rows)}) must match cpr_rows length ({len(cpr_rows)})",
+    )
+    stop_unless(check=len(subperiods) > 0, message="subperiods must be non-empty")
+    stop_unless(check=len(lags) > 0, message="lags must be non-empty")
+    stop_unless(
+        check=isinstance(cpr_identity_tolerance, (int, float))
+        and not isinstance(cpr_identity_tolerance, bool)
+        and float(cpr_identity_tolerance) > 0.0,
+        message=f"cpr_identity_tolerance must be positive: {cpr_identity_tolerance}",
+    )
+
+    validated_lags = []
+    seen_lags = set()
+    for lag in lags:
+        stop_unless(
+            check=isinstance(lag, int) and not isinstance(lag, bool) and lag >= 1,
+            message=f"lag must be a positive integer: {lag}",
+        )
+        stop_unless(check=lag not in seen_lags, message=f"duplicate lag: {lag}")
+        seen_lags.add(lag)
+        validated_lags.append(lag)
+
+    parsed_subperiods = []
+    regime_order = []
+    for idx, entry in enumerate(subperiods, start=1):
+        start_d = _parse_iso_date(value=entry["start_date"], field_name=f"subperiods[{idx}].start_date")
+        end_d = _parse_iso_date(value=entry["end_date"], field_name=f"subperiods[{idx}].end_date")
+        regime = entry["regime"]
+        stop_unless(check=start_d <= end_d, message=f"subperiod {idx} has start_date > end_date")
+        if regime not in regime_order:
+            regime_order.append(regime)
+        parsed_subperiods.append(
+            {
+                "segment": idx,
+                "start_date": start_d,
+                "end_date": end_d,
+                "regime": regime,
+            }
+        )
+
+    cpr_dates = [
+        _parse_iso_date(value=row["Date"], field_name=f"cpr_rows[{k}].Date")
+        for k, row in enumerate(cpr_rows)
+    ]
+    combined_dates = [
+        _parse_iso_date(value=row["Date"], field_name=f"combined_rows[{k}].Date")
+        for k, row in enumerate(combined_rows)
+    ]
+    stop_unless(check=cpr_dates == combined_dates, message="cpr_rows and combined_rows dates do not match")
+
+    forecast_by_date = bloomberg_data["forecast_by_date"]
+    cpr_bbg_by_date = bloomberg_data["cpr_by_date"]
+
+    max_scp_diff = 0.0
+    for k, row in enumerate(combined_rows):
+        d = combined_dates[k]
+        s_cp = _to_optional_float(value=row["S_CP"], field_name=f"combined_rows[{k}].S_CP")
+        stop_unless(check=s_cp is not None and s_cp > 0.0, message=f"invalid S_CP on {d}")
+        stop_unless(check=d in cpr_bbg_by_date, message=f"CNYMUSD missing date {d} from combined_rows")
+        diff = abs(cpr_bbg_by_date[d] - s_cp)
+        stop_unless(
+            check=diff <= float(cpr_identity_tolerance),
+            message=f"CNYMUSD ({cpr_bbg_by_date[d]}) != S_CP ({s_cp}) on {d} (diff={diff})",
+        )
+        max_scp_diff = max(max_scp_diff, diff)
+
+    overlap_records = []
+    for k, row in enumerate(cpr_rows):
+        d = cpr_dates[k]
+        dev_val = _to_optional_float(value=row["CPR_deviation"], field_name=f"cpr_rows[{k}].CPR_deviation")
+        if dev_val is None or d not in forecast_by_date:
+            continue
+        stop_unless(check=k >= 1, message=f"non-missing CPR_deviation at row {k} lacks prior generating row")
+        gen_date = cpr_dates[k - 1]
+        matched = [
+            seg
+            for seg in parsed_subperiods
+            if seg["start_date"] <= gen_date <= seg["end_date"]
+        ]
+        stop_unless(
+            check=len(matched) == 1,
+            message=f"generating date {gen_date} (for realization {d}) matched {len(matched)} subperiods",
+        )
+        seg = matched[0]
+        s_cp = float(combined_rows[k]["S_CP"])
+        cpr_est = _to_optional_float(value=row["CPR_estimate"], field_name=f"cpr_rows[{k}].CPR_estimate")
+        stop_unless(check=cpr_est is not None and cpr_est > 0.0, message=f"invalid CPR_estimate on {d}")
+        fc = float(forecast_by_date[d])
+        cpr_bbg = float(cpr_bbg_by_date[d])
+        overlap_records.append(
+            {
+                "k": k,
+                "Date": d,
+                "segment": seg["segment"],
+                "regime": seg["regime"],
+                "S_CP": s_cp,
+                "FCCNYFIX": fc,
+                "CPR_estimate": cpr_est,
+                "cpr_dev_log": dev_val,
+                "cpr_dev_lvl": s_cp - cpr_est,
+                "bbg_surp_log": math.log(cpr_bbg) - math.log(fc),
+                "bbg_surp_lvl": cpr_bbg - fc,
+            }
+        )
+
+    stop_unless(check=len(overlap_records) >= 2, message="fewer than 2 overlapping CPR/Bloomberg observations")
+
+    def _summarize_group(*, recs):
+        return {
+            "first_date": recs[0]["Date"].isoformat(),
+            "last_date": recs[-1]["Date"].isoformat(),
+            "log": _summarize_surprise_pair(records=recs, bbg_key="bbg_surp_log", cpr_key="cpr_dev_log"),
+            "level": _summarize_surprise_pair(records=recs, bbg_key="bbg_surp_lvl", cpr_key="cpr_dev_lvl"),
+        }
+
+    overall = _summarize_group(recs=overlap_records)
+    by_regime = {}
+    for reg in regime_order:
+        reg_recs = [rec for rec in overlap_records if rec["regime"] == reg]
+        if reg_recs:
+            by_regime[reg] = {
+                "segments": sorted({rec["segment"] for rec in reg_recs}),
+                **_summarize_group(recs=reg_recs),
+            }
+
+    by_subperiod = []
+    for seg in parsed_subperiods:
+        seg_recs = [rec for rec in overlap_records if rec["segment"] == seg["segment"]]
+        if seg_recs:
+            by_subperiod.append(
+                {
+                    "segment": seg["segment"],
+                    "regime": seg["regime"],
+                    "start_date": seg["start_date"].isoformat(),
+                    "end_date": seg["end_date"].isoformat(),
+                    **_summarize_group(recs=seg_recs),
+                }
+            )
+
+    sensitivity = None
+    if sensitivity_exclude_segment is not None:
+        stop_unless(
+            check=isinstance(sensitivity_exclude_segment, int)
+            and not isinstance(sensitivity_exclude_segment, bool),
+            message=f"sensitivity_exclude_segment must be an integer: {sensitivity_exclude_segment}",
+        )
+        excl_all = [rec for rec in overlap_records if rec["segment"] != sensitivity_exclude_segment]
+        excluded_segs = [seg for seg in parsed_subperiods if seg["segment"] == sensitivity_exclude_segment]
+        stop_unless(
+            check=len(excluded_segs) == 1,
+            message=f"sensitivity_exclude_segment {sensitivity_exclude_segment} not found in subperiods",
+        )
+        excl_regime = excluded_segs[0]["regime"]
+        excl_reg_recs = [
+            rec
+            for rec in overlap_records
+            if rec["regime"] == excl_regime and rec["segment"] != sensitivity_exclude_segment
+        ]
+        sensitivity = {
+            "excluded_segment": sensitivity_exclude_segment,
+            "excluded_regime": excl_regime,
+            "overall_excluding_segment": _summarize_group(recs=excl_all) if excl_all else None,
+            "regime_excluding_segment": _summarize_group(recs=excl_reg_recs) if excl_reg_recs else None,
+        }
+
+    autocorr_cpr = _within_segment_autocorr_for_records(
+        records=overlap_records,
+        value_key="cpr_dev_log",
+        lags=validated_lags,
+        regime_order=regime_order,
+    )
+    autocorr_bbg = _within_segment_autocorr_for_records(
+        records=overlap_records,
+        value_key="bbg_surp_log",
+        lags=validated_lags,
+        regime_order=regime_order,
+    )
+
+    last_cpr_date = cpr_dates[-1]
+    post_sample_lvl = [
+        cpr_bbg_by_date[d] - forecast_by_date[d]
+        for d in sorted(forecast_by_date)
+        if d > last_cpr_date
+    ]
+    post_sample_summary = None
+    if post_sample_lvl:
+        post_arr = np.asarray(post_sample_lvl, dtype=float)
+        post_dates = [d for d in sorted(forecast_by_date) if d > last_cpr_date]
+        post_sample_summary = {
+            "first_date": post_dates[0].isoformat(),
+            "last_date": post_dates[-1].isoformat(),
+            "n_obs": len(post_sample_lvl),
+            "level_mean": float(np.mean(post_arr)),
+            "level_std": float(np.std(post_arr, ddof=1)) if len(post_sample_lvl) >= 2 else None,
+            "level_min": float(np.min(post_arr)),
+            "level_max": float(np.max(post_arr)),
+        }
+
+    return {
+        "data_audit": {
+            "skipped_anchor_rows": bloomberg_data["skipped_anchor_rows"],
+            "bbg_forecast_count": len(forecast_by_date),
+            "bbg_forecast_span": [min(forecast_by_date).isoformat(), max(forecast_by_date).isoformat()],
+            "bbg_cpr_count": len(cpr_bbg_by_date),
+            "bbg_cpr_span": [min(cpr_bbg_by_date).isoformat(), max(cpr_bbg_by_date).isoformat()],
+            "max_abs_diff_cnymusd_vs_s_cp": max_scp_diff,
+            "overlap_count": len(overlap_records),
+            "overlap_span": [overlap_records[0]["Date"].isoformat(), overlap_records[-1]["Date"].isoformat()],
+            "post_sample_bloomberg_surprise": post_sample_summary,
+        },
+        "lags": validated_lags,
+        "overall": overall,
+        "by_regime": by_regime,
+        "by_subperiod": by_subperiod,
+        "sensitivity": sensitivity,
+        "autocorrelation": {
+            "cpr_deviation_log": autocorr_cpr,
+            "bloomberg_surprise_log": autocorr_bbg,
+        },
+    }
+
+
 def _regime_columns(*, regime_spec, include_intercept):
     regressor_names = [item["name"] for item in regime_spec]
     coef_names = (["Coef_Constant"] if include_intercept else []) + [

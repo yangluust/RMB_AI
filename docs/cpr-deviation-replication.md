@@ -197,9 +197,15 @@ Using the shared helper `WriteWorkbook`, write:
 
 Write `code/output/cpr_deviation/run_record.json` containing the UTC timestamp, loaded configuration, SHA-256 hash of `cleaned_data/pillar_construction/new_pillar1724.xlsx`, and row/non-missing summary counts.
 
-### Programmatic Figure Generation
+### Programmatic Figure Generation, Autocorrelation, and Bloomberg Comparison
 
-A separate report script `code/scripts/report/plot_cpr_deviation.py` reads `cleaned_data/cpr_deviation/combined_df.xlsx` and `code/output/cpr_deviation/run_record.json` and renders `code/output/cpr_deviation/figures/combined_deviation_plot.png`, plotting `Date` against `deviation` ($\Delta_t$) with dashed vertical markers at the 9 subperiod end dates (`2017-05-25` through `2023-06-28`, with `2022-03-17` corrected) and configurable minimal styling (`show_grid: false` by default).
+A separate report script `code/scripts/report/plot_cpr_deviation.py` reads `cleaned_data/cpr_deviation/combined_df.xlsx`, `code/output/cpr_deviation/cpr_deviation.xlsx`, `code/output/cpr_deviation/run_record.json`, and `rawdata/FCCNYFIX-CNYMUSD.xlsx`. It renders:
+
+1. `code/output/cpr_deviation/figures/combined_deviation_plot.png`, plotting predictor-date `deviation` ($\Delta_t$) with dashed vertical markers at the 9 subperiod end dates (`2017-05-25` through `2023-06-28`, with `2022-03-17` corrected).
+2. `code/output/cpr_deviation/figures/cpr_deviation_plot.png`, plotting realization-date `CPR_deviation` ($\delta_k$) colored by generating regime (`Regime 2` vs `Regime 3`) with non-overlapping subperiod boundary markers and minimal styling (`show_grid: false` by default).
+3. `code/output/cpr_deviation/autocorrelation_summary.json`, storing strictly within-regime sample autocorrelations for lags configured in `code/config/cpr-deviation.yaml` (`lags: [1, 2, 3, 4, 5]`).
+4. `code/output/cpr_deviation/figures/cpr_vs_bloomberg_surprise_plot.png`, overlaying realization-date `CPR_deviation` ($\delta_k$) and the Bloomberg consensus CPR surprise ($s_k$) across their overlapping sample (`2018-06-04` to `2023-06-28`).
+5. `code/output/cpr_deviation/bloomberg_comparison_summary.json`, storing the data audit, overall/regime/subperiod summary statistics, Pearson correlations, sign agreement rates, and within-regime autocorrelations for both series on the identical overlap sample.
 
 ---
 
@@ -390,3 +396,127 @@ Algorithms 1 to 3 present the full pipeline in `algorithm`/`algpseudocode` forma
 - **Constants:** Pass — `W`, `include_intercept`, $\tau$, `regimes`, and `subperiods` are validated once in `ValidateConfigAndData` and never mutated in loops.
 - **Terms & Inputs:** Pass — all terms resolve to Sections 2–3, and every input has an explicit admissible range in Section 2.2.
 - **Unresolved gaps:** None.
+
+---
+
+## 7. CPR Deviation Series and Within-Regime Autocorrelation
+
+### 7.1 Realization-Date CPR Deviation Plot
+
+Figure 1 plots the realization-date series $\delta_k = \texttt{CPR\_deviation}_k = \ln(S_k^{CP}) - \ln(\widehat{S}_k^{CP})$ from `code/output/cpr_deviation/cpr_deviation.xlsx` across all 9 historical subperiods ($1{,}260$ non-missing observations spanning `2017-04-06` to `2023-06-28`), colored by the generating regime (`regime_2` vs `regime_3`) and broken at each 30-row warm-up mask.
+
+![Realization-date PBOC CPR deviation ($\delta_k = \ln S_k^{CP} - \ln \widehat{S}_k^{CP}$) across the 9 configured subperiods, colored by generating regime with dashed vertical markers at subperiod end dates.](../code/output/cpr_deviation/figures/cpr_deviation_plot.png){width=95%}
+
+### 7.2 Within-Regime Autocorrelation
+
+Because Task 4 shifts predictor-date residual $\Delta_{k-1}$ forward by one trading row onto realization date $d_k$, each non-missing observation $\delta_k$ belongs to the unique subperiod $s \in \{1, \dots, 9\}$ (and regime $r_s \in \{\texttt{regime\_2}, \texttt{regime\_3}\}$) containing its generating predictor date $d_{k-1}$. For lag $\ell \in \{1, 2, 3, 4, 5\}$, the valid within-segment pair set for subperiod $s$ is:
+
+$$
+\mathcal{P}_{s,\ell} = \left\{(\delta_{k-\ell}, \delta_k) \;\middle|\; k \ge \ell,\; \delta_{k-\ell} \ne \texttt{None},\; \delta_k \ne \texttt{None},\; s(k-\ell) = s(k) = s\right\}
+$$
+
+so no lag pair ever crosses a regime switch or a 30-row warm-up gap. Sample autocorrelation on a pair set $\mathcal{P} = \{(x_m, y_m)\}_{m=1}^{M}$ is computed as the pair Pearson correlation:
+
+$$
+\hat{\rho}(\ell) = \frac{\sum_{m=1}^{M} (y_m - \bar{y})(x_m - \bar{x})}{\sqrt{\sum_{m=1}^{M}(y_m - \bar{y})^2}\sqrt{\sum_{m=1}^{M}(x_m - \bar{x})^2}}, \qquad \mathrm{SE} = \frac{1}{\sqrt{M}}, \qquad z = \hat{\rho}(\ell)\sqrt{M}
+$$
+
+with two-sided normal $p$-value $p = \mathrm{erfc}(|z|/\sqrt{2})$. Pooled regime autocorrelations aggregate $\bigcup_{s : r_s = r} \mathcal{P}_{s,\ell}$ across segments sharing regime $r$, preserving the strict within-segment pairing restriction. All numbers below are generated programmatically in `code/output/cpr_deviation/autocorrelation_summary.json` via `compute_within_regime_autocorrelations`.
+
+#### Table 1. Pooled Within-Regime Autocorrelation (No Cross-Segment Pairs)
+
+| Regime group | Segments | $N$ | Lag-1 pairs $M_1$ | $\hat{\rho}(1)$ (SE) | Lag-1 $p$-value | $\hat{\rho}(2)$ | $\hat{\rho}(3)$ | $\hat{\rho}(4)$ | $\hat{\rho}(5)$ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `regime_2` | 1, 3, 5, 7, 9 | 582 | 577 | 0.410 (0.042) | $<10^{-22}$ | 0.349 | 0.298 | 0.252 | 0.224 |
+| `regime_3` | 2, 4, 6, 8 | 679 | 675 | 0.331 (0.038) | $<10^{-17}$ | 0.189 | 0.025 | 0.021 | 0.096 |
+| All segments (within-segment) | 1–9 | 1,261 | 1,252 | 0.343 (0.028) | $<10^{-33}$ | 0.213 | 0.062 | 0.052 | 0.113 |
+
+#### Table 2. Per-Subperiod Within-Regime Autocorrelation
+
+| Seg. $s$ | Regime | Realization span | $N_s$ | Mean ($\times 10^{-4}$) | Mean $\bar{R}^2$ | $\hat{\rho}_s(1)$ | Lag-1 $p$-value | $\hat{\rho}_s(2)$ | $\hat{\rho}_s(3)$ | $\hat{\rho}_s(4)$ | $\hat{\rho}_s(5)$ |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `regime_2` | `2017-04-06`–`2017-05-26` | 35 | $-4.47$ | 0.904 | 0.336 | 0.050 | 0.194 | 0.257 | 0.204 | 0.188 |
+| 2 | `regime_3` | `2017-07-12`–`2018-01-09` | 123 | $+0.43$ | 0.908 | 0.220 | 0.015 | 0.207 | 0.083 | 0.015 | 0.104 |
+| 3 | `regime_2` | `2018-02-28`–`2018-08-24` | 122 | $-0.98$ | 0.979 | 0.291 | 0.001 | 0.338 | 0.199 | 0.192 | 0.261 |
+| 4 | `regime_3` | `2018-10-16`–`2020-10-27` | 490 | $-1.21$ | 0.849 | 0.337 | $<10^{-13}$ | 0.329 | 0.229 | 0.181 | 0.139 |
+| 5 | `regime_2` | `2020-12-09`–`2021-12-09` | 242 | $+0.12$ | 0.991 | 0.179 | 0.006 | 0.114 | 0.099 | 0.086 | 0.098 |
+| 6 | `regime_3` | `2022-01-24`–`2022-03-18` | 35 | $+1.90$ | 0.877 | 0.026 | 0.881 | $-0.156$ | $-0.198$ | $-0.059$ | $-0.048$ |
+| 7 | `regime_2` | `2022-05-10`–`2022-09-01` | 82 | $-1.53$ | 0.983 | 0.547 | $<10^{-6}$ | 0.491 | 0.486 | 0.364 | 0.259 |
+| 8 | `regime_3` | `2022-10-24`–`2022-12-05` | 31 | $+6.99$ | 0.599 | 0.352 | 0.054 | $-0.010$ | $-0.355$ | $-0.313$ | $-0.042$ |
+| 9 | `regime_2` | `2023-01-19`–`2023-06-28` | 101 | $+0.21$ | 0.985 | 0.285 | 0.004 | 0.109 | 0.062 | 0.073 | $-0.044$ |
+
+*Note:* `Mean $\bar{R}^2$` is the subperiod average of the rolling-window adjusted $R^2$ (Eq. C-4) across the exact $N_s$ 30-row training windows (`combined_df` row $k-2$) that generated the $N_s$ out-of-sample `CPR_deviation` realizations (pooled mean $\bar{R}^2 = 0.981$ in `regime_2`, $0.849$ in `regime_3`, and $0.910$ overall; corresponding unadjusted mean $R^2$ values are stored alongside `mean_adj_r2` in `code/output/cpr_deviation/autocorrelation_summary.json`).
+
+Both regimes exhibit statistically significant positive first-order serial correlation ($\hat{\rho}(1) = 0.410$ in `regime_2` and $\hat{\rho}(1) = 0.331$ in `regime_3`), even where the rolling CPR model fits tightly (e.g., $\bar{R}^2 \ge 0.979$ across Segments 3, 5, 7, and 9, including Segment 7 with $\bar{R}^2 = 0.983$ and $\hat{\rho}_7(1) = 0.547$), confirming that serial persistence is not driven by poor regression fit. Persistence decays more slowly in `regime_2` ($\hat{\rho}(5) = 0.224$) than in `regime_3`, where the pooled autocorrelation falls near zero by lag 3 ($\hat{\rho}(3) = 0.025$) due to sharp reversals during the high-volatility 2022 spells (Segments 6 and 8), whereas the long 2018–2020 `regime_3` spell (Segment 4, $N_4 = 490$) exhibits smooth positive decay from $\hat{\rho}_4(1) = 0.337$ to $\hat{\rho}_4(5) = 0.139$.
+
+---
+
+## 8. Comparison with Bloomberg Consensus CPR Surprise
+
+### 8.1 Data Source and Surprise Definition
+
+To benchmark the rolling-OLS `CPR_deviation` against a market-survey forecast error, we load `rawdata/FCCNYFIX-CNYMUSD.xlsx` (sheet `bloomberg consensus`) via `load_bloomberg_consensus_workbook` and `compute_bloomberg_surprise_comparison` in `code/src/cpr_deviation/pipeline.py`. The workbook stores two independent date–value series:
+
+- `FCCNYFIX`: Bloomberg consensus forecast of the daily PBOC USD/CNY Central Parity Rate ($2{,}079$ dated observations from `2018-06-04` to `2026-12-23`; row 2 is the Bloomberg `BDH` anchor cell whose cached date is `#NAME?` and is excluded rather than imputed).
+- `CNYMUSD`: realized PBOC USD/CNY Central Parity Rate ($2{,}666$ dated observations from `2016-01-05` to `2026-12-23`; row 2 anchor similarly excluded).
+
+Across all $1{,}532$ dates in `cleaned_data/cpr_deviation/combined_df.xlsx`, `CNYMUSD` matches `S_CP` exactly (`max_abs_diff = 0.0`), and every dated `FCCNYFIX` observation has a same-date `CNYMUSD` realization. Merging on realization date yields $N = 1{,}040$ non-missing overlapping observations spanning `2018-06-04` to `2023-06-28` (Segments 3–9).
+
+On each realization date $d_k$, the Bloomberg consensus CPR surprise is defined in log form (on the same scale as $\delta_k = \ln S_k^{CP} - \ln \widehat{S}_k^{CP}$) and in level form as:
+
+$$
+s_k = \ln\!\left(\mathrm{CNYMUSD}_k\right) - \ln\!\left(\mathrm{FCCNYFIX}_k\right), \qquad
+s_k^{\mathrm{lvl}} = \mathrm{CNYMUSD}_k - \mathrm{FCCNYFIX}_k
+$$
+
+with level `CPR_deviation` $\delta_k^{\mathrm{lvl}} = S_k^{CP} - \widehat{S}_k^{CP}$. Under USD/CNY quotation, negative values ($s_k < 0$, $\delta_k < 0$) indicate a stronger-than-expected RMB fixing.
+
+### 8.2 Overlay Plot of CPR Deviation and Bloomberg Surprise
+
+Figure 2 plots the realization-date `CPR_deviation` ($\delta_k$) directly on top of the Bloomberg consensus surprise ($s_k$) across the overlapping 2018–2023 sample (`code/output/cpr_deviation/figures/cpr_vs_bloomberg_surprise_plot.png`).
+
+![Overlay of realization-date PBOC CPR deviation ($\delta_k = \ln S_k^{CP} - \ln \widehat{S}_k^{CP}$) and Bloomberg consensus CPR surprise ($s_k = \ln\,\mathrm{CNYMUSD}_k - \ln\,\mathrm{FCCNYFIX}_k$) across `2018-06-04` to `2023-06-28`, with dashed vertical markers at subperiod end dates.](../code/output/cpr_deviation/figures/cpr_vs_bloomberg_surprise_plot.png){width=95%}
+
+### 8.3 Summary Comparison and Within-Regime Autocorrelation
+
+All numbers below are generated programmatically in `code/output/cpr_deviation/bloomberg_comparison_summary.json`.
+
+#### Table 3. Pooled and Regime Comparison (`2018-06-04`–`2023-06-28`)
+
+| Sample (units) | $N$ | Bloomberg $s_k$ Mean (SD) | CPR $\delta_k$ Mean (SD) | Pearson $r$ | Sign Agreement |
+|---|---:|---:|---:|---:|---:|
+| All overlap (log, $\times 10^{-4}$) | 1,040 | $-1.78$ (9.67) | $-0.49$ (8.25) | 0.234 | 69.4% |
+| All excl. Segment 8 (log, $\times 10^{-4}$) | 1,009 | $-0.96$ (5.51) | $-0.72$ (6.70) | 0.713 | 70.4% |
+| All overlap (level, pips $\times 10^{-4}$ RMB) | 1,040 | $-12.78$ (68.81) | $-3.49$ (57.39) | 0.217 | 69.4% |
+| `regime_2` (log, $\times 10^{-4}$) | 484 | $-0.45$ (3.82) | $-0.42$ (4.46) | 0.745 | 70.4% |
+| `regime_3` (log, $\times 10^{-4}$) | 556 | $-2.93$ (12.63) | $-0.56$ (10.49) | 0.179 | 68.5% |
+| `regime_3` excl. Segment 8 (log, $\times 10^{-4}$) | 525 | $-1.43$ (6.67) | $-1.00$ (8.25) | 0.703 | 70.4% |
+
+#### Table 4. Per-Subperiod Comparison (Log Scale, $\times 10^{-4}$)
+
+| Seg. $s$ | Regime | Realization span | $N_s$ | Bloomberg $s_k$ Mean (SD) | CPR $\delta_k$ Mean (SD) | Pearson $r$ | Sign Agreement |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 3 | `regime_2` | `2018-06-04`–`2018-08-24` | 59 | $-2.58$ (5.10) | $-2.19$ (5.23) | 0.550 | 63.8% |
+| 4 | `regime_3` | `2018-10-16`–`2020-10-27` | 490 | $-1.80$ (6.37) | $-1.21$ (7.84) | 0.687 | 70.7% |
+| 5 | `regime_2` | `2020-12-09`–`2021-12-09` | 242 | $+0.80$ (2.04) | $+0.12$ (2.48) | 0.641 | 69.4% |
+| 6 | `regime_3` | `2022-01-24`–`2022-03-18` | 35 | $+3.69$ (8.56) | $+1.90$ (12.43) | 0.814 | 65.6% |
+| 7 | `regime_2` | `2022-05-10`–`2022-09-01` | 82 | $-1.85$ (6.04) | $-1.53$ (7.19) | 0.865 | 73.2% |
+| 8 | `regime_3` | `2022-10-24`–`2022-12-05` | 31 | $-28.37$ (38.27) | $+6.99$ (28.04) | $-0.025$ | 36.7% |
+| 9 | `regime_2` | `2023-01-19`–`2023-06-28` | 101 | $-1.09$ (2.68) | $+0.21$ (4.40) | 0.824 | 74.3% |
+
+#### Table 5. Within-Regime Autocorrelation on Identical Overlap Sample (No Cross-Segment Pairs)
+
+| Series | Regime group | Lag-1 pairs $M_1$ | $\hat{\rho}(1)$ | $\hat{\rho}(2)$ | $\hat{\rho}(3)$ | $\hat{\rho}(4)$ | $\hat{\rho}(5)$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| CPR deviation $\delta_k$ | All segments (3–9) | 1,033 | 0.346 | 0.203 | 0.042 | 0.041 | 0.102 |
+| | `regime_2` (3, 5, 7, 9) | 480 | 0.373 | 0.322 | 0.232 | 0.202 | 0.168 |
+| | `regime_3` (4, 6, 8) | 553 | 0.341 | 0.186 | 0.017 | 0.020 | 0.093 |
+| Bloomberg surprise $s_k$ | All segments (3–9) | 1,033 | 0.686 | 0.653 | 0.541 | 0.557 | 0.498 |
+| | `regime_2` (3, 5, 7, 9) | 480 | 0.503 | 0.346 | 0.354 | 0.297 | 0.219 |
+| | `regime_3` (4, 6, 8) | 553 | 0.696 | 0.672 | 0.550 | 0.571 | 0.513 |
+
+Key findings from the comparison:
+
+- **Close co-movement across 97% of the overlapping sample (Segments 3–7 & 9, $N = 1{,}009$):** `CPR_deviation` and the Bloomberg consensus surprise track one another closely, with pooled Pearson $r = 0.713$ ($70.4\%$ sign agreement), including $r = 0.745$ across `regime_2` ($N = 484$) and $r = 0.703$ across `regime_3` excluding Segment 8 ($N = 525$).
+- **Segment 8 (`2022-10-24`–`2022-12-05`, $N = 31$) accounts for the full-sample correlation drop ($r = 0.234$):** during the Sept–Oct 2022 fixing defense, $s_k$ plunged to $-130 \times 10^{-4}$ ($-950$ pips) while $\delta_k$ was masked by the 30-row warm-up. Once Segment 8 emerged from warm-up, its 30-row rolling OLS (trained inside the flat-fixing defense, mean $\bar{R}^2 = 0.599$) lagged the November reversal, producing opposite-sign residuals (mean $\delta_k = +6.99 \times 10^{-4}$ vs. $s_k = -28.37 \times 10^{-4}$, $r = -0.025$).
+- **Level wedge vs. rolling innovation:** because the 30-row rolling OLS includes an intercept and adaptive weights, it absorbs persistent PBOC fixing bias (mean $\delta_k = -0.49 \times 10^{-4}$ vs. $s_k = -1.78 \times 10^{-4}$), whereas Bloomberg consensus retains the full persistent level wedge—yielding substantially higher within-regime serial correlation ($\hat{\rho}(1) = 0.686$ and $\hat{\rho}(5) = 0.498$ vs. $0.346$ and $0.102$ for $\delta_k$). After the current `cpr_deviation` sample ends (`2023-06-29`–`2026-12-23`, $N = 848$), the Bloomberg level surprise widens further (mean $-364.6$ pips, SD $616.2$ pips, min $-1{,}597$ pips).

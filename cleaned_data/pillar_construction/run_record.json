@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-22T09:16:23.223383+00:00",
+  "timestamp_utc": "2026-12-23T07:38:38.168388+00:00",
   "config_path": "D:\\RMB_AI\\code\\config\\pillar-construction.yaml",
   "config": {
     "paths": {
@@ -8,13 +8,16 @@
       "weights_1720_workbook": "../rawdata/pillar_construction/exponential term.xlsx",
       "weights_2124_workbook": "../rawdata/pillar_construction/exponential term_2124.xlsx",
       "s_cp_directory": "../rawdata/pillar_construction/s_cp",
-      "close_workbook": "../rawdata/pillar_construction/close rate (new).xlsx",
+      "close_workbook": "../cleaned_data/bloomberg_t173_alignment/cny_cnh_tokyo1730_aligned.xlsx",
       "cleaned_directory": "../cleaned_data/pillar_construction"
     },
     "sheets": {
       "weights_1720": "correct order match",
       "weights_2124": "correct order match",
-      "close": "Sheet3"
+      "close": "CNY_CNH_Tokyo1730"
+    },
+    "columns": {
+      "close": "usdcny_t173"
     },
     "basket": {
       "currency_count": 23,
@@ -175,7 +178,7 @@
     "fx_1730_workbook": "88b85ceb551392c5a2a74762ce64afbc6570baf0acc152cb75c0b6fabf5c699e",
     "weights_1720_workbook": "e09c528e01ff1f8e7b374e21c740178657d196c9de49236bd067af75c3374bd0",
     "weights_2124_workbook": "05a95cd5259efb274551a4a7f5dcbb30b672ac5e85717381ae293d9285d0dbd6",
-    "close_workbook": "1b27fdc6d53e68b7580ee4b6af05ce14132a4c63556eb0233b6892423e8240a7",
+    "close_workbook": "f7471170ae4a7d997b682b65d64a2c1ee2ffc24c5839d8d59f506cd5da384a6c",
     "s_cp_files": {
       "Central_Parity_Historical_Data2016.xlsx": "c3fc3c594a299813ee80be06c43845827e7c9c164ad99e8d726cd7ebaeb88991",
       "Central_Parity_Historical_Data2017.xlsx": "493364c906ccd7d417738065332ffc2771a6b0ef0f3df129bd37e7ae75882fc6",
@@ -219,10 +222,10 @@
   "summary": {
     "xt_830_rows": 1984,
     "xt_1730_rows": 1984,
-    "aligned_rows": 1811,
-    "pillar_rows": 1811,
-    "complete_pillar_rows": 1808,
+    "aligned_rows": 1839,
+    "pillar_rows": 1839,
+    "complete_pillar_rows": 1836,
     "first_date": "2017-01-03",
-    "last_date": "2024-07-09"
+    "last_date": "2024-08-15"
   }
 }

@@ -1,0 +1,265 @@
+{
+  "timestamp_utc": "2026-12-23T07:37:00.478050+00:00",
+  "config_path": "D:\\RMB_AI\\code\\config\\bloomberg-t173-alignment.yaml",
+  "config": {
+    "paths": {
+      "source_workbook": "../rawdata/USDCNY-USDCNH.xlsx",
+      "reference_clock_csv": "../rawdata/CNY_CNH_Tokyo1730_2017_2024.csv",
+      "cleaned_directory": "../cleaned_data/bloomberg_t173_alignment"
+    },
+    "source": {
+      "sheet_name": "cnycnh exchange rate",
+      "header_row": 0
+    },
+    "series": [
+      {
+        "name": "usdcnh_t173",
+        "date_column": 0,
+        "value_column": 1
+      },
+      {
+        "name": "usdcny_t173",
+        "date_column": 2,
+        "value_column": 3
+      }
+    ],
+    "spread": {
+      "offshore_series": "usdcnh_t173",
+      "onshore_series": "usdcny_t173"
+    },
+    "verification": {
+      "series_name": "usdcnh_t173",
+      "reference_date_column": "Date",
+      "reference_value_column": "usdcnh_t173_twap5m_mid",
+      "start_date": "2017-01-01",
+      "end_date": "2024-12-31",
+      "max_mae_pips": 3.5,
+      "max_abs_diff_pips": 35.0,
+      "max_holiday_gap_diff_pips": 10.0,
+      "min_daily_change_corr": 0.999
+    },
+    "output": {
+      "csv_filename": "cny_cnh_tokyo1730_aligned.csv",
+      "xlsx_filename": "cny_cnh_tokyo1730_aligned.xlsx",
+      "sheet_name": "CNY_CNH_Tokyo1730"
+    }
+  },
+  "input_sha256": {
+    "source_workbook": "40c8e7d366c1b03d48c9f444176ab22cfcf64315889f2abc80a582421a5df078",
+    "reference_clock_csv": "9a6806d2302b62aa9fc6b05d3c8cebc47253b8ed867c23095b97597f20be2842"
+  },
+  "skipped_non_date_rows": {
+    "usdcnh_t173": 1,
+    "usdcny_t173": 1
+  },
+  "verification": {
+    "series_name": "usdcnh_t173",
+    "reference_clock_csv": "D:\\RMB_AI\\rawdata\\CNY_CNH_Tokyo1730_2017_2024.csv",
+    "window": {
+      "start_date": "2017-01-01",
+      "end_date": "2024-12-31"
+    },
+    "overlap_count": 2065,
+    "mean_bias_pips": 0.2152,
+    "mae_pips": 2.3774,
+    "median_abs_pips": 1.55,
+    "p95_abs_pips": 7.29,
+    "max_abs_pips": 29.02,
+    "level_corr": 0.999999,
+    "daily_change_corr": 0.999728,
+    "holiday_gap_rows_checked": 22,
+    "max_holiday_gap_diff_pips": 4.66,
+    "holiday_gap_details": [
+      {
+        "bbg_date": "2017-01-04",
+        "prev_raw_date": "2017-01-02",
+        "aligned_date": "2017-01-03",
+        "bbg_value": 6.9701,
+        "ref_value": 6.969747,
+        "diff_pips": 3.53
+      },
+      {
+        "bbg_date": "2017-04-18",
+        "prev_raw_date": "2017-04-14",
+        "aligned_date": "2017-04-17",
+        "bbg_value": 6.8816,
+        "ref_value": 6.881736,
+        "diff_pips": -1.36
+      },
+      {
+        "bbg_date": "2017-12-27",
+        "prev_raw_date": "2017-12-25",
+        "aligned_date": "2017-12-26",
+        "bbg_value": 6.5428,
+        "ref_value": 6.542745,
+        "diff_pips": 0.55
+      },
+      {
+        "bbg_date": "2018-01-03",
+        "prev_raw_date": "2018-01-01",
+        "aligned_date": "2018-01-02",
+        "bbg_value": 6.4949,
+        "ref_value": 6.495366,
+        "diff_pips": -4.66
+      },
+      {
+        "bbg_date": "2018-04-03",
+        "prev_raw_date": "2018-03-30",
+        "aligned_date": "2018-04-02",
+        "bbg_value": 6.2683,
+        "ref_value": 6.268314,
+        "diff_pips": -0.14
+      },
+      {
+        "bbg_date": "2018-12-27",
+        "prev_raw_date": "2018-12-25",
+        "aligned_date": "2018-12-26",
+        "bbg_value": 6.8938,
+        "ref_value": 6.893826,
+        "diff_pips": -0.26
+      },
+      {
+        "bbg_date": "2019-01-03",
+        "prev_raw_date": "2019-01-01",
+        "aligned_date": "2019-01-02",
+        "bbg_value": 6.8633,
+        "ref_value": 6.863452,
+        "diff_pips": -1.52
+      },
+      {
+        "bbg_date": "2019-04-23",
+        "prev_raw_date": "2019-04-19",
+        "aligned_date": "2019-04-22",
+        "bbg_value": 6.7148,
+        "ref_value": 6.714929,
+        "diff_pips": -1.29
+      },
+      {
+        "bbg_date": "2019-12-27",
+        "prev_raw_date": "2019-12-25",
+        "aligned_date": "2019-12-26",
+        "bbg_value": 6.9961,
+        "ref_value": 6.996105,
+        "diff_pips": -0.05
+      },
+      {
+        "bbg_date": "2020-01-03",
+        "prev_raw_date": "2020-01-01",
+        "aligned_date": "2020-01-02",
+        "bbg_value": 6.9619,
+        "ref_value": 6.961778,
+        "diff_pips": 1.22
+      },
+      {
+        "bbg_date": "2020-04-14",
+        "prev_raw_date": "2020-04-10",
+        "aligned_date": "2020-04-13",
+        "bbg_value": 7.055,
+        "ref_value": 7.055115,
+        "diff_pips": -1.15
+      },
+      {
+        "bbg_date": "2020-12-29",
+        "prev_raw_date": "2020-12-25",
+        "aligned_date": "2020-12-28",
+        "bbg_value": 6.531,
+        "ref_value": 6.530776,
+        "diff_pips": 2.24
+      },
+      {
+        "bbg_date": "2021-01-05",
+        "prev_raw_date": "2021-01-01",
+        "aligned_date": "2021-01-04",
+        "bbg_value": 6.4452,
+        "ref_value": 6.444971,
+        "diff_pips": 2.29
+      },
+      {
+        "bbg_date": "2021-04-06",
+        "prev_raw_date": "2021-04-02",
+        "aligned_date": "2021-04-05",
+        "bbg_value": 6.5771,
+        "ref_value": 6.577262,
+        "diff_pips": -1.62
+      },
+      {
+        "bbg_date": "2022-04-19",
+        "prev_raw_date": "2022-04-15",
+        "aligned_date": "2022-04-18",
+        "bbg_value": 6.379,
+        "ref_value": 6.379207,
+        "diff_pips": -2.07
+      },
+      {
+        "bbg_date": "2022-12-28",
+        "prev_raw_date": "2022-12-26",
+        "aligned_date": "2022-12-27",
+        "bbg_value": 6.972,
+        "ref_value": 6.971986,
+        "diff_pips": 0.14
+      },
+      {
+        "bbg_date": "2023-01-04",
+        "prev_raw_date": "2023-01-02",
+        "aligned_date": "2023-01-03",
+        "bbg_value": 6.91,
+        "ref_value": 6.909853,
+        "diff_pips": 1.47
+      },
+      {
+        "bbg_date": "2023-04-11",
+        "prev_raw_date": "2023-04-07",
+        "aligned_date": "2023-04-10",
+        "bbg_value": 6.8776,
+        "ref_value": 6.877779,
+        "diff_pips": -1.79
+      },
+      {
+        "bbg_date": "2023-12-27",
+        "prev_raw_date": "2023-12-25",
+        "aligned_date": "2023-12-26",
+        "bbg_value": 7.149,
+        "ref_value": 7.149249,
+        "diff_pips": -2.49
+      },
+      {
+        "bbg_date": "2024-01-03",
+        "prev_raw_date": "2024-01-01",
+        "aligned_date": "2024-01-02",
+        "bbg_value": 7.1376,
+        "ref_value": 7.137343,
+        "diff_pips": 2.57
+      },
+      {
+        "bbg_date": "2024-04-02",
+        "prev_raw_date": "2024-03-29",
+        "aligned_date": "2024-04-01",
+        "bbg_value": 7.2493,
+        "ref_value": 7.24929,
+        "diff_pips": 0.1
+      },
+      {
+        "bbg_date": "2024-12-27",
+        "prev_raw_date": "2024-12-25",
+        "aligned_date": "2024-12-26",
+        "bbg_value": 7.308,
+        "ref_value": 7.307974,
+        "diff_pips": 0.26
+      }
+    ]
+  },
+  "artifacts": {
+    "csv": "D:\\RMB_AI\\cleaned_data\\bloomberg_t173_alignment\\cny_cnh_tokyo1730_aligned.csv",
+    "xlsx": "D:\\RMB_AI\\cleaned_data\\bloomberg_t173_alignment\\cny_cnh_tokyo1730_aligned.xlsx"
+  },
+  "summary": {
+    "total_rows": 2834,
+    "first_date": "2016-01-04",
+    "last_date": "2026-12-22",
+    "non_missing_by_series": {
+      "usdcnh_t173": 2834,
+      "usdcny_t173": 2810
+    },
+    "both_legs_non_missing": 2810
+  }
+}

@@ -202,16 +202,16 @@ def _read_s_cp_directory(*, directory):
     return s_cp_by_date, file_hashes
 
 
-def _read_close_workbook(*, path, sheet_name):
+def _read_close_workbook(*, path, sheet_name, value_column):
     rows = _load_sheet_rows(path=path, sheet_name=sheet_name)
     stop_unless(check=len(rows) >= 2, message=f"close workbook is empty: {path}")
     header = [str(col).strip() if col is not None else "" for col in rows[0]]
     stop_unless(
-        check="Date" in header and "close" in header,
-        message=f"close workbook {path} [{sheet_name}] must contain 'Date' and 'close' columns",
+        check="Date" in header and value_column in header,
+        message=f"close workbook {path} [{sheet_name}] must contain 'Date' and {value_column!r} columns",
     )
     date_idx = header.index("Date")
-    close_idx = header.index("close")
+    close_idx = header.index(value_column)
     close_by_date = {}
     for row in rows[1:]:
         if not row or row[date_idx] is None:
@@ -219,11 +219,11 @@ def _read_close_workbook(*, path, sheet_name):
         parsed_date = _try_parse_date(value=row[date_idx])
         if parsed_date is None:
             continue
-        val = _to_optional_float(value=row[close_idx], field_name=f"{path.name}:{parsed_date}.close")
+        val = _to_optional_float(value=row[close_idx], field_name=f"{path.name}:{parsed_date}.{value_column}")
         if val is not None:
             stop_unless(
                 check=val > 0.0,
-                message=f"non-positive close on {parsed_date} in {path}: {val}",
+                message=f"non-positive {value_column} on {parsed_date} in {path}: {val}",
             )
             close_by_date[parsed_date] = val
     stop_unless(check=len(close_by_date) > 0, message=f"no valid close observations in {path}")
@@ -261,7 +261,7 @@ def validate_inputs_and_config(
         loaded_config = yaml.safe_load(handle)
     stop_unless(check=isinstance(loaded_config, dict), message="config must be a YAML mapping")
 
-    for section in ("paths", "sheets", "basket", "holiday_moves", "validation"):
+    for section in ("paths", "sheets", "columns", "basket", "holiday_moves", "validation"):
         stop_unless(check=section in loaded_config, message=f"config missing required section: {section}")
 
     root_dir = (
@@ -376,8 +376,19 @@ def validate_inputs_and_config(
         years=years,
         currency_count=currency_count,
     )
+    columns_cfg = loaded_config["columns"]
+    stop_unless(check=isinstance(columns_cfg, dict), message="columns section must be a mapping")
+    close_column = columns_cfg.get("close")
+    stop_unless(
+        check=isinstance(close_column, str) and bool(close_column.strip()),
+        message="columns.close must be a non-empty string",
+    )
     s_cp_by_date, s_cp_hashes = _read_s_cp_directory(directory=resolved_paths["s_cp_directory"])
-    close_by_date = _read_close_workbook(path=resolved_paths["close_workbook"], sheet_name=sheets_cfg["close"])
+    close_by_date = _read_close_workbook(
+        path=resolved_paths["close_workbook"],
+        sheet_name=sheets_cfg["close"],
+        value_column=close_column.strip(),
+    )
 
     input_hashes = {
         "fx_830_workbook": _file_sha256(path=resolved_paths["fx_830_workbook"]),

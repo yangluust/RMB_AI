@@ -17,7 +17,12 @@ from pillar_construction.pipeline import PILLAR_COLUMNS
 CODE_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = CODE_ROOT.parent
 CONFIG_PATH = CODE_ROOT / "config" / "pillar-construction.yaml"
-LEGACY_PILLAR_PATH = REPO_ROOT / "rawdata" / "new_pillar1724.xlsx"
+LEGACY_PILLAR_PATH = (
+    REPO_ROOT
+    / "Xilei_HKAM_Liquidity_Extend_to2024"
+    / "1.deviation&regression"
+    / "new_pillar1724.xlsx"
+)
 
 
 class PillarConstructionUnitTests(unittest.TestCase):
@@ -111,20 +116,29 @@ class PillarConstructionReplicationTests(unittest.TestCase):
             self.assertTrue((tmp / "run_record.json").exists())
 
         rebuilt = result["pillar_rows"]
+        rebuilt_by_date = {r["Date"]: r for r in rebuilt}
         wb = openpyxl.load_workbook(filename=LEGACY_PILLAR_PATH, read_only=False, data_only=True)
         try:
             legacy_rows = list(wb.active.iter_rows(values_only=True))[1:]
         finally:
             wb.close()
 
-        self.assertEqual(len(rebuilt), len(legacy_rows))
-        self.assertEqual(len(rebuilt), 1811)
+        # Restoring 2022-04-18 (+1) and extending close through 2024-08-15 (+27) yields 1,811 + 28 = 1,839 rows.
+        self.assertEqual(len(legacy_rows), 1811)
+        self.assertEqual(len(rebuilt), 1839)
+        self.assertIn(date(2022, 4, 18), rebuilt_by_date)
+        self.assertAlmostEqual(rebuilt_by_date[date(2022, 4, 18)]["close"], 6.3699, places=12)
+        self.assertEqual(rebuilt[-1]["Date"], date(2024, 8, 15))
+        self.assertIsNone(rebuilt[-1]["day_change"])
 
         split_date = date(2020, 12, 31)
+        pre_easter_2022 = date(2022, 4, 14)
+        legacy_last_date = date(2024, 7, 9)
         checked_legacy = 0
-        for row, leg in zip(rebuilt, legacy_rows, strict=True):
+        for leg in legacy_rows:
             leg_date = leg[0].date() if isinstance(leg[0], datetime) else leg[0]
-            self.assertEqual(row["Date"], leg_date)
+            self.assertIn(leg_date, rebuilt_by_date)
+            row = rebuilt_by_date[leg_date]
 
             if leg_date == split_date:
                 # Raw columns match legacy exactly; pillars are now computed continuously using w_usd(2020).
@@ -132,10 +146,27 @@ class PillarConstructionReplicationTests(unittest.TestCase):
                     self.assertAlmostEqual(row[col], float(leg[idx]), places=12)
                 for col in ("day_change", "night_change", "StDT", "St+1NT", "Sbart+1"):
                     self.assertIsNotNone(row[col])
-                next_row = next(r for r in rebuilt if r["Date"] == date(2021, 1, 4))
+                next_row = rebuilt_by_date[date(2021, 1, 4)]
                 k_2020 = 1.0 - 0.2159
                 self.assertAlmostEqual(row["day_change"], (row["Xt1730"] / row["Xt830"]) ** k_2020, places=12)
                 self.assertAlmostEqual(row["night_change"], (next_row["Xt830"] / row["Xt1730"]) ** k_2020, places=12)
+                continue
+
+            if leg_date == pre_easter_2022:
+                # Raw columns and day_change match legacy; night_change now targets restored 2022-04-18.
+                for idx, col in enumerate(("Xt830", "Xt1730", "S_CP", "close", "day_change"), start=1):
+                    self.assertAlmostEqual(row[col], float(leg[idx]), places=11)
+                next_row = rebuilt_by_date[date(2022, 4, 18)]
+                k_2022 = 1.0 - 0.1988
+                self.assertAlmostEqual(row["night_change"], (next_row["Xt830"] / row["Xt1730"]) ** k_2022, places=12)
+                continue
+
+            if leg_date == legacy_last_date:
+                # Raw columns match legacy; pillars are now populated because 2024-07-10..2024-08-15 are present.
+                for idx, col in enumerate(("Xt830", "Xt1730", "S_CP", "close"), start=1):
+                    self.assertAlmostEqual(row[col], float(leg[idx]), places=12)
+                for col in ("day_change", "night_change", "StDT", "St+1NT", "Sbart+1"):
+                    self.assertIsNotNone(row[col])
                 continue
 
             for idx, col in enumerate(PILLAR_COLUMNS[1:], start=1):
@@ -147,7 +178,7 @@ class PillarConstructionReplicationTests(unittest.TestCase):
                     self.assertAlmostEqual(row[col], float(leg_val), places=11, msg=f"Mismatch on {leg_date} col {col}")
             checked_legacy += 1
 
-        self.assertEqual(checked_legacy, 1810)
+        self.assertEqual(checked_legacy, 1808)
 
 
 if __name__ == "__main__":

@@ -57,5 +57,23 @@ plot:
   dpi: 150
   show_grid: false
   line_color: "#0000cc"
-  boundary_color: "#007a2f"
+  regime_2_color: "#1f4e79"
+  regime_3_color: "#b83a2d"
+  boundary_color: "#555555"
   filename: "combined_deviation_plot.png"
+  cpr_filename: "cpr_deviation_plot.png"
+
+autocorrelation:
+  lags: [1, 2, 3, 4, 5]
+  summary_filename: "autocorrelation_summary.json"
+
+bloomberg_comparison:
+  workbook: "../rawdata/FCCNYFIX-CNYMUSD.xlsx"
+  sheet_name: "bloomberg consensus"
+  cpr_identity_tolerance: 1.0e-9
+  sensitivity_exclude_segment: 8
+  plot_filename: "cpr_vs_bloomberg_surprise_plot.png"
+  summary_filename: "bloomberg_comparison_summary.json"
+  cpr_color: "#1f4e79"
+  bloomberg_color: "#b83a2d"
+

@@ -1,0 +1,36 @@
+paths:
+  source_workbook: "../rawdata/USDCNY-USDCNH.xlsx"
+  reference_clock_csv: "../rawdata/CNY_CNH_Tokyo1730_2017_2024.csv"
+  cleaned_directory: "../cleaned_data/bloomberg_t173_alignment"
+
+source:
+  sheet_name: "cnycnh exchange rate"
+  header_row: 0
+
+series:
+  - name: "usdcnh_t173"
+    date_column: 0
+    value_column: 1
+  - name: "usdcny_t173"
+    date_column: 2
+    value_column: 3
+
+spread:
+  offshore_series: "usdcnh_t173"
+  onshore_series: "usdcny_t173"
+
+verification:
+  series_name: "usdcnh_t173"
+  reference_date_column: "Date"
+  reference_value_column: "usdcnh_t173_twap5m_mid"
+  start_date: "2017-01-01"
+  end_date: "2024-12-31"
+  max_mae_pips: 3.5
+  max_abs_diff_pips: 35.0
+  max_holiday_gap_diff_pips: 10.0
+  min_daily_change_corr: 0.999
+
+output:
+  csv_filename: "cny_cnh_tokyo1730_aligned.csv"
+  xlsx_filename: "cny_cnh_tokyo1730_aligned.xlsx"
+  sheet_name: "CNY_CNH_Tokyo1730"
