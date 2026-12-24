@@ -1,0 +1,97 @@
+{
+  "spec_id": "s3_raw_bloomberg_consensus_cpr_surprise",
+  "paths": {
+    "bloomberg_workbook": "../rawdata/FCCNYFIX-CNYMUSD.xlsx",
+    "bloomberg_sheet_name": "bloomberg consensus",
+    "event_panel": "raw_data/daily_fixing_event_panel_exposure_20bp.csv.gz",
+    "daily_controls": "raw_data/daily_controls.csv",
+    "fe_panel": "cleaned_data/behavior_fe_panel_h252.csv.gz",
+    "audited_panel": "cleaned_data/audited_distribution_panel.csv.gz",
+    "baseline_parent": "cleaned_data/parent_diagnostics.csv.gz",
+    "baseline_regressors": "cleaned_data/regressors_raw.csv.gz",
+    "baseline_result": "regression_result/s3_raw.json",
+    "spline_audit": "raw_data/config/spline_basis_audit.csv",
+    "cumulative_output": "cleaned_data/cumulative_bbg_surprise_panel.csv.gz",
+    "parent_output": "cleaned_data/parent_diagnostics_bbg_surprise.csv.gz",
+    "regressors_output": "cleaned_data/regressors_raw_bbg_surprise.csv.gz",
+    "result_output": "regression_result/s3_raw_bbg_surprise.json"
+  },
+  "sample": {
+    "parent_start_date": "2017-01-04",
+    "parent_end_date": "2021-12-31",
+    "daily_surprise_lrv_start_date": "2018-06-04",
+    "daily_surprise_lrv_end_date": "2021-12-31",
+    "max_horizon_fixing_days": 252
+  },
+  "controls": {
+    "rolling_window_fixing_days": 21,
+    "lbin_edges": [
+      0.0,
+      10.0,
+      15.0,
+      21.0,
+      42.0,
+      63.0,
+      105.0,
+      147.0,
+      null
+    ],
+    "lbin_labels": [
+      "1-10",
+      "11-15",
+      "16-21",
+      "22-42",
+      "43-63",
+      "64-105",
+      "106-147",
+      "148+"
+    ],
+    "raw_controls": [
+      "Gplus",
+      "Gminus",
+      "prior_log",
+      "Rplus",
+      "Rminus",
+      "Bplus",
+      "Bminus",
+      "vol_z"
+    ]
+  },
+  "band_and_spline": {
+    "lrv_bartlett_bandwidth": 21,
+    "primary_knot_multiplier": 1.96,
+    "knot_sensitivity_multipliers": [
+      1.5,
+      2.0,
+      2.58
+    ],
+    "spline_internal_knots": [
+      10,
+      30,
+      70,
+      150
+    ],
+    "spline_num_columns": 5
+  },
+  "estimation": {
+    "outcomes": [
+      "Du",
+      "Dd",
+      "Dminus"
+    ],
+    "fixed_effects": [
+      "company",
+      "decision_quarter",
+      "horizon_bin"
+    ],
+    "cluster_column": "date",
+    "absorb_tolerance": 1e-10,
+    "absorb_max_iter": 500
+  },
+  "validation": {
+    "cpr_identity_tolerance": 1e-9,
+    "kink_identity_tolerance": 1e-10,
+    "spline_audit_tolerance": 1e-10,
+    "revision_zero_tolerance": 1e-12
+  }
+}

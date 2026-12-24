@@ -17,6 +17,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = [
   "src/bloomberg_t173_alignment",
+  "src/cnh_cny_cpr_spread",
   "src/cpr_deviation",
   "src/full_information_equilibrium",
   "src/pillar_construction",

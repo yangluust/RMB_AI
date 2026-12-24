@@ -1,0 +1,56 @@
+{
+  "spec_id": "bbg_surprise_fx_intervention_event_study",
+  "paths": {
+    "bloomberg_workbook": "../rawdata/FCCNYFIX-CNYMUSD.xlsx",
+    "bloomberg_sheet_name": "bloomberg consensus",
+    "parent_panel": "cleaned_data/parent_diagnostics_bbg_surprise.csv.gz",
+    "regressors_panel": "cleaned_data/regressors_raw_bbg_surprise.csv.gz",
+    "s3_result_reference": "regression_result/s3_raw_bbg_surprise.json",
+    "result_output": "regression_result/bbg_event_study.json",
+    "figure_output": "regression_result/figures/bbg_event_study_path.png"
+  },
+  "sample": {
+    "start_date": "2018-06-04",
+    "end_date": "2021-12-31",
+    "expected_analysis_rows": 162110,
+    "expected_analysis_dates": 873
+  },
+  "event_definition": {
+    "lrv_bartlett_bandwidth": 21,
+    "kappa_threshold": 2.58,
+    "window_pre_days": 10,
+    "window_post_days": 10,
+    "reference_event_time": -1,
+    "non_overlapping_min_gap_days": 11
+  },
+  "estimation": {
+    "outcomes": [
+      "Du",
+      "Dd",
+      "Dminus",
+      "Y"
+    ],
+    "fixed_effects": [
+      "company",
+      "decision_quarter",
+      "horizon_bin"
+    ],
+    "cluster_column": "date",
+    "absorb_tolerance": 1e-10,
+    "absorb_max_iter": 500
+  },
+  "plot": {
+    "figsize": [
+      12.5,
+      8.0
+    ],
+    "dpi": 160,
+    "show_grid": false,
+    "colors": {
+      "Du": "#b83a2d",
+      "Dd": "#1f4e79",
+      "Dminus": "#222222",
+      "Y": "#1f4e79"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+paths:
+  pillar_workbook: "../cleaned_data/pillar_construction/new_pillar1724.xlsx"
+  aligned_cny_cnh_csv: "../cleaned_data/bloomberg_t173_alignment/cny_cnh_tokyo1730_aligned.csv"
+  bloomberg_workbook: "../rawdata/FCCNYFIX-CNYMUSD.xlsx"
+  bloomberg_sheet_name: "bloomberg consensus"
+  output_directory: "output/cnh_cny_cpr_spread"
+
+estimation:
+  include_intercept: true
+  close_identity_tolerance: 1.0e-12
+  sensitivity_exclude_segment: 8
+  max_predictor_gap_days: 14
+
+regimes:
+  regime_2:
+    - name: "CL/CP"
+      source_column: "close"
+    - name: "NTt+1/CP"
+      source_column: "St+1NT"
+  regime_3:
+    - name: "CL/CP"
+      source_column: "close"
+    - name: "NTt+1/CP"
+      source_column: "St+1NT"
+    - name: "DT/CP"
+      source_column: "StDT"
+
+subperiods:
+  - start_date: "2017-02-20"
+    end_date: "2017-05-25"
+    regime: "regime_2"
+  - start_date: "2017-05-26"
+    end_date: "2018-01-08"
+    regime: "regime_3"
+  - start_date: "2018-01-09"
+    end_date: "2018-08-23"
+    regime: "regime_2"
+  - start_date: "2018-08-24"
+    end_date: "2020-10-26"
+    regime: "regime_3"
+  - start_date: "2020-10-27"
+    end_date: "2021-12-08"
+    regime: "regime_2"
+  - start_date: "2021-12-09"
+    end_date: "2022-03-17"
+    regime: "regime_3"
+  - start_date: "2022-03-18"
+    end_date: "2022-08-31"
+    regime: "regime_2"
+  - start_date: "2022-09-01"
+    end_date: "2022-12-04"
+    regime: "regime_3"
+  - start_date: "2022-12-05"
+    end_date: "2023-06-28"
+    regime: "regime_2"
+
+plateau_detection:
+  start_date: "2022-09-01"
+  window_days: 20
+  max_range_rmb: 0.030
+  min_run_days: 20
+  merge_gap_days: 5
+  highlight_segments:
+    - label: "Seg. 8\n(R3)"
+      start_date: "2022-09-01"
+      end_date: "2022-12-04"
+    - label: "Seg. 9\n(R2)"
+      start_date: "2022-12-05"
+      end_date: "2023-06-28"
+
+plot:
+  figure_width: 12.5
+  figure_height: 6.8
+  dpi: 160
+  show_grid: false
+  cpr_color: "#1f4e79"
+  spot_color: "#b83a2d"
+  band_color: "#888888"
+  plateau_shade_color: "#f2c6a0"
+  boundary_color: "#555555"
+  y_min: 6.62
+  y_max: 7.56
+  x_pad_days_left: 7
+  x_end_date: "2026-12-31"
+  filename: "cpr_2022_2026_plateaus.png"
+
+output:
+  results_filename: "spread_results.json"
+  run_record_filename: "run_record.json"

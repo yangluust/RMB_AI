@@ -472,6 +472,179 @@ def write_bloomberg_comparison_summary(*, run_directory):
     return summary_path, summary
 
 
+def render_bloomberg_diagnostics_plot(*, run_directory):
+    run_dir = Path(run_directory).resolve()
+    with (run_dir / "run_record.json").open("r", encoding="utf-8") as handle:
+        run_record = json.load(handle)
+
+    cpr_path = Path(run_record["artifacts"]["cpr_deviation"])
+    combined_path = Path(run_record["artifacts"]["combined_df"])
+    cfg = run_record["config"]
+    plot_cfg = cfg["plot"]
+    bbg_cfg = cfg["bloomberg_comparison"]
+    autocorr_cfg = cfg["autocorrelation"]
+    subperiods = cfg["subperiods"]
+    lags = [int(lag) for lag in autocorr_cfg["lags"]]
+    excl_seg = bbg_cfg.get("sensitivity_exclude_segment")
+
+    cpr_rows = _load_cpr_rows(path=cpr_path)
+    combined_rows = _load_combined_rows(path=combined_path)
+    bbg_path = _resolve_bloomberg_workbook_path(run_record=run_record)
+    bbg_data = load_bloomberg_consensus_workbook(
+        path=bbg_path,
+        sheet_name=bbg_cfg["sheet_name"],
+    )
+    summary = compute_bloomberg_surprise_comparison(
+        cpr_rows=cpr_rows,
+        combined_rows=combined_rows,
+        subperiods=subperiods,
+        bloomberg_data=bbg_data,
+        lags=lags,
+        cpr_identity_tolerance=float(bbg_cfg["cpr_identity_tolerance"]),
+        sensitivity_exclude_segment=excl_seg,
+    )
+
+    forecast_by_date = bbg_data["forecast_by_date"]
+    cpr_bbg_by_date = bbg_data["cpr_by_date"]
+    parsed_subperiods = [
+        (
+            idx,
+            date.fromisoformat(seg["start_date"]),
+            date.fromisoformat(seg["end_date"]),
+            seg["regime"],
+        )
+        for idx, seg in enumerate(subperiods, start=1)
+    ]
+
+    overlap_records = []
+    for k, row in enumerate(cpr_rows):
+        val = row["CPR_deviation"]
+        d = row["Date"]
+        if val is None or d not in forecast_by_date:
+            continue
+        if k == 0:
+            raise ValueError("Non-missing CPR_deviation at row 0 has no prior generating date")
+        gen_date = cpr_rows[k - 1]["Date"]
+        matched = [
+            (seg_id, regime)
+            for seg_id, start_d, end_d, regime in parsed_subperiods
+            if start_d <= gen_date <= end_d
+        ]
+        if len(matched) != 1:
+            raise ValueError(f"Generating date {gen_date} matched {len(matched)} subperiods")
+        seg_id, regime = matched[0]
+        overlap_records.append(
+            {
+                "segment": seg_id,
+                "regime": regime,
+                "cpr_dev_bps": float(val) * 1e4,
+                "bbg_surp_bps": (math.log(cpr_bbg_by_date[d]) - math.log(forecast_by_date[d])) * 1e4,
+            }
+        )
+
+    c_reg2 = plot_cfg["regime_2_color"]
+    c_reg3 = plot_cfg["regime_3_color"]
+    c_seg8 = "#e67e22"
+
+    fig, (ax_sc, ax_ac) = plt.subplots(1, 2, figsize=(float(plot_cfg["figure_width"]), 4.6))
+
+    # Panel (a): Scatter of delta_k vs raw s_k by regime (highlighting Seg 8 separately)
+    ax_sc.axhline(0.0, color="#aaaaaa", linewidth=0.6, linestyle=":")
+    ax_sc.axvline(0.0, color="#aaaaaa", linewidth=0.6, linestyle=":")
+
+    r_reg2 = summary["by_regime"]["regime_2"]["log"]["pearson_r"]
+    r_reg3_ex8 = summary["sensitivity"]["regime_excluding_segment"]["log"]["pearson_r"]
+    seg8_entry = next(item for item in summary["by_subperiod"] if item["segment"] == excl_seg)
+    r_seg8 = seg8_entry["log"]["pearson_r"]
+
+    scatter_groups = [
+        ("Regime 2", [r for r in overlap_records if r["regime"] == "regime_2"], c_reg2, r_reg2, True),
+        (
+            f"Regime 3 (excl. Seg {excl_seg})",
+            [r for r in overlap_records if r["regime"] == "regime_3" and r["segment"] != excl_seg],
+            c_reg3,
+            r_reg3_ex8,
+            True,
+        ),
+        (
+            f"Seg {excl_seg} (Oct–Dec 2022)",
+            [r for r in overlap_records if r["segment"] == excl_seg],
+            c_seg8,
+            r_seg8,
+            False,
+        ),
+    ]
+    for lbl, recs, color, r_val, draw_fit in scatter_groups:
+        xs = np.array([r["bbg_surp_bps"] for r in recs], dtype=float)
+        ys = np.array([r["cpr_dev_bps"] for r in recs], dtype=float)
+        marker = "o" if draw_fit else "x"
+        size = 11 if draw_fit else 24
+        alpha = 0.45 if draw_fit else 0.85
+        ax_sc.scatter(
+            xs,
+            ys,
+            s=size,
+            alpha=alpha,
+            color=color,
+            marker=marker,
+            edgecolors="none" if marker == "o" else None,
+            label=rf"{lbl} ($r={r_val:.2f}$)",
+        )
+        if draw_fit and len(xs) >= 2:
+            slope, intercept = np.polyfit(xs, ys, 1)
+            x_line = np.linspace(float(xs.min()), float(xs.max()), 100)
+            ax_sc.plot(x_line, intercept + slope * x_line, color=color, linewidth=1.3)
+
+    ax_sc.plot([-50.0, 50.0], [-50.0, 50.0], color="#444444", linestyle="--", linewidth=0.9, label=r"$45^\circ$ line")
+    ax_sc.set_title(r"(a) $\delta_k$ vs. Bloomberg Surprise $s_k$", fontsize=10.5)
+    ax_sc.set_xlabel(r"$s_k$ (bps, $\times 10^{-4}$)")
+    ax_sc.set_ylabel(r"$\delta_k$ (bps, $\times 10^{-4}$)")
+    ax_sc.spines["top"].set_visible(False)
+    ax_sc.spines["right"].set_visible(False)
+    ax_sc.grid(bool(plot_cfg["show_grid"]))
+    ax_sc.legend(frameon=False, loc="lower left", fontsize=8.0)
+
+    # Panel (b): Within-regime autocorrelation comparison (lags 1..5)
+    ax_ac.axhline(0.0, color="#aaaaaa", linewidth=0.6, linestyle=":")
+    lag_arr = np.array(lags, dtype=float)
+    ac_cpr = summary["autocorrelation"]["cpr_deviation_log"]["by_regime"]
+    ac_bbg = summary["autocorrelation"]["bloomberg_surprise_log"]["by_regime"]
+    for series_lbl, ac_dict, color, ls, marker in [
+        (r"$\delta_k$ (Regime 2)", ac_cpr["regime_2"], c_reg2, "-", "o"),
+        (r"$\delta_k$ (Regime 3)", ac_cpr["regime_3"], c_reg3, "-", "s"),
+        (r"$s_k$ (Regime 2)", ac_bbg["regime_2"], c_reg2, "--", "^"),
+        (r"$s_k$ (Regime 3)", ac_bbg["regime_3"], c_reg3, "--", "d"),
+    ]:
+        ys = [ac_dict[str(lag)]["autocorrelation"] for lag in lags]
+        ax_ac.plot(
+            lag_arr,
+            ys,
+            color=color,
+            linestyle=ls,
+            marker=marker,
+            markersize=5,
+            linewidth=1.3,
+            label=series_lbl,
+        )
+    ax_ac.set_xticks(lag_arr)
+    ax_ac.set_ylim(-0.05, 0.92)
+    ax_ac.set_title(r"(b) Within-Regime Autocorrelation $\hat{\rho}(\ell)$ on Overlap Sample", fontsize=10.5)
+    ax_ac.set_xlabel(r"Lag $\ell$ (trading days)")
+    ax_ac.set_ylabel(r"Sample autocorrelation $\hat{\rho}(\ell)$")
+    ax_ac.spines["top"].set_visible(False)
+    ax_ac.spines["right"].set_visible(False)
+    ax_ac.grid(bool(plot_cfg["show_grid"]))
+    ax_ac.legend(frameon=False, loc="upper right", ncol=2, fontsize=8.0)
+
+    figures_dir = run_dir / "figures"
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    figure_path = figures_dir / bbg_cfg["diagnostics_plot_filename"]
+    fig.tight_layout()
+    fig.savefig(figure_path, dpi=int(plot_cfg["dpi"]), bbox_inches="tight")
+    plt.close(fig)
+    return figure_path
+
+
 def main():
     code_root = Path(__file__).resolve().parents[2]
     run_directory = code_root / "output" / "cpr_deviation"
@@ -479,6 +652,7 @@ def main():
     render_cpr_deviation_plot(run_directory=run_directory)
     write_autocorrelation_summary(run_directory=run_directory)
     render_bloomberg_comparison_plot(run_directory=run_directory)
+    render_bloomberg_diagnostics_plot(run_directory=run_directory)
     write_bloomberg_comparison_summary(run_directory=run_directory)
 
 

@@ -205,7 +205,8 @@ A separate report script `code/scripts/report/plot_cpr_deviation.py` reads `clea
 2. `code/output/cpr_deviation/figures/cpr_deviation_plot.png`, plotting realization-date `CPR_deviation` ($\delta_k$) colored by generating regime (`Regime 2` vs `Regime 3`) with non-overlapping subperiod boundary markers and minimal styling (`show_grid: false` by default).
 3. `code/output/cpr_deviation/autocorrelation_summary.json`, storing strictly within-regime sample autocorrelations for lags configured in `code/config/cpr-deviation.yaml` (`lags: [1, 2, 3, 4, 5]`).
 4. `code/output/cpr_deviation/figures/cpr_vs_bloomberg_surprise_plot.png`, overlaying realization-date `CPR_deviation` ($\delta_k$) and the Bloomberg consensus CPR surprise ($s_k$) across their overlapping sample (`2018-06-04` to `2023-06-28`).
-5. `code/output/cpr_deviation/bloomberg_comparison_summary.json`, storing the data audit, overall/regime/subperiod summary statistics, Pearson correlations, sign agreement rates, and within-regime autocorrelations for both series on the identical overlap sample.
+5. `code/output/cpr_deviation/figures/cpr_vs_bloomberg_diagnostics_plot.png`, plotting the side-by-side scatter of $\delta_k$ against $s_k$ (highlighting Regime 2, Regime 3 excluding Segment 8, and Segment 8 separately) and the within-regime autocorrelation decay $\hat{\rho}(\ell)$ for $\ell = 1,\dots,5$ on the identical overlap sample.
+6. `code/output/cpr_deviation/bloomberg_comparison_summary.json`, storing the data audit, overall/regime/subperiod summary statistics, Pearson correlations, sign agreement rates, and within-regime autocorrelations for both series on the identical overlap sample.
 
 ---
 
@@ -477,6 +478,10 @@ Figure 2 plots the realization-date `CPR_deviation` ($\delta_k$) directly on top
 
 ![Overlay of realization-date PBOC CPR deviation ($\delta_k = \ln S_k^{CP} - \ln \widehat{S}_k^{CP}$) and Bloomberg consensus CPR surprise ($s_k = \ln\,\mathrm{CNYMUSD}_k - \ln\,\mathrm{FCCNYFIX}_k$) across `2018-06-04` to `2023-06-28`, with dashed vertical markers at subperiod end dates.](../code/output/cpr_deviation/figures/cpr_vs_bloomberg_surprise_plot.png){width=95%}
 
+Figure 3 pairs the scatter relationship between $\delta_k$ and $s_k$ across regimes (isolating the Segment 8 reversal outlier) with the within-regime sample autocorrelation decay $\hat{\rho}(\ell)$ across lags $\ell = 1, \dots, 5$ on the identical overlap sample (`code/output/cpr_deviation/figures/cpr_vs_bloomberg_diagnostics_plot.png`).
+
+![Scatter comparison of $\delta_k$ vs. Bloomberg consensus surprise $s_k$ by regime with $45^\circ$ reference line (left), and within-regime autocorrelation $\hat{\rho}(\ell)$ for $\ell = 1,\dots,5$ on the identical overlap sample (right).](../code/output/cpr_deviation/figures/cpr_vs_bloomberg_diagnostics_plot.png){width=95%}
+
 ### 8.3 Summary Comparison and Within-Regime Autocorrelation
 
 All numbers below are generated programmatically in `code/output/cpr_deviation/bloomberg_comparison_summary.json`.
@@ -485,12 +490,14 @@ All numbers below are generated programmatically in `code/output/cpr_deviation/b
 
 | Sample (units) | $N$ | Bloomberg $s_k$ Mean (SD) | CPR $\delta_k$ Mean (SD) | Pearson $r$ | Sign Agreement |
 |---|---:|---:|---:|---:|---:|
+| All overlap (level, pips $\times 10^{-4}$ RMB) | 1,040 | $-12.78$ (68.81) | $-3.49$ (57.39) | 0.217 | 69.4% |
 | All overlap (log, $\times 10^{-4}$) | 1,040 | $-1.78$ (9.67) | $-0.49$ (8.25) | 0.234 | 69.4% |
 | All excl. Segment 8 (log, $\times 10^{-4}$) | 1,009 | $-0.96$ (5.51) | $-0.72$ (6.70) | 0.713 | 70.4% |
-| All overlap (level, pips $\times 10^{-4}$ RMB) | 1,040 | $-12.78$ (68.81) | $-3.49$ (57.39) | 0.217 | 69.4% |
 | `regime_2` (log, $\times 10^{-4}$) | 484 | $-0.45$ (3.82) | $-0.42$ (4.46) | 0.745 | 70.4% |
 | `regime_3` (log, $\times 10^{-4}$) | 556 | $-2.93$ (12.63) | $-0.56$ (10.49) | 0.179 | 68.5% |
 | `regime_3` excl. Segment 8 (log, $\times 10^{-4}$) | 525 | $-1.43$ (6.67) | $-1.00$ (8.25) | 0.703 | 70.4% |
+
+*Note:* Rows labeled `level, pips` ($\times 10^{-4}$ RMB) report raw USD/CNY exchange-rate level differences $s_k^{\mathrm{lvl}} = \mathrm{CNYMUSD}_k - \mathrm{FCCNYFIX}_k$ and $\delta_k^{\mathrm{lvl}} = S_k^{CP} - \widehat{S}_k^{CP}$ in FX pips ($1\text{ pip} = 0.0001\text{ RMB/USD}$; e.g., $-12.78$ pips equals $-0.001278\text{ RMB/USD}$). Rows labeled `log` ($\times 10^{-4}$) report relative log differences $s_k = \ln\mathrm{CNYMUSD}_k - \ln\mathrm{FCCNYFIX}_k$ and $\delta_k = \ln S_k^{CP} - \ln\widehat{S}_k^{CP}$ in basis points ($1\text{ bp} = 0.01\%$; e.g., $-1.78 \times 10^{-4}$ equals $-0.0178\%$). Because $S_k^{CP} - \widehat{S}_k^{CP} \approx S_k^{CP} \cdot (\ln S_k^{CP} - \ln\widehat{S}_k^{CP})$ with USD/CNY $\approx 6.9\text{--}7.2$, level means and SDs are roughly $7\times$ their log counterparts, while sign agreement is identical (`69.4%`) and level Pearson $r$ (`0.217` vs. `0.234`) weights higher-USD/CNY episodes such as Segment 8 slightly more heavily.
 
 #### Table 4. Per-Subperiod Comparison (Log Scale, $\times 10^{-4}$)
 

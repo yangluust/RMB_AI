@@ -73,6 +73,7 @@ bloomberg_comparison:
   cpr_identity_tolerance: 1.0e-9
   sensitivity_exclude_segment: 8
   plot_filename: "cpr_vs_bloomberg_surprise_plot.png"
+  diagnostics_plot_filename: "cpr_vs_bloomberg_diagnostics_plot.png"
   summary_filename: "bloomberg_comparison_summary.json"
   cpr_color: "#1f4e79"
   bloomberg_color: "#b83a2d"
